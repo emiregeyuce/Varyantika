@@ -2,9 +2,9 @@
 
 Satranç açılışlarını çalışmak için hazırlanmış tek sayfalık web uygulaması.
 
-## Siteyi aç
+## Site bağlantısı
 
-Uygulamayı GitHub Pages üzerinden açmak için: `https://emiregeyuce.github.io/Varyantika/`
+GitHub Pages etkinleştirildiğinde adres şu olacak: `https://emiregeyuce.github.io/Varyantika/`
 
 ## Dosyalar ne işe yarıyor?
 
