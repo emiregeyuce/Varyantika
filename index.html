@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varyantika — Free Chess Opening Trainer</title>
+<style>
+  :root {
+    /* Baby Purple (Lavender) & Clean Sunny Yellow Palette */
+    --sidebar-bg: #eeebf1;
+    --sidebar-hover: #e5e0e9;
+    --sidebar-active: #d7cedf;
+    --sidebar-text: #302c35;
+    --sidebar-muted: #625d66;
+    --bg: #f2f1f3;
+    --surface: #fff;
+    --surface-2: #efedf0;
+    --border: #d9d5dc;
+    --text: #302c35;
+    --muted: #625d66;
+    --accent: #85778e;
+    --accent-hover: #70647a;
+    --accent-soft: #eee9f1;
+    --gold: #ffe14a;
+    --gold-bright: #ffeb72;
+    --gold-soft: #fff9d9;
+    --gold-border: #e8d773;
+    --danger: #a94747;
+    --danger-soft: #f8e7e5;
+    --info: #647785;
+    --info-soft: #eaf0f2;
+    --sq-light: #faf9f7;
+    --sq-dark: #b6a9bf;
+    --sq-select: rgba(255, 225, 74, 0.76);
+    --sq-last: rgba(255, 225, 74, 0.40);
+    --sq-hint-from: rgba(133, 119, 142, 0.50);
+    --sq-hint-to: rgba(255, 225, 74, 0.72);
+    --sq-error: rgba(169, 71, 71, 0.56);
+    --sq-ok: rgba(255, 225, 74, 0.56);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .shell {
+    display: block;
+    min-height: 100vh;
+  }
+
+  /* ─── Left Sidebar ─── */
+  .sidebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px 14px;
+    border-right: 1px solid #d9d5dc;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 248px;
+    height: 100vh;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 24px rgba(44, 33, 64, 0.14);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 15px;
+    border-bottom: 1px solid #d9d5dc;
+    margin-bottom: 12px;
+  }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #85778e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: none;
+  }
+  .logo-text strong {
+    display: block;
+    font-size: 1.02rem;
+    color: #4b4551;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .logo-text span {
+    font-size: 0.7rem;
+    color: var(--sidebar-muted);
+  }
+
+  .nav-group { display: flex; flex-direction: column; gap: 3px; }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--sidebar-text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 500;
+    padding: 9px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-btn:hover { background: var(--sidebar-hover); color: #26193d; }
+  .nav-btn.active {
+    background: var(--sidebar-active);
+    color: #2f1f4f;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #ffe14a;
+  }
+  .nav-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #ffeb72;
+    color: #413b2d;
+  }
+
+  .sidebar-account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.62);
+    font-size: 0.76rem;
+    color: var(--sidebar-muted);
+  }
+  .avatar-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffeb72;
+    color: #413b2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+
+  .sidebar-spacer { flex: 1; }
+
+  .sidebar-footer {
+    border-top: 1px solid #d9d5dc;
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .donate-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    border: 1px solid #cfc6d3;
+    background: rgba(255,255,255,0.45);
+    color: #3c2a5e;
+    font-family: inherit;
+    font-size: 0.81rem;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .donate-nav-btn:hover { background: var(--sidebar-hover); color: #4b4551; border-color: #6f4fa3; }
+  .donate-nav-btn.active { background: #5c5360; border-color: #d4a017; color: #4b4551; }
+
+  /* ─── Compact Topbar (All Screen Sizes) ─── */
+  .mobile-bar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 21, 40, 0.32);
+    z-index: 30;
+  }
+  .backdrop.show { display: block; }
+  .mobile-menu-btn {
+    border: 1px solid #cfc6d3;
+    background: #ffffff;
+    color: #2f2345;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  /* Unified drawer handles desktop & mobile cleanly */
+
+  /* ─── Main Area ─── */
+  .main {
+    padding: 20px 22px 36px;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (max-width: 600px) { .main { padding: 14px 12px 28px; } }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .page-head h1 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+  .page-head p { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+
+  /* ─── Filters & Course Grid ─── */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .search-input {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+    min-width: 195px;
+    font-family: inherit;
+  }
+  @media (max-width: 600px) { .search-input { margin-left: 0; width: 100%; } }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .course-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.14s, transform 0.12s;
+  }
+  .course-tile:hover { border-color: #b9a1e0; }
+  .course-tile h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .course-tile p { margin: 4px 0 0; font-size: 0.81rem; color: var(--muted); }
+  .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  .progress-bar { height: 7px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #85778e; transition: width 0.25s ease; }
+  .tile-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-white { background: #f6f3f7; border: 1px solid #d5cce3; color: #241936; }
+  .badge-black { background: #26183d; color: #4b4551; }
+  .badge-due { background: var(--gold-soft); border: 1px solid var(--gold-border); color: #554d32; }
+  .badge-ok { background: var(--accent-soft); color: var(--accent); }
+  .badge-new { background: var(--info-soft); color: var(--info); }
+  .badge-arena { background: var(--gold-soft); color: #554d32; border: 1px solid var(--gold-border); }
+  .author-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+  }
+  .author-flag { font-size: 0.92rem; line-height: 1; }
+
+  button, select, input, textarea { font-family: inherit; }
+  .btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-gold { background: var(--gold); color: #382c00; border-color: #e8d773; }
+  .btn-gold:hover:not(:disabled) { background: #ffeb72; }
+  .btn-danger { color: var(--danger); border-color: #f2c4c4; }
+  .btn-danger:hover:not(:disabled) { background: var(--danger-soft); }
+  .btn-reported { background: #fff9d9; border-color: #ffe14a; color: #4a3a00; }
+  .btn-reported:hover { background: #ffefad; }
+  .btn-sm { padding: 5px 9px; font-size: 0.77rem; }
+
+  /* ─── Trainer View ─── */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px;
+  }
+  .mode-btn {
+    flex: 1 1 100px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-btn:hover { background: var(--surface-2); color: var(--text); }
+  .mode-btn.active {
+    background: #85778e;
+    color: #ffffff;
+  }
+  .mode-btn span { display: block; font-size: 0.67rem; font-weight: 400; opacity: 0.88; color: inherit; }
+
+  .trainer-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 500px) 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .trainer-layout { grid-template-columns: 1fr; } }
+
+  .board-topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .opening-title { margin: 0; font-weight: 700; font-size: 0.98rem; }
+  .opening-meta { margin: 2px 0 0; font-size: 0.79rem; color: var(--muted); }
+
+  .timer-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--gold-soft);
+    color: #413b2d;
+    border: 1px solid var(--gold-border);
+    display: none;
+  }
+  .timer-pill.show { display: inline-block; }
+  .timer-pill.low { background: var(--danger-soft); color: var(--danger); border-color: #f5bcbc; }
+
+  .board-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #85778e;
+    border-radius: 3px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .board-grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+  .sq {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+  }
+  .sq.light { background-color: var(--sq-light); }
+  .sq.dark { background-color: var(--sq-dark); }
+  .sq.last-move::after,
+  .sq.selected::after,
+  .sq.hint-from::after,
+  .sq.hint-to::after,
+  .sq.flash-error::after,
+  .sq.flash-ok::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+  }
+  .sq.last-move::after { background: var(--sq-last); }
+  .sq.selected::after { background: var(--sq-select); }
+  .sq.hint-from::after { background: var(--sq-hint-from); }
+  .sq.hint-to::after { background: var(--sq-hint-to); }
+  .sq.flash-error::after { background: var(--sq-error); }
+  .sq.flash-ok::after { background: var(--sq-ok); }
+
+  .coord { position: absolute; font-size: 0.62rem; font-weight: 700; z-index: 2; pointer-events: none; line-height: 1; }
+  .coord-rank { top: 3px; left: 4px; }
+  .coord-file { bottom: 3px; right: 4px; }
+  .sq.light .coord { color: var(--sq-dark); }
+  .sq.dark .coord { color: var(--sq-light); }
+  .piece-svg { position: relative; z-index: 3; width: 84%; height: 84%; pointer-events: none; }
+
+  .status-banner {
+    margin-top: 9px;
+    padding: 8px 11px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .status-banner.ok { background: var(--gold-soft); border-color: var(--gold-border); color: #413b2d; }
+  .status-banner.error { background: var(--danger-soft); border-color: #f5bcbc; color: #7f1d1d; }
+  .status-banner.info { background: var(--accent-soft); border-color: #c4b5fd; color: #442878; }
+  .status-banner.warn { background: var(--gold-soft); border-color: var(--gold-border); color: #413b2d; }
+
+  .board-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+
+  .moves-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 9px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 7px;
+    min-height: 44px;
+    align-items: center;
+  }
+  .move-num { color: var(--muted); }
+  .move-chip { padding: 2px 5px; border-radius: 4px; cursor: pointer; }
+  .move-chip.current { background: var(--accent); color: #fffefa; font-weight: 700; }
+  .move-chip.hidden-move { color: #998ab2; background: #e8e3eb; cursor: default; }
+  .move-chip.past:hover { background: #e2dce5; }
+
+  .note-box {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    background: #fffefa;
+    border-left: 3px solid var(--gold);
+    padding: 8px 10px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .var-list { display: flex; flex-direction: column; gap: 5px; max-height: 300px; overflow-y: auto; }
+  .var-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 3px;
+    background: var(--surface); cursor: pointer; text-align: left; width: 100%; font-size: 0.82rem;
+  }
+  .var-row:hover { background: var(--surface-2); }
+  .var-row.active { border-color: var(--gold); background: var(--gold-soft); font-weight: 600; }
+
+  /* ─── Stats, Settings, Creator, Donate ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .stat-card span { font-size: 0.78rem; color: var(--muted); display: block; }
+  .stat-card strong { font-size: 1.5rem; font-weight: 700; display: block; margin-top: 2px; color: var(--text); font-variant-numeric: tabular-nums; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px; font-size: 0.86rem; background: var(--surface);
+  }
+  .field textarea { min-height: 76px; resize: vertical; }
+
+  .settings-stack { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
+  .lang-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lang-pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 3px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  }
+  .lang-pill.active { background: var(--accent); border-color: var(--accent); color: #fffefa; }
+
+  .donate-box { max-width: 640px; }
+  .donate-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+  .donate-card { border: 1px solid var(--gold-border); border-radius: 6px; padding: 12px; background: var(--gold-soft); font-size: 0.82rem; }
+  .donate-card strong { display: block; margin-bottom: 4px; font-size: 0.9rem; color: #413b2d; }
+
+  .confirm-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding: 9px 11px; border-radius: 3px;
+    background: var(--danger-soft); border: 1px solid #f5bcbc; font-size: 0.82rem; color: #7f1d1d;
+  }
+  .confirm-bar.show { display: flex; flex-wrap: wrap; }
+  .hint-small { font-size: 0.78rem; color: var(--muted); margin: 6px 0 0; }
+
+  /* Premium Editorial Polish */
+  .card, .course-tile, .stat-card {
+    box-shadow: 0 1px 2px rgba(44, 33, 64, 0.04), 0 4px 12px rgba(44, 33, 64, 0.025);
+    border-color: #e4dcf2;
+  }
+  .board-wrap {
+    box-shadow: 0 8px 24px rgba(76, 53, 117, 0.11);
+    border: 1px solid #a992d1;
+  }
+  .page-head h1 {
+    letter-spacing: -0.028em;
+    font-weight: 750;
+  }
+  .sidebar {
+    box-shadow: none;
+  }
+  .course-tile {
+    padding: 16px;
+    gap: 12px;
+  }
+  .course-tile h3 {
+    letter-spacing: -0.015em;
+    font-size: 1.02rem;
+  }
+  .card-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e6e1e8;
+    align-items: center;
+  }
+  .comment-drawer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e6e1e8;
+  }
+  .comment-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+  }
+  .comment-item {
+    background: var(--bg);
+    border: 1px solid #ebe4f5;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 0.79rem;
+    line-height: 1.38;
+  }
+  .comment-form {
+    display: flex;
+    gap: 6px;
+  }
+  .comment-form input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 0.8rem;
+  }
+  .btn {
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #70647a;
+  }
+
+  /* Varyantika editorial treatment: flat surfaces, measured corners, clear board focus. */
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .page-head h1, .logo-text strong { font-family: Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.025em; }
+  .card, .course-tile, .stat-card { box-shadow: none; border-color: var(--border); border-radius: 5px; }
+  .board-wrap { box-shadow: none; border-color: #8f8298; border-radius: 2px; }
+  .sidebar { box-shadow: none; }
+  .course-grid { display: block; border-top: 1px solid var(--border); }
+  .course-tile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 250px); align-items: center; gap: 18px; padding: 14px 10px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+  .course-tile:hover { background: #f0edf2; }
+  .course-tile > div:last-child { min-width: 0; }
+  @media (max-width: 680px) { .course-tile { grid-template-columns: 1fr; gap: 10px; padding: 14px 4px; } }
+  .btn, .mode-btn, .filter-chip, .nav-btn, .lang-pill, .mobile-menu-btn { border-radius: 4px; }
+  .btn-primary, .mode-btn.active { background: #e4dce9; color: #302c35; border-color: #cfc3d7; }
+  .btn-primary:hover:not(:disabled), .mode-btn.active:hover { background: #d9cfdf; }
+  .filter-chip.active { background: var(--accent); color: #fffefa; border-color: var(--accent); }
+  .course-sort { border:1px solid var(--border); border-radius:4px; padding:7px 9px; background:var(--surface); color:var(--ink); font:inherit; font-size:.78rem; }
+  .creator-board-wrap { max-width:520px; margin:12px 0 16px; padding:14px; border:1px solid var(--border); background:var(--surface); }
+  .creator-board-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .creator-board { width:min(100%,440px); aspect-ratio:1; display:grid; grid-template-columns:repeat(8,1fr); border:1px solid var(--border-strong); overflow:hidden; }
+  .creator-board .sq { width:100%; height:auto; aspect-ratio:1; display:grid; place-items:center; padding:0; border:0; border-radius:0; cursor:pointer; }
+  .creator-board .sq.light { background:#eee8d9; } .creator-board .sq.dark { background:#879b89; }
+  .creator-board .sq.selected { box-shadow:inset 0 0 0 4px #d5a83a; }
+  .creator-board .piece-svg { width:78%; height:78%; }
+  .nav-btn.active { box-shadow: inset 3px 0 0 var(--gold); }
+  .progress-fill { background: var(--accent); }
+  .opening-title, .stat-card strong, .timer-pill, .tile-meta { font-variant-numeric: tabular-nums; }
+  .course-tile:hover { border-color: #b5a9bd; transform: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #75647e; outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <div class="topbar-left">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰ Menü</button>
+    <strong style="font-size:0.98rem; letter-spacing:-0.02em; color:var(--text);">Varyantika</strong>
+  </div>
+  <span class="badge badge-arena" id="topbarUserBadge">Misafir</span>
+</div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      <div class="logo-text">
+        <strong>Varyantika</strong>
+        <span data-i18n="tagline">Free for everyone</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-btn active" data-view="courses"><span data-i18n="nav_courses">Kurslar</span></button>
+      <button class="nav-btn" data-view="trainer">
+        <span data-i18n="nav_trainer">Çalışma Tahtası</span>
+        <span class="nav-pill" id="navDuePill" style="display:none;">0</span>
+      </button>
+      <button class="nav-btn" data-view="community"><span data-i18n="nav_community">Topluluk</span></button>
+      <button class="nav-btn" data-view="connect"><span data-i18n="nav_connect">Chess.com / Lichess</span></button>
+      <button class="nav-btn" data-view="creator"><span data-i18n="nav_creator">Kurs Oluştur</span></button>
+      <button class="nav-btn" data-view="leaderboard"><span data-i18n="nav_leaderboard">Lider Tablosu</span></button>
+      <button class="nav-btn" data-view="stats"><span data-i18n="nav_stats">İstatistikler</span></button>
+      <button class="nav-btn" data-view="settings"><span data-i18n="nav_settings">Ayarlar</span></button>
+    </div>
+
+    <div class="sidebar-account" id="sidebarAccount">
+      <div class="avatar-dot" id="sidebarAvatar">?</div>
+      <span id="sidebarUserText">Misafir</span>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-footer">
+      <button class="donate-nav-btn" data-view="donate">
+        <span data-i18n="nav_donate">Bağış Yap (İsteğe Bağlı)</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- VIEW 1: COURSES -->
+    <section class="view active" id="view-courses">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="courses_title">Açılış Kursları</h1>
+          <p data-i18n="courses_sub">Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.</p>
+        </div>
+        <button class="btn btn-gold" id="btnQuickPractice" data-i18n="btn_start_due">Tekrar Bekleyenleri Başlat</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-chip active" data-filter="all" data-i18n="f_all">Tümü</button>
+        <button class="filter-chip" data-filter="w" data-i18n="f_white">Beyaz</button>
+        <button class="filter-chip" data-filter="b" data-i18n="f_black">Siyah</button>
+        <button class="filter-chip" data-filter="e4">1.e4</button>
+        <button class="filter-chip" data-filter="d4">1.d4</button>
+        <input class="search-input" id="courseSearch" placeholder="Search opening...">
+        <label for="courseSort" class="hint-small" style="margin:0;" data-i18n="course_sort_label">Sırala</label>
+        <select id="courseSort" class="course-sort">
+          <option value="frequency" data-i18n="course_sort_frequency">En sık oynanan</option>
+          <option value="haram" data-i18n="course_sort_haram">En Haramball</option>
+          <option value="halal" data-i18n="course_sort_halal">En Helalball</option>
+          <option value="arena" data-i18n="course_sort_arena">Varyantika Elo</option>
+          <option value="name" data-i18n="course_sort_name">Ada göre</option>
+        </select>
+        <span id="courseInventory" class="hint-small" style="margin:0;"></span>
+        <span id="courseSortStatus" class="hint-small" style="margin:0;"></span>
+      </div>
+
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- VIEW 2: TRAINER -->
+    <section class="view" id="view-trainer">
+      <div class="mode-bar">
+        <button class="mode-btn" data-mode="learn"><span data-i18n="m_learn">Tahtada Gez</span></button>
+        <button class="mode-btn active" data-mode="practice"><span data-i18n="m_practice">Hatırlama</span></button>
+        <button class="mode-btn" data-mode="drill"><span data-i18n="m_drill">Seri</span></button>
+        <button class="mode-btn" data-mode="time"><span data-i18n="m_time">Sprint</span></button>
+        <button class="mode-btn" data-mode="puzzle"><span data-i18n="m_puzzle">Açılış Sorusu</span></button>
+        <button class="mode-btn" data-mode="arena"><span data-i18n="m_arena">Varyantika Elo</span></button>
+      </div>
+
+      <div class="trainer-layout">
+        <div class="card">
+          <div class="board-topbar">
+            <div>
+              <p class="opening-title" id="currentTitle">Italian Game</p>
+              <p class="opening-meta" id="currentMeta">Giuoco Piano</p>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span class="timer-pill" id="timerPill">60s</span>
+              <span class="badge badge-white" id="sideBadge">White</span>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board-grid" id="boardGrid" role="grid" aria-label="Chessboard"></div>
+          </div>
+
+          <div class="status-banner info" id="statusBanner">
+            <span id="statusText"></span>
+            <span id="stepCounter" style="font-size:0.78rem; font-weight:700; white-space:nowrap;">0/0</span>
+          </div>
+
+          <div class="progress-bar" style="margin-top:7px;">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+
+          <div class="board-actions" id="playActions">
+            <button class="btn btn-primary" id="btnHint">Hint</button>
+            <button class="btn" id="btnRestart" data-i18n="btn_restart">Baştan</button>
+            <button class="btn" id="btnFlip" data-i18n="btn_flip">Çevir</button>
+            <button class="btn" id="btnSound">Ses</button>
+            <button class="btn btn-gold" id="btnNextLine" style="display:none;" data-i18n="btn_next_line">Sonraki →</button>
+          </div>
+
+          <div class="board-actions" id="learnActions" style="display:none;">
+            <button class="btn" id="btnPrev" data-i18n="btn_prev">← Önceki</button>
+            <button class="btn btn-primary" id="btnNext" data-i18n="btn_next">Sonraki →</button>
+            <button class="btn" id="btnAutoPlay">Auto</button>
+            <button class="btn" id="btnStudyStart" data-i18n="btn_restart">Baştan</button>
+            <button class="btn" id="btnFlipLearn" data-i18n="btn_flip">Çevir</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--muted);">
+                <label for="depthSelect" data-i18n="lbl_depth">Derinlik:</label>
+                <select id="depthSelect" style="border:1px solid var(--border); border-radius:7px; padding:4px 7px;">
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                  <option value="all" selected>All</option>
+                </select>
+                <span class="hint-small" data-i18n="depth_help" style="margin:0; max-width:290px;">3/5 tam hamle boyunca gösterir; Tümü seçilen açılış satırının tamamını gösterir.</span>
+              </div>
+              <span id="modeInfo" class="hint-small" style="margin:0;"></span>
+            </div>
+
+            <div class="moves-box" id="movesBox"></div>
+            <div class="note-box" id="noteBox"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:0.92rem;" id="varPanelTitle">Variations</strong>
+              <button class="btn btn-sm" id="btnBackCourses" data-i18n="btn_back_courses">← Kurslar</button>
+            </div>
+            <div class="frequency-tools">
+              <button class="btn btn-sm btn-gold" id="btnLoadFrequency" data-i18n="freq_load">Tüm sıklıkları getir</button>
+              <label for="frequencySort" data-i18n="freq_sort_label">Sırala</label>
+              <select id="frequencySort">
+                <option value="frequency" data-i18n="freq_sort_common">En sık</option>
+                <option value="haram" data-i18n="freq_sort_haram">Haramball</option>
+                <option value="halal" data-i18n="freq_sort_helal">Helalball</option>
+              </select>
+              <span id="frequencyStatus" class="hint-small" style="margin:0;"></span>
+            </div>
+            <div class="var-list" id="varList"></div>
+            <p class="hint-small" style="margin-bottom:0;" data-i18n="freq_style_note">Haramball oranı beraberlik payıdır; Helalball oranı sonuçlanan oyunların payıdır. Bu esprili gösterge gerçek saldırganlık ölçümü değildir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: COMMUNITY COURSES -->
+    <section class="view" id="view-community">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="comm_title">Topluluk Kursları</h1>
+          <p data-i18n="comm_sub">Kendi kursların bu tarayıcıda saklanır. Bu dosya ortak sunucuya yükleme yapmaz.</p>
+        </div>
+        <button class="btn btn-primary" id="btnGoCreator">+ Yeni Kurs</button>
+      </div>
+      <div class="course-grid" id="communityGrid"></div>
+    </section>
+
+    <!-- VIEW: CHESS.COM & LICHESS CONNECT -->
+    <section class="view" id="view-connect">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="conn_title">Chess.com & Lichess Bağla</h1>
+          <p data-i18n="conn_sub">Son oyunlarını çekip açılışta hangi hamlede teoriden saptığını gör.</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:740px; margin-bottom:14px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="connPlatform">Platform</label>
+            <select id="connPlatform">
+              <option value="chesscom">Chess.com</option>
+              <option value="lichess">Lichess</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="connUsername">Username</label>
+            <input id="connUsername" placeholder="hikaru / magnuscarlsen">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" id="btnDemoGames" data-i18n="btn_demo_games">Son gerçek oyunları getir ve analiz et</button>
+          <span id="connMsg" class="hint-small" style="margin:0;"></span>
+        </div>
+        <div class="field" style="margin-top:14px;">
+          <label for="lichessExplorerToken" data-i18n="freq_token_label">Lichess veri tokeni (isteğe bağlı)</label>
+          <input id="lichessExplorerToken" type="password" autocomplete="off" placeholder="lip_…">
+          <span class="hint-small" data-i18n="freq_token_note">Açılış sıklığı, Lichess’in dereceli oyun havuzundan hesaplanır. Token yalnızca bu sayfa açıkken bellekte tutulur.</span>
+          <a href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener noreferrer" data-i18n="freq_token_link">Lichess’te token oluştur</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnUseExplorerToken" data-i18n="freq_token_use">Bu oturumda kullan</button>
+            <button class="btn btn-sm" id="btnClearExplorerToken" data-i18n="freq_token_clear">Tokenı temizle</button>
+          </div>
+          <span id="frequencyTokenStatus" class="hint-small" style="margin:0;"></span>
+        </div>
+      </div>
+
+      <div id="connSummary" class="stats-grid" style="display:none; max-width:740px;"></div>
+      <div id="connResults" style="max-width:740px; display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+
+    <!-- VIEW 3: CREATOR -->
+    <section class="view" id="view-creator">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="creator_title">Kendi Varyantını Ekle</h1>
+          <p data-i18n="creator_sub">Öğrenmek istediğin özel bir açılış satırını koordinat olarak ekleyip ezberleyebilirsin.</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:680px;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="newCourseName" data-i18n="lbl_course_name">Kurs Adı</label>
+            <input id="newCourseName" placeholder="King's Gambit">
+          </div>
+          <div class="field">
+            <label for="newVarName" data-i18n="lbl_var_name">Varyant Adı</label>
+            <input id="newVarName" placeholder="Accepted (2...exf4)">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="newSide" data-i18n="lbl_side">Taraf</label>
+            <select id="newSide">
+              <option value="w" data-i18n="f_white">Beyaz</option>
+              <option value="b" data-i18n="f_black">Siyah</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newCat" data-i18n="lbl_group">Grup</label>
+            <select id="newCat">
+              <option value="e4">1.e4</option>
+              <option value="d4">1.d4</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="newAuthorName" data-i18n="lbl_author">Katkı sahibi</label>
+            <input id="newAuthorName" maxlength="48" placeholder="Ad / kullanıcı adı">
+          </div>
+          <div class="field">
+            <label for="newCountry" data-i18n="lbl_country">Ülke</label>
+            <select id="newCountry">
+              <option value="🇹🇷|Türkiye">🇹🇷 Türkiye</option><option value="🇩🇪|Deutschland">🇩🇪 Deutschland</option>
+              <option value="🇬🇧|United Kingdom">🇬🇧 United Kingdom</option><option value="🇺🇸|United States">🇺🇸 United States</option>
+              <option value="🇮🇳|India">🇮🇳 India</option><option value="🌐|International">🌐 International</option>
+              <option value="🇨🇳|China">🇨🇳 China</option><option value="🇷🇺|Russia">🇷🇺 Russia</option>
+              <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Avrupa">🇪🇺 Avrupa</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="max-width:220px;">
+          <label for="newElo" data-i18n="lbl_elo">Elo</label>
+          <input id="newElo" type="number" min="400" max="3000" value="1200">
+        </div>
+        <div class="creator-board-wrap">
+          <div class="creator-board-head">
+            <strong data-i18n="creator_board_title">Hamleleri tahtadan kur</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="btnCreateUndo" data-i18n="creator_undo">Geri al</button>
+              <button class="btn btn-sm" id="btnCreateReset" data-i18n="creator_reset">Tahtayı sıfırla</button>
+            </div>
+          </div>
+          <p class="hint-small" data-i18n="creator_board_help">Taşın bulunduğu kareye, sonra gideceği kareye tıkla. Hamleler aşağıdaki koordinat alanına eklenir.</p>
+          <div class="creator-board" id="creatorBoard" role="group" aria-label="Kurs oluşturma tahtası"></div>
+          <span id="creatorBoardStatus" class="hint-small" style="margin:6px 0 0;"></span>
+        </div>
+        <div class="field">
+          <label for="newMoves" data-i18n="lbl_moves">Hamleler</label>
+          <textarea id="newMoves" placeholder="e2e4 e7e5 f2f4 e5f4 g1f3 d7d5"></textarea>
+        </div>
+        <div class="field">
+          <label for="newDesc">Yorum / Açıklama (Not)</label>
+          <textarea id="newDesc" placeholder="Bu açılışın ana fikri, tuzakları veya rakipten beklediğin hamleler…" style="min-height:60px;"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnAddCustom" data-i18n="btn_save_var">Kaydet</button>
+          <span id="creatorMsg" class="hint-small" style="margin:0;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: LEADERBOARD -->
+    <section class="view" id="view-leaderboard">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="lb_title">Lider Tablosu</h1>
+          <p data-i18n="lb_sub">Örnek sıralama ve senin canlı skorların.</p>
+        </div>
+      </div>
+
+      <div class="filters" style="margin-bottom:12px;">
+        <button class="filter-chip" data-lb="drill" data-i18n="lb_tab_drill">Drill Serisi</button>
+        <button class="filter-chip" data-lb="time" data-i18n="lb_tab_time">Zaman Yarışı</button>
+        <button class="filter-chip active" data-lb="arena" data-i18n="lb_tab_arena">Varyantika Elo</button>
+      </div>
+
+      <div class="card" style="max-width:740px;">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Oyuncu</th>
+                <th>Ülke</th>
+                <th style="text-align:right;" id="lbScoreHead">Seri</th>
+              </tr>
+            </thead>
+            <tbody id="lbTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="max-width:740px; margin-top:12px;">
+        <h3 data-i18n="lb_scoring_title" style="margin:0 0 7px;">Puanlama nasıl çalışır?</h3>
+        <p data-i18n="lb_scoring_body" style="margin:0; color:var(--muted); font-size:0.9rem;">Kurs kartlarındaki 50–100 zorluk puanı açılışın tahmini öğrenme zorluğunu gösterir; Elo değildir. Varyantika Elo, her açılışta ayrı tuttuğun çalışma puanıdır: 950’den başlar, yalnızca bu modda hatasız ve ipucusuz bitiriş +18, hata veya ipucu −10 getirir. Tabloda açılış puanlarının en yükseği gösterilir.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STATS -->
+    <section class="view" id="view-stats">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="stats_title">İstatistikler</h1>
+          <p data-i18n="stats_sub">Tüm ilerlemen cihazında saklanır.</p>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <strong style="display:block; margin-bottom:8px; font-size:0.95rem;" data-i18n="stats_table_title">Kurs Bazlı İlerleme & Varyantika Elo</strong>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_course">Kurs</th>
+                <th data-i18n="th_side">Taraf</th>
+                <th data-i18n="th_mastered">Ezberlenen</th>
+                <th data-i18n="th_due">Tekrar</th>
+                <th data-i18n="th_arena">Varyantika Elo</th>
+              </tr>
+            </thead>
+            <tbody id="statsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS (Account + Language + Sound + Reset) -->
+    <section class="view" id="view-settings">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="settings_title">Ayarlar</h1>
+          <p data-i18n="settings_sub">Hesap, dil seçimi ve tercihlerini buradan yönetebilirsin.</p>
+        </div>
+      </div>
+
+      <div class="settings-stack">
+        <!-- Account Card -->
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:1.02rem;" data-i18n="acc_title">Hesap / Oturum Aç</h2>
+          <div id="signedOutBox">
+            <p class="hint-small" style="margin:0 0 10px;" data-i18n="acc_note">Bu prototipte oturum bilgileri yalnızca bu tarayıcıda saklanır.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="accName" data-i18n="acc_name">Kullanıcı Adı</label>
+                <input id="accName" placeholder="Alex">
+              </div>
+              <div class="field">
+                <label for="accEmail" data-i18n="acc_email">E-posta</label>
+                <input id="accEmail" type="email" placeholder="alex@example.com">
+              </div>
+              <div class="field">
+                <label for="accCountry" data-i18n="acc_country">Ülke (isteğe bağlı)</label>
+                <select id="accCountry">
+                  <option value="" data-i18n="country_none">Seçme</option>
+                  <option value="🇹🇷|Türkiye">🇹🇷 Türkiye</option><option value="🇩🇪|Deutschland">🇩🇪 Deutschland</option>
+                  <option value="🇬🇧|United Kingdom">🇬🇧 United Kingdom</option><option value="🇺🇸|United States">🇺🇸 United States</option>
+                  <option value="🇮🇳|India">🇮🇳 India</option><option value="🌐|International">🌐 International</option>
+                  <option value="🇨🇳|China">🇨🇳 China</option><option value="🇷🇺|Russia">🇷🇺 Russia</option>
+                  <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Avrupa">🇪🇺 Avrupa</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btnSignIn" data-i18n="btn_sign_in">Oturum Aç</button>
+              <span id="accMsg" class="hint-small" style="margin:0;"></span>
+            </div>
+          </div>
+          <div id="signedInBox" style="display:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div>
+                <strong id="signedInName" style="font-size:1rem;"></strong>
+                <div id="signedInEmail" class="hint-small" style="margin:2px 0 0;"></div>
+                <div id="signedInCountry" class="hint-small" style="margin:2px 0 0;"></div>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btnSignOut" data-i18n="btn_sign_out">Çıkış Yap</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Card -->
+        <div class="card">
+          <h2 style="margin:0 0 8px; font-size:1.02rem;" data-i18n="lang_title">Dil / Language / Sprache</h2>
+          <div class="lang-pills">
+            <button class="lang-pill" data-lang="tr">Türkçe</button>
+            <button class="lang-pill" data-lang="en">English</button>
+            <button class="lang-pill" data-lang="de">Deutsch</button>
+          </div>
+        </div>
+
+        <!-- Preferences & Reset Card -->
+        <div class="card">
+          <h2 style="margin:0 0 10px; font-size:1.02rem;" data-i18n="pref_title">Tercihler & Veri</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" id="btnSettingsSound">Sound</button>
+            <button class="btn btn-danger" id="btnResetAsk" data-i18n="btn_reset_all">Tüm Verileri Sıfırla</button>
+          </div>
+          <div class="confirm-bar" id="confirmReset">
+            <span data-i18n="reset_confirm_msg">Tüm ilerleme ve ayarlar silinsin mi?</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-danger btn-sm" id="btnResetYes" data-i18n="btn_yes_reset">Evet, Sıfırla</button>
+              <button class="btn btn-sm" id="btnResetNo" data-i18n="btn_cancel">İptal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: OPTIONAL DONATIONS -->
+    <section class="view" id="view-donate">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="donate_title">Bağış</h1>
+          <p data-i18n="donate_sub">Bağış isteğe bağlıdır; tüm çalışma özellikleri ücretsizdir.</p>
+        </div>
+      </div>
+      <div class="card donate-box">
+        <p style="margin-top:0; font-size:0.9rem;" data-i18n="donate_p1">
+          Varyantika'nın geliştirilmesine gönüllü bağışla katkı sağlayabilirsin.
+        </p>
+        <div class="donate-methods">
+          <div class="donate-card">
+            <strong data-i18n="don_free">Ücretsiz katkı</strong>
+            <span data-i18n="don_share">Varyantika'yı arkadaşlarınla paylaşabilirsin.</span>
+          </div>
+          <div class="donate-card">
+            <strong data-i18n="don_note_title">Yapım Notu</strong>
+            <span data-i18n="don_note">Emir Ege Yüce ve Codex tarafından 1 gün içinde yapıldı.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// ─── i18n Dictionary (TR / EN / DE) ───
+const I18N = {
+  tr: {
+    nav_leaderboard: "Lider Tablosu", lb_title: "Lider Tablosu", lb_sub: "Gerçek skor sunucusu olmadığı için yalnızca bu cihazdaki kullanıcı gösterilir.", lb_tab_drill: "Drill Serisi", lb_tab_time: "Zaman Yarışı", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill Serisi", lb_score_time: "Zaman Skoru", lb_score_arena: "Varyantika Elo", lb_sign_in: "Gerçek yerel oyuncu skorunu görmek için Ayarlar'da kullanıcı adı belirle.",
+    nav_community: "Topluluk", nav_connect: "Chess.com / Lichess", comm_title: "Topluluk Kursları", comm_sub: "Kendi kursların bu tarayıcıda saklanır. Bu dosya ortak sunucuya yükleme yapmaz. Beğenebilir ve hemen çalışabilirsin.", conn_title: "Chess.com & Lichess Bağla", conn_sub: "Son oyunlarını çekip açılışta hangi hamlede teoriden saptığını ve nerede hata yaptığını gör.", btn_fetch_games: "Oyunları Analiz Et", btn_demo_games: "Örnek Oyunlarla Dene",
+    tagline: "Herkes için ücretsiz",
+    nav_courses: "Kurslar", nav_trainer: "Çalışma Tahtası", nav_creator: "Kurs Oluştur",
+    btn_demo_games: "Son gerçek oyunları getir ve analiz et", course_sort_default: "Önerilen sıra", course_sort_frequency: "En sık oynanan", course_sort_haram: "En sağlam · Haramball", course_sort_halal: "En atak · Helalball", course_sort_arena: "Kişisel Varyantika Elo", course_sort_name: "Ada göre", course_sort_label: "Sırala", course_inventory: "{courses} açılış · {lines} varyant", course_sort_need_data: "Gerçek oynanma sıklığı için tahtada Lichess verisini bir kez yükle.",
+    depth_help: "3/5 tam hamle boyunca gösterir; Tümü seçilen açılış satırının tamamını gösterir.", arena_rating_help: "Yalnızca Varyantika Elo modunda satırı hatasız ve ipucusuz bitirince +18, hata yapınca veya ipucu kullanınca −10 alırsın. Diğer çalışma modları puanı değiştirmez. Başlangıç 950; çevrimiçi rakiplere karşı Elo değildir.", rating_unplayed: "başlangıç puanı", difficulty_badge: "Zorluk", difficulty_help: "50–100 arası tahmini açılış zorluğu; teori miktarı, varyant dallanması ve taktik karmaşıklığa göre belirlenir. Bu, kazanılan Elo değildir.", lb_scoring_title: "Puanlama nasıl çalışır?", lb_scoring_body: "Kurs kartlarındaki 50–100 zorluk puanı açılışın tahmini öğrenme zorluğunu gösterir; Elo değildir. Varyantika Elo, her açılışta ayrı tuttuğun çalışma puanıdır: 950’den başlar, yalnızca bu modda hatasız ve ipucusuz bitiriş +18, hata veya ipucu −10 getirir. Tabloda açılış puanlarının en yükseği gösterilir.", difficulty_badge: "Schwierigkeit", difficulty_help: "Geschätzte Eröffnungsschwierigkeit von 50 bis 100, basierend auf Theorieumfang, Variantenverzweigung und taktischer Komplexität. Das ist keine erspielte Elo-Zahl.", lb_scoring_title: "So funktioniert die Wertung", lb_scoring_body: "Der Schwierigkeitswert 50–100 auf den Kurskarten schätzt, wie schwer eine Eröffnung zu lernen ist; er ist keine Elo-Zahl. Fehlerfreie Linien ohne Hinweise bringen +18, Fehler oder Hinweise −10. Die Rangliste zeigt deinen höchsten Eröffnungswert.", th_arena: "Varyantika Elo", creator_board_title: "Hamleleri tahtadan kur", creator_board_help: "Taşın bulunduğu kareye, sonra gideceği kareye tıkla. Hamleler koordinat alanına eklenir. Şah güvenliği, geçerken alma ve rok tehdidi tam denetlenmez.", creator_undo: "Geri al", creator_reset: "Tahtayı sıfırla", creator_need_piece: "Önce taş seç.", creator_wrong_turn: "Sıra bu renkte değil.", creator_illegal: "Bu taş bu kareye gidemez.", creator_board_move: "Hamle eklendi.",
+    conn_need_user: "Gerçek oyunları getirmek için platformu ve kullanıcı adını gir.", conn_loading: "Gerçek oyunlar yükleniyor…", conn_failed: "Oyunlar API'den alınamadı. Platformu, kullanıcı adını ve bağlantıyı kontrol et.", conn_loaded_chesscom: "Chess.com'dan gerçek oyunlar yüklendi:", conn_loaded_lichess: "Lichess'ten gerçek oyunlar yüklendi:",
+    nav_stats: "İstatistikler", nav_settings: "Ayarlar", nav_donate: "Bağış",
+    guest: "Misafir",
+    courses_title: "Açılış Kursları",
+    courses_sub: "Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.",
+    btn_start_due: "Tekrar Bekleyenleri Başlat",
+    f_all: "Tümü", f_white: "Beyaz", f_black: "Siyah",
+    search_ph: "Açılış ara… (ör. İtalyan, Sicilya)",
+    no_course: "Eşleşen kurs bulunamadı.",
+    btn_train: "Çalış", btn_learn: "Öğren",
+    variations: "varyant", mastered_word: "ezber", due_word: "tekrar",
+    m_learn: "Tahtada Gez", m_practice: "Hatırlama", m_drill: "Seri", m_time: "Sprint", m_puzzle: "Açılış Sorusu", m_arena: "Varyantika Elo",
+    btn_restart: "Baştan", btn_flip: "Çevir", btn_next_line: "Sonraki →", btn_prev: "← Önceki", btn_next: "Sonraki →",
+    btn_auto: "Otomatik Oynat", btn_stop: "Durdur", btn_back_courses: "← Kurslar",
+    sound_on: "Ses: Açık", sound_off: "Ses: Kapalı",
+    freq_load: "Tüm sıklıkları getir", freq_sort_label: "Sırala", freq_sort_common: "En sık", freq_sort_haram: "Haramball/sağlamlık", freq_sort_helal: "Helalball/ataklık", freq_games: "oyun", freq_draw: "beraberlik", freq_decisive: "sonuçlu",
+    freq_style_note: "Haramball (sağlamlık) ve Helalball (ataklık) 0–100 arası, açılışın tipik yapısına göre verilmiş editoryal tahminlerdir. Lichess’ten gelen beraberlik ve sonuçlu oyun oranları ayrı gösterilir.",
+    freq_token_label: "Lichess veri tokeni (isteğe bağlı)", freq_token_note: "Sıklık, Lichess dereceli oyun havuzuna göre hesaplanır. Token yalnızca bu sayfa açıkken bellekte tutulur.", freq_token_link: "Lichess’te token oluştur", freq_token_use: "Bu oturumda kullan", freq_token_clear: "Tokenı temizle", freq_token_ready: "Token bu oturumda kullanılacak.", freq_token_cleared: "Token temizlendi.",
+    freq_need_token: "Veriyi almak için Lichess tokenını ekle.", freq_loading: "Sıklıklar alınıyor…", freq_loaded: "Lichess oyun havuzundan güncellendi.", freq_sample_games: "başlangıç konumu oyunu örneği.", freq_unauthorized: "Token geçersiz veya yetkisiz (401). Lichess tokenını kontrol et.", freq_rate_limit: "Lichess istek sınırına ulaşıldı (429). Bir dakika bekleyip tekrar dene.", freq_failed: "Sıklık verisi alınamadı. Bağlantıyı veya tokenı kontrol et.", freq_empty: "Bu satır için örnek havuzunda oyun bulunamadı.",
+    hint_1: "İpucu (1/3)", hint_2: "Hedefi Göster (2/3)", hint_3: "Hamleyi Yap (3/3)",
+    lbl_depth: "Derinlik:", depth_all: "Tamamı", depth_help: "3/5 tam hamle boyunca gösterir; Tümü seçilen açılış satırının tamamını gösterir.",
+    msg_learn: "Öğren modundasın: hamleleri adım adım gez.",
+    msg_puzzle: "Kritik konum! Bu açılışta en doğru hamleyi bul.",
+    msg_opp: "Rakip oynuyor…", msg_your_turn: "Sıra sende: doğru hamleyi oyna.",
+    msg_wrong: "Yanlış hamle. Tekrar dene veya İpucu al.",
+    msg_hidden: "Hamleler gizli. Tahtadan doğru hamleyi kendin bul.",
+    msg_var_hidden: "Rakibin varyantı gizli",
+    creator_title: "Kendi Varyantını Ekle", creator_sub: "Özel bir açılış satırını koordinat olarak ekleyip ezberleyebilirsin.",
+    lbl_course_name: "Kurs Adı", lbl_var_name: "Varyant Adı", lbl_side: "Taraf", lbl_group: "Grup", lbl_moves: "Hamleler", lbl_author: "Katkı sahibi", lbl_country: "Ülke", lbl_elo: "Elo",
+    btn_save_var: "Kaydet", msg_saved: "Kaydedildi! Kurslar ekranından hemen çalışabilirsin.",
+    stats_title: "İstatistikler", stats_sub: "Tüm ilerlemen cihazında saklanır.", stats_table_title: "Kurs Bazlı İlerleme & Hatırlama Puanı",
+    th_course: "Kurs", th_side: "Taraf", th_mastered: "Ezberlenen", th_due: "Tekrar",
+    sc_total: "Toplam Varyant", sc_mastered: "Ezberlenen", sc_due: "Tekrar Bekleyen", sc_today: "Bugün Çalışılan", sc_drill: "Drill Rekoru", sc_time: "Zaman Rekoru",
+    settings_title: "Ayarlar", settings_sub: "Hesap, dil seçimi ve tercihlerini buradan yönetebilirsin.",
+    acc_title: "Hesap / Oturum Aç", acc_note: "Bu prototipte oturum bilgileri yalnızca bu tarayıcıda saklanır.",
+    acc_name: "Kullanıcı Adı", acc_email: "E-posta (isteğe bağlı)", acc_country: "Ülke (isteğe bağlı)", country_none: "Seçme", btn_sign_in: "Oturum Aç", btn_sign_out: "Çıkış Yap", acc_email_empty: "E-posta eklenmedi.",
+    acc_err: "Kullanıcı adını gir.", acc_err_email: "E-posta biçimini düzelt veya alanı boş bırak.",
+    lang_title: "Dil / Language / Sprache", pref_title: "Tercihler & Veri",
+    btn_reset_all: "Tüm Verileri Sıfırla", reset_confirm_msg: "Tüm ilerleme ve ayarlar silinsin mi?", btn_yes_reset: "Evet, Sıfırla", btn_cancel: "İptal",
+    donate_title: "Bağış", donate_sub: "Bağış isteğe bağlıdır; tüm çalışma özellikleri ücretsizdir.",
+    donate_p1: "Varyantika'nın geliştirilmesine gönüllü bağışla katkı sağlayabilirsin.",
+    don_note_title: "Yapım Notu", don_note: "Emir Ege Yüce ve Codex tarafından 1 gün içinde yapıldı.", don_free: "Ücretsiz katkı", don_share: "Varyantika'yı arkadaşlarınla paylaşabilirsin."
+  },
+  en: {
+    nav_leaderboard: "Leaderboard", lb_title: "Leaderboard", lb_sub: "There is no shared score server, so only the user on this device is shown.", lb_tab_drill: "Drill Streak", lb_tab_time: "Time Sprint", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill Streak", lb_score_time: "Time Score", lb_score_arena: "Varyantika Elo", lb_sign_in: "Set a username in Settings to see the real local player's scores.",
+    nav_community: "Community", nav_connect: "Chess.com / Lichess", comm_title: "Community Courses", comm_sub: "Courses you create stay in this browser; this file has no shared upload service. Like and train any course instantly.", conn_title: "Connect Chess.com & Lichess", conn_sub: "Pull recent games to spot where you deviated from theory and drill weak openings.", btn_fetch_games: "Analyze Games", btn_demo_games: "Load and analyze recent real games",
+    tagline: "Free for everyone",
+    nav_courses: "Courses", nav_trainer: "Trainer Board", nav_creator: "Create Course",
+    nav_stats: "Statistics", nav_settings: "Settings", nav_donate: "Donate",
+    guest: "Guest",
+    courses_title: "Opening Courses",
+    courses_sub: "No subscription or paywall. Pick any opening and train every variation.",
+    course_sort_default: "Recommended order", course_sort_frequency: "Most played", course_sort_haram: "Most solid · Haramball", course_sort_halal: "Most attacking · Helalball", course_sort_arena: "Your Varyantika Elo", course_sort_name: "Name", course_sort_label: "Sort", course_inventory: "{courses} openings · {lines} variations", course_sort_need_data: "Load Lichess data once on the trainer board for real game frequency.",
+    btn_start_due: "Start Due Reviews",
+    f_all: "All", f_white: "White", f_black: "Black",
+    search_ph: "Search openings… (e.g. Italian, Sicilian)",
+    no_course: "No matching courses found.",
+    btn_train: "Train", btn_learn: "Learn",
+    variations: "lines", mastered_word: "mastered", due_word: "due",
+    m_learn: "Board Walk", m_practice: "Recall", m_drill: "Streak", m_time: "Sprint", m_puzzle: "Opening Quiz", m_arena: "Varyantika Elo",
+    btn_restart: "Restart", btn_flip: "Flip", btn_next_line: "Next →", btn_prev: "← Prev", btn_next: "Next →",
+    btn_auto: "Autoplay", btn_stop: "Stop", btn_back_courses: "← Courses",
+    sound_on: "Sound: On", sound_off: "Sound: Off",
+    freq_load: "Load all frequencies", freq_sort_label: "Sort", freq_sort_common: "Most played", freq_sort_haram: "Haramball/solid", freq_sort_helal: "Helalball/attack",
+    freq_games: "games", freq_draw: "draws", freq_decisive: "decisive", freq_style_note: "Haramball (solidity) and Helalball (attacking) are editorial 0–100 estimates based on an opening's typical structure. Actual Lichess draw and decisive-game shares are shown separately.",
+    freq_token_label: "Lichess data token (optional)", freq_token_note: "Frequency uses Lichess rated games. The token stays in memory only while this page is open.", freq_token_link: "Create a token on Lichess", freq_token_use: "Use for this session", freq_token_clear: "Clear token", freq_token_ready: "Token will be used for this session.", freq_token_cleared: "Token cleared.",
+    freq_need_token: "Add a Lichess token to fetch this data.", freq_loading: "Loading frequencies…", freq_loaded: "Updated from the Lichess game pool.", freq_sample_games: "starting-position games sampled.", freq_unauthorized: "Token is invalid or unauthorized (401). Check the Lichess token.", freq_rate_limit: "Lichess rate limit reached (429). Wait one minute before trying again.", freq_failed: "Could not load frequency data. Check the connection or token.", freq_empty: "No games for this line in the sampled pool.",
+    hint_1: "Hint (1/3)", hint_2: "Show Target (2/3)", hint_3: "Play Move (3/3)",
+    lbl_depth: "Depth:", depth_all: "All", depth_help: "3/5 shows that many full moves; All shows the entire selected opening line.", arena_rating_help: "Only Varyantika Elo mode changes this rating: a flawless line without hints earns +18; a mistake or hint costs 10. Other practice modes do not affect it. Starts at 950; this is not online Elo against opponents.", rating_unplayed: "starting score", difficulty_badge: "Difficulty", difficulty_help: "Estimated opening difficulty from 50 to 100, based on theory volume, branching, and tactical complexity. It is not earned Elo.", lb_scoring_title: "How scoring works", lb_scoring_body: "The 50–100 difficulty score on course cards estimates how hard an opening is to learn; it is not Elo. Varyantika Elo is your practice score for each opening: it starts at 950, and only this mode changes it (+18 for a flawless line with no hints; −10 for a mistake or hint). The leaderboard shows your highest opening score.", th_arena: "Varyantika Elo", creator_board_title: "Build the line on the board", creator_board_help: "Click a piece, then its destination square. Moves are added to the coordinate field below. King safety, en passant, and castling checks are not fully validated.", creator_undo: "Undo", creator_reset: "Reset board", creator_need_piece: "Select a piece first.", creator_wrong_turn: "That side is not to move.", creator_illegal: "That piece cannot move to this square.", creator_board_move: "Move added.",
+    conn_need_user: "Enter the platform and username to load real games.", conn_loading: "Loading real games…", conn_failed: "Could not fetch games from the API. Check the platform, username, and connection.", conn_loaded_chesscom: "Loaded real games from Chess.com:", conn_loaded_lichess: "Loaded real games from Lichess:",
+    msg_learn: "Learn mode: step through each move.",
+    msg_puzzle: "Critical position! Find the best opening move.",
+    msg_opp: "Opponent is moving…", msg_your_turn: "Your turn: find the right move.",
+    msg_wrong: "Wrong move. Try again or use Hint.",
+    msg_hidden: "Moves are hidden. Play the right move on the board.",
+    msg_var_hidden: "Opponent variation hidden",
+    creator_title: "Add Your Own Variation", creator_sub: "Enter a custom opening line using coordinates and train it in every mode.",
+    lbl_course_name: "Course Name", lbl_var_name: "Variation Name", lbl_side: "Side", lbl_group: "Group", lbl_moves: "Moves", lbl_author: "Contributor", lbl_country: "Country", lbl_elo: "Elo",
+    btn_save_var: "Save", msg_saved: "Saved! You can train it from Courses right away.",
+    stats_title: "Statistics", stats_sub: "All progress is stored locally in your browser.", stats_table_title: "Course Progress & Varyantika Elo",
+    th_course: "Course", th_side: "Side", th_mastered: "Mastered", th_due: "Due",
+    sc_total: "Total Lines", sc_mastered: "Mastered", sc_due: "Due Reviews", sc_today: "Done Today", sc_drill: "Drill Best", sc_time: "Time Best",
+    settings_title: "Settings", settings_sub: "Manage your account, language, and preferences.",
+    acc_title: "Account / Sign In", acc_note: "In this prototype, sign-in is stored locally in your browser only.",
+    acc_name: "Username", acc_email: "Email (optional)", acc_country: "Country (optional)", country_none: "Skip", btn_sign_in: "Sign In", btn_sign_out: "Sign Out", acc_email_empty: "No email added.",
+    acc_err: "Enter a username.", acc_err_email: "Correct the email format or leave it blank.",
+    lang_title: "Language / Dil / Sprache", pref_title: "Preferences & Data",
+    btn_reset_all: "Reset All Data", reset_confirm_msg: "Delete all progress and settings?", btn_yes_reset: "Yes, Reset", btn_cancel: "Cancel",
+    donate_title: "Donations", donate_sub: "Donations are optional; all training features are free.",
+    donate_p1: "You can contribute to Varyantika’s development with a voluntary donation.",
+    don_note_title: "Project note", don_note: "Made by Emir Ege Yüce and Codex in one day.", don_free: "Free contribution", don_share: "Sharing Varyantika with friends helps a lot."
+  },
+  de: {
+    nav_leaderboard: "Rangliste", lb_title: "Rangliste", lb_sub: "Diese Ein-Datei-App hat keinen gemeinsamen Wertungsserver. Nur der Benutzer auf diesem Gerät wird angezeigt.", lb_tab_drill: "Drill-Serie", lb_tab_time: "Zeit-Sprint", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill-Serie", lb_score_time: "Zeitwertung", lb_score_arena: "Varyantika Elo", lb_sign_in: "Lege unter Einstellungen einen Benutzernamen fest, um die lokalen Spielerwerte zu sehen.",
+    nav_community: "Community", nav_connect: "Chess.com / Lichess", comm_title: "Community-Kurse", comm_sub: "Deine Kurse bleiben in diesem Browser; diese Datei hat keinen gemeinsamen Upload-Dienst. Liken und sofort trainieren.", conn_title: "Chess.com & Lichess verbinden", conn_sub: "Prüfe letzte Partien, finde Eröffnungsfehler und trainiere gezielt.", btn_fetch_games: "Partien analysieren", btn_demo_games: "Beispielpartien testen",
+    tagline: "Kostenlos für alle",
+    nav_courses: "Kurse", nav_trainer: "Trainingsbrett", nav_creator: "Kurs erstellen",
+    nav_stats: "Statistiken", nav_settings: "Einstellungen", nav_donate: "Spenden",
+    guest: "Gast",
+    courses_title: "Eröffnungskurse",
+    courses_sub: "Kein Abo, keine Paywall. Wähle eine Eröffnung und trainiere alle Varianten.",
+    btn_start_due: "Fällige starten",
+    f_all: "Alle", f_white: "Weiß", f_black: "Schwarz",
+    search_ph: "Eröffnung suchen… (z. B. Italienisch)",
+    no_course: "Keine passenden Kurse gefunden.",
+    btn_train: "Trainieren", btn_learn: "Lernen",
+    variations: "Varianten", mastered_word: "gemeistert", due_word: "fällig",
+    m_learn: "Brettgang", m_practice: "Abrufen", m_drill: "Serie", m_time: "Sprint", m_puzzle: "Eröffnungsquiz", m_arena: "Varyantika Elo",
+    btn_restart: "Neustart", btn_flip: "Drehen", btn_next_line: "Weiter →", btn_prev: "← Zurück", btn_next: "Weiter →",
+    btn_auto: "Autoplay", btn_stop: "Stopp", btn_back_courses: "← Kurse",
+    sound_on: "Ton: An", sound_off: "Ton: Aus",
+    freq_load: "Alle Häufigkeiten laden", freq_sort_label: "Sortieren", freq_sort_common: "Am häufigsten", freq_sort_haram: "Haramball/solide", freq_sort_helal: "Helalball/angreifend",
+    freq_games: "Partien", freq_draw: "Remis", freq_decisive: "entschieden", freq_style_note: "Haramball (solide) und Helalball (angreifend) sind redaktionelle Schätzwerte von 0–100 zur typischen Eröffnungsstruktur. Tatsächliche Remis- und Entscheidungsanteile aus Lichess werden separat angezeigt.",
+    freq_token_label: "Lichess-Datentoken (optional)", freq_token_note: "Die Häufigkeit basiert auf gewerteten Lichess-Partien. Das Token bleibt nur im Arbeitsspeicher, solange diese Seite geöffnet ist.", freq_token_link: "Token bei Lichess erstellen", freq_token_use: "Für diese Sitzung nutzen", freq_token_clear: "Token löschen", freq_token_ready: "Token wird für diese Sitzung verwendet.", freq_token_cleared: "Token gelöscht.",
+    freq_need_token: "Füge ein Lichess-Token hinzu, um diese Daten abzurufen.", freq_loading: "Häufigkeiten werden geladen…", freq_loaded: "Aus dem Lichess-Partienpool aktualisiert.", freq_sample_games: "Partien der Ausgangsstellung ausgewertet.", freq_unauthorized: "Token ungültig oder nicht berechtigt (401). Prüfe dein Lichess-Token.", freq_rate_limit: "Lichess-Anfragelimit erreicht (429). Warte eine Minute und versuche es erneut.", freq_failed: "Häufigkeitsdaten konnten nicht geladen werden. Prüfe Verbindung oder Token.", freq_empty: "Keine Partien für diese Variante im Datenpool gefunden.",
+    hint_1: "Hinweis (1/3)", hint_2: "Ziel zeigen (2/3)", hint_3: "Zug spielen (3/3)",
+    lbl_depth: "Tiefe:", depth_all: "Alle",
+    msg_learn: "Lernmodus: Gehe die Züge Schritt für Schritt durch.",
+    msg_puzzle: "Kritische Stellung! Finde den richtigen Eröffnungszug.",
+    msg_opp: "Gegner zieht…", msg_your_turn: "Du bist dran: Finde den richtigen Zug.",
+    msg_wrong: "Falscher Zug. Versuche es erneut oder nutze Hinweis.",
+    msg_hidden: "Züge sind verborgen. Spiele den richtigen Zug auf dem Brett.",
+    msg_var_hidden: "Gegnerische Variante verborgen",
+    creator_title: "Eigene Variante hinzufügen", creator_sub: "Füge eine eigene Eröffnung per Koordinaten hinzu.",
+    lbl_course_name: "Kursname", lbl_var_name: "Variantenname", lbl_side: "Seite", lbl_group: "Gruppe", lbl_moves: "Züge", lbl_author: "Mitwirkende Person", lbl_country: "Land", lbl_elo: "Elo",
+    btn_save_var: "Speichern", msg_saved: "Gespeichert! Sofort unter Kurse trainierbar.",
+    stats_title: "Statistiken", stats_sub: "Dein Fortschritt wird lokal im Browser gespeichert.", stats_table_title: "Kursfortschritt & Varyantika Elo", th_arena: "Varyantika Elo",
+    th_course: "Kurs", th_side: "Seite", th_mastered: "Gemeistert", th_due: "Fällig",
+    sc_total: "Varianten gesamt", sc_mastered: "Gemeistert", sc_due: "Fällig", sc_today: "Heute geübt", sc_drill: "Drill-Rekord", sc_time: "Zeit-Rekord",
+    settings_title: "Einstellungen", settings_sub: "Verwalte Konto, Sprache und Einstellungen.",
+    acc_title: "Konto / Anmelden", acc_note: "In diesem Prototyp wird die Anmeldung nur lokal im Browser gespeichert.",
+    acc_name: "Benutzername", acc_email: "E-Mail (optional)", acc_country: "Land (optional)", country_none: "Keine Auswahl", btn_sign_in: "Anmelden", btn_sign_out: "Abmelden", acc_email_empty: "Keine E-Mail hinzugefügt.",
+    acc_err: "Bitte einen Benutzernamen eingeben.", acc_err_email: "E-Mail-Format korrigieren oder Feld leer lassen.",
+    lang_title: "Sprache / Language / Dil", pref_title: "Optionen & Daten",
+    btn_reset_all: "Alle Daten löschen", reset_confirm_msg: "Alle Fortschritte und Einstellungen löschen?", btn_yes_reset: "Ja, löschen", btn_cancel: "Abbrechen",
+    donate_title: "Spenden", donate_sub: "Spenden sind freiwillig; alle Trainingsfunktionen sind kostenlos.",
+    donate_p1: "Du kannst mit einer freiwilligen Spende zur Entwicklung von Varyantika beitragen.",
+    don_note_title: "Projektnotiz", don_note: "Von Emir Ege Yüce und Codex innerhalb eines Tages erstellt.", don_free: "Kostenloser Beitrag", don_share: "Varyantika mit Freunden zu teilen hilft sehr."
+  }
+};
+
+function t(key) {
+  const dict = I18N[appState.lang] || I18N.tr;
+  return dict[key] || I18N.en[key] || key;
+}
+
+// ─── Clean Inline SVG Chess Pieces ───
+const PIECE_SVGS = {
+  wK: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="none" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fffdf8"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fffdf8"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"/></g></svg>`,
+  wQ: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#fffdf8" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="14" cy="9" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="31" cy="9" r="2.2"/><circle cx="39" cy="12" r="2.2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none"/></g></svg>`,
+  wR: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#fffdf8" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23" fill="none"/></g></svg>`,
+  wB: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#fffdf8" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" fill="none"/></g></svg>`,
+  wN: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#fffdf8" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/><circle cx="15" cy="15.5" r="1.2" fill="#1c1528"/><path d="M9.5 25.5l.8-.5" fill="none"/></g></svg>`,
+  wP: `<svg class="piece-svg" viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fffdf8" stroke="#1c1528" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  bK: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="none" stroke="#140c21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#211730"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#211730"/><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff0a6"/></g></svg>`,
+  bQ: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#211730" stroke="#140c21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="14" cy="9" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="31" cy="9" r="2.2"/><circle cx="39" cy="12" r="2.2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="#fff0a6"/></g></svg>`,
+  bR: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#211730" stroke="#140c21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23m-20 3h17m-17 12.5h17" fill="none" stroke="#fff0a6"/></g></svg>`,
+  bB: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#211730" stroke="#140c21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" fill="none" stroke="#fff0a6"/></g></svg>`,
+  bN: `<svg class="piece-svg" viewBox="0 0 45 45"><g fill="#211730" stroke="#140c21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/><circle cx="15" cy="15.5" r="1.2" fill="#fff0a6" stroke="none"/></g></svg>`,
+  bP: `<svg class="piece-svg" viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#211730" stroke="#140c21" stroke-width="1.8" stroke-linecap="round"/></svg>`
+};
+
+// ─── 8 Courses, 19 Verified Variations ───
+const BASE_COURSES = [
+  {
+    id: "italian",
+    name: { tr: "İtalyan Açılışı", en: "Italian Game", de: "Italienische Partie" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "italian-giuoco", name: "Giuoco Piano (3...Bc5)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "c4", san: "Bc4", note: "f7 target" }, { from: "f8", to: "c5", san: "Bc5", note: "f2 target" },
+        { from: "c2", to: "c3", san: "c3", note: "Prepare d4" }, { from: "g8", to: "f6", san: "Nf6", note: "Attack e4" },
+        { from: "d2", to: "d3", san: "d3", note: "Solid center" }, { from: "d7", to: "d6", san: "d6", note: "Solid center" },
+        { from: "e1", to: "g1", san: "O-O", note: "Castle", castle: "wk" }, { from: "e8", to: "g8", san: "O-O", note: "Castle", castle: "bk" }
+      ]},
+      { id: "italian-fried", name: "Fried Liver (3...Nf6)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "c4", san: "Bc4", note: "f7 pressure" }, { from: "g8", to: "f6", san: "Nf6", note: "Two Knights" },
+        { from: "f3", to: "g5", san: "Ng5", note: "Attack f7!" }, { from: "d7", to: "d5", san: "d5", note: "Block bishop" },
+        { from: "e4", to: "d5", san: "exd5", note: "Capture center" }, { from: "c6", to: "a5", san: "Na5", note: "Attack Bc4" },
+        { from: "c4", to: "b5", san: "Bb5+", note: "Check tempo" }, { from: "c7", to: "c6", san: "c6", note: "Counterplay" }
+      ]},
+      { id: "italian-hungarian", name: "Hungarian Defense (3...Be7)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "c4", san: "Bc4", note: "Bc4" }, { from: "f8", to: "e7", san: "Be7", note: "Solid passive" },
+        { from: "d2", to: "d4", san: "d4", note: "Strike center!" }, { from: "e5", to: "d4", san: "exd4", note: "Capture" },
+        { from: "f3", to: "d4", san: "Nxd4", note: "Centralize" }, { from: "g8", to: "f6", san: "Nf6", note: "Develop" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Defend e4" }, { from: "e8", to: "g8", san: "O-O", note: "Castle", castle: "bk" }
+      ]}
+    ]
+  },
+  {
+    id: "ruy",
+    name: { tr: "İspanyol Açılışı (Ruy Lopez)", en: "Ruy Lopez", de: "Spanische Partie" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "ruy-morphy", name: "Morphy (3...a6 4.Ba4 Nf6)", puzzlePly: 8, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "Center" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Attack e5" }, { from: "b8", to: "c6", san: "Nc6", note: "Defend e5" },
+        { from: "f1", to: "b5", san: "Bb5", note: "Pressure c6" }, { from: "a7", to: "a6", san: "a6", note: "Ask bishop" },
+        { from: "b5", to: "a4", san: "Ba4", note: "Keep pin" }, { from: "g8", to: "f6", san: "Nf6", note: "Attack e4" },
+        { from: "e1", to: "g1", san: "O-O", note: "Castle first", castle: "wk" }, { from: "f8", to: "e7", san: "Be7", note: "Prepare castle" },
+        { from: "f1", to: "e1", san: "Re1", note: "Defend e4" }, { from: "b7", to: "b5", san: "b5", note: "Kick bishop" },
+        { from: "a4", to: "b3", san: "Bb3", note: "Best diagonal" }, { from: "d7", to: "d6", san: "d6", note: "Solid e5" }
+      ]},
+      { id: "ruy-berlin", name: "Berlin Defense (3...Nf6)", puzzlePly: 10, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "b5", san: "Bb5", note: "Bb5" }, { from: "g8", to: "f6", san: "Nf6", note: "Berlin wall" },
+        { from: "e1", to: "g1", san: "O-O", note: "Castle", castle: "wk" }, { from: "f6", to: "e4", san: "Nxe4", note: "Take e4" },
+        { from: "d2", to: "d4", san: "d4", note: "Open center" }, { from: "e4", to: "d6", san: "Nd6", note: "Hit Bb5" },
+        { from: "b5", to: "c6", san: "Bxc6", note: "Double pawns" }, { from: "d7", to: "c6", san: "dxc6", note: "Recapture" },
+        { from: "d4", to: "e5", san: "dxe5", note: "Kick knight" }
+      ]},
+      { id: "ruy-exchange", name: "Exchange (4.Bxc6)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "b5", san: "Bb5", note: "Bb5" }, { from: "a7", to: "a6", san: "a6", note: "a6" },
+        { from: "b5", to: "c6", san: "Bxc6", note: "Damage structure" }, { from: "d7", to: "c6", san: "dxc6", note: "dxc6" },
+        { from: "e1", to: "g1", san: "O-O", note: "Castle", castle: "wk" }, { from: "f7", to: "f6", san: "f6", note: "Guard e5" },
+        { from: "d2", to: "d4", san: "d4", note: "Strike center" }, { from: "e5", to: "d4", san: "exd4", note: "exd4" },
+        { from: "f3", to: "d4", san: "Nxd4", note: "Recapture" }
+      ]}
+    ]
+  },
+  {
+    id: "london",
+    name: { tr: "Londra Sistemi", en: "London System", de: "Londoner System" },
+    side: "w", group: "d4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "london-classic", name: "Classic (d5 + c5)", puzzlePly: 8, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "c1", to: "f4", san: "Bf4", note: "Bishop outside" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "e2", to: "e3", san: "e3", note: "Support d4" }, { from: "e7", to: "e6", san: "e6", note: "e6" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Control e5" }, { from: "c7", to: "c5", san: "c5", note: "Hit d4" },
+        { from: "c2", to: "c3", san: "c3", note: "Complete triangle" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "b1", to: "d2", san: "Nbd2", note: "Nbd2" }, { from: "f8", to: "d6", san: "Bd6", note: "Challenge Bf4" }
+      ]},
+      { id: "london-kid", name: "vs King's Indian (g6)", puzzlePly: 10, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "c1", to: "f4", san: "Bf4", note: "Bf4" }, { from: "g7", to: "g6", san: "g6", note: "Fianchetto" },
+        { from: "e2", to: "e3", san: "e3", note: "e3" }, { from: "f8", to: "g7", san: "Bg7", note: "Bg7" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "e8", to: "g8", san: "O-O", note: "Castle", castle: "bk" },
+        { from: "f1", to: "e2", san: "Be2", note: "Be2" }, { from: "d7", to: "d6", san: "d6", note: "d6" },
+        { from: "h2", to: "h3", san: "h3", note: "h2 retreat square" }
+      ]}
+    ]
+  },
+  {
+    id: "vienna",
+    name: { tr: "Viyana Oyunu", en: "Vienna Game", de: "Wiener Partie" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "vienna-gambit", name: "Vienna Gambit (3.f4)", puzzlePly: 4, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Prepare f4" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "f2", to: "f4", san: "f4", note: "Vienna Gambit!" }, { from: "d7", to: "d5", san: "d5", note: "Best reply" },
+        { from: "f4", to: "e5", san: "fxe5", note: "Kick Nf6" }, { from: "f6", to: "e4", san: "Nxe4", note: "Nxe4" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Stop Qh4+" }, { from: "f8", to: "e7", san: "Be7", note: "Be7" }
+      ]},
+      { id: "vienna-bc4", name: "Classic Bc4 (2...Nc6)", puzzlePly: 8, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "c4", san: "Bc4", note: "Target f7" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "d2", to: "d3", san: "d3", note: "d3" }, { from: "f8", to: "c5", san: "Bc5", note: "Bc5" },
+        { from: "f2", to: "f4", san: "f4", note: "Kingside attack!" }, { from: "d7", to: "d6", san: "d6", note: "d6" }
+      ]}
+    ]
+  },
+  {
+    id: "sicilian",
+    name: { tr: "Sicilya Savunması", en: "Sicilian Defense", de: "Sizilianische Verteidigung" },
+    side: "b", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "sicilian-dragon", name: "Open Dragon (2.Nf3)", puzzlePly: 9, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "c7", to: "c5", san: "c5", note: "Fight for d4" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "d7", to: "d6", san: "d6", note: "Control e5" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "c5", to: "d4", san: "cxd4", note: "Trade wing pawn" },
+        { from: "f3", to: "d4", san: "Nxd4", note: "Nxd4" }, { from: "g8", to: "f6", san: "Nf6", note: "Hit e4" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "g7", to: "g6", san: "g6", note: "Dragon fianchetto" }
+      ]},
+      { id: "sicilian-alapin", name: "Alapin (2.c3)", puzzlePly: 5, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "c7", to: "c5", san: "c5", note: "c5" },
+        { from: "c2", to: "c3", san: "c3", note: "c3" }, { from: "g8", to: "f6", san: "Nf6", note: "Pressure e4" },
+        { from: "e4", to: "e5", san: "e5", note: "e5" }, { from: "f6", to: "d5", san: "Nd5", note: "Active outpost" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "c5", to: "d4", san: "cxd4", note: "Break center" },
+        { from: "c3", to: "d4", san: "cxd4", note: "cxd4" }, { from: "d7", to: "d6", san: "d6", note: "Challenge e5" }
+      ]},
+      { id: "sicilian-closed", name: "Closed (2.Nc3)", puzzlePly: 7, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "c7", to: "c5", san: "c5", note: "c5" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "b8", to: "c6", san: "Nc6", note: "Guard d4" },
+        { from: "g2", to: "g3", san: "g3", note: "g3" }, { from: "g7", to: "g6", san: "g6", note: "Mirror fianchetto" },
+        { from: "f1", to: "g2", san: "Bg2", note: "Bg2" }, { from: "f8", to: "g7", san: "Bg7", note: "Long diagonal" },
+        { from: "d2", to: "d3", san: "d3", note: "d3" }, { from: "d7", to: "d6", san: "d6", note: "Flexible setup" }
+      ]}
+    ]
+  },
+  {
+    id: "carokann",
+    name: { tr: "Caro-Kann Savunması", en: "Caro-Kann Defense", de: "Caro-Kann-Verteidigung" },
+    side: "b", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "caro-classical", name: "Classical (3.Nc3)", puzzlePly: 7, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "c7", to: "c6", san: "c6", note: "Prepare d5" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "Challenge e4" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "d5", to: "e4", san: "dxe4", note: "Simplify" },
+        { from: "c3", to: "e4", san: "Nxe4", note: "Nxe4" }, { from: "c8", to: "f5", san: "Bf5", note: "Bishop outside!" },
+        { from: "e4", to: "g3", san: "Ng3", note: "Ng3" }, { from: "f5", to: "g6", san: "Bg6", note: "Safe diagonal" }
+      ]},
+      { id: "caro-advance", name: "Advance (3.e5)", puzzlePly: 9, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "c7", to: "c6", san: "c6", note: "c6" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "e4", to: "e5", san: "e5", note: "e5" }, { from: "c8", to: "f5", san: "Bf5", note: "Outside chain" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "e7", to: "e6", san: "e6", note: "e6" },
+        { from: "f1", to: "e2", san: "Be2", note: "Be2" }, { from: "c6", to: "c5", san: "c5", note: "Strike d4!" }
+      ]}
+    ]
+  },
+  {
+    id: "french",
+    name: { tr: "Fransız Savunması", en: "French Defense", de: "Französische Verteidigung" },
+    side: "b", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "french-classical", name: "Classical (3.Nc3 Nf6)", puzzlePly: 9, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e6", san: "e6", note: "e6" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "g8", to: "f6", san: "Nf6", note: "Attack e4" },
+        { from: "c1", to: "g5", san: "Bg5", note: "Bg5" }, { from: "f8", to: "e7", san: "Be7", note: "Break pin" },
+        { from: "e4", to: "e5", san: "e5", note: "e5" }, { from: "f6", to: "d7", san: "Nfd7", note: "Prepare c5" }
+      ]},
+      { id: "french-advance", name: "Advance (3.e5)", puzzlePly: 9, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e6", san: "e6", note: "e6" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "e4", to: "e5", san: "e5", note: "e5" }, { from: "c7", to: "c5", san: "c5", note: "Hit d4 base!" },
+        { from: "c2", to: "c3", san: "c3", note: "c3" }, { from: "b8", to: "c6", san: "Nc6", note: "Add pressure" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "d8", to: "b6", san: "Qb6", note: "Hit d4 & b2" }
+      ]}
+    ]
+  },
+  {
+    id: "scandinavian",
+    name: { tr: "İskandinav Savunması", en: "Scandinavian Defense", de: "Skandinavische Verteidigung" },
+    side: "b", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "scand-qa5", name: "Mieses-Kotroc (3...Qa5)", puzzlePly: 5, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "d7", to: "d5", san: "d5", note: "Immediate challenge" },
+        { from: "e4", to: "d5", san: "exd5", note: "exd5" }, { from: "d8", to: "d5", san: "Qxd5", note: "Qxd5" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "d5", to: "a5", san: "Qa5", note: "Active queen square" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "g8", to: "f6", san: "Nf6", note: "Develop fast" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "c7", to: "c6", san: "c6", note: "c7 retreat" }
+      ]},
+      { id: "scand-modern", name: "Modern (2...Nf6)", puzzlePly: 7, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "e4", to: "d5", san: "exd5", note: "exd5" }, { from: "g8", to: "f6", san: "Nf6", note: "Wait to recapture" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "f6", to: "d5", san: "Nxd5", note: "Nxd5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "g7", to: "g6", san: "g6", note: "Fianchetto" },
+        { from: "f1", to: "e2", san: "Be2", note: "Be2" }, { from: "f8", to: "g7", san: "Bg7", note: "Bg7" }
+      ]}
+    ]
+  },
+  {
+    id: "scotch",
+    name: { tr: "İskoç Gambiti", en: "Scotch Gambit", de: "Schottisches Gambit" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "scotch-main", name: "Main Line (4...exd4)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "d2", to: "d4", san: "d4", note: "Strike center!" }, { from: "e5", to: "d4", san: "exd4", note: "exd4" },
+        { from: "f1", to: "c4", san: "Bc4", note: "Scotch Gambit!" }, { from: "f8", to: "c5", san: "Bc5", note: "Bc5" },
+        { from: "c2", to: "c3", san: "c3", note: "Open lines" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" }
+      ]}
+    ]
+  },
+  {
+    id: "kings-gambit",
+    name: { tr: "Şah Gambiti", en: "King's Gambit", de: "Königsgambit" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "kg-accepted", name: "Accepted (2...exf4)", puzzlePly: 4, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "f2", to: "f4", san: "f4", note: "King's Gambit!" }, { from: "e5", to: "f4", san: "exf4", note: "Accepted" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Stop Qh4+" }, { from: "g7", to: "g5", san: "g5", note: "Hold pawn" },
+        { from: "f1", to: "c4", san: "Bc4", note: "Target f7" }, { from: "f8", to: "g7", san: "Bg7", note: "Bg7" }
+      ]}
+    ]
+  },
+  {
+    id: "evans-gambit",
+    name: { tr: "Evans Gambiti", en: "Evans Gambit", de: "Evans-Gambit" },
+    side: "w", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "evans-main", name: "Accepted (4...Bxb4)", puzzlePly: 6, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "b8", to: "c6", san: "Nc6", note: "Nc6" },
+        { from: "f1", to: "c4", san: "Bc4", note: "Bc4" }, { from: "f8", to: "c5", san: "Bc5", note: "Bc5" },
+        { from: "b2", to: "b4", san: "b4", note: "Evans Gambit!" }, { from: "c5", to: "b4", san: "Bxb4", note: "Accepted" },
+        { from: "c2", to: "c3", san: "c3", note: "Tempo on bishop" }, { from: "b4", to: "a5", san: "Ba5", note: "Ba5" },
+        { from: "d2", to: "d4", san: "d4", note: "Blast center!" }
+      ]}
+    ]
+  },
+  {
+    id: "trompowsky",
+    name: { tr: "Trompowsky Saldırısı", en: "Trompowsky Attack", de: "Trompowsky-Angriff" },
+    side: "w", group: "d4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "tromp-main", name: "2...Ne4 3.Bf4", puzzlePly: 4, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "c1", to: "g5", san: "Bg5", note: "Trompowsky!" }, { from: "f6", to: "e4", san: "Ne4", note: "Kick bishop" },
+        { from: "g5", to: "f4", san: "Bf4", note: "Solid retreat" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "e2", to: "e3", san: "e3", note: "Support center" }, { from: "c7", to: "c5", san: "c5", note: "c5" }
+      ]}
+    ]
+  },
+  {
+    id: "catalan",
+    name: { tr: "Katalan Açılışı", en: "Catalan Opening", de: "Katalanische Eröffnung" },
+    side: "w", group: "d4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "catalan-open", name: "Closed Setup (4.Bg2)", puzzlePly: 6, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "c2", to: "c4", san: "c4", note: "c4" }, { from: "e7", to: "e6", san: "e6", note: "e6" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "g2", to: "g3", san: "g3", note: "Prepare Bg2" }, { from: "f8", to: "e7", san: "Be7", note: "Be7" },
+        { from: "f1", to: "g2", san: "Bg2", note: "Catalan bishop!" }, { from: "e8", to: "g8", san: "O-O", note: "Castle", castle: "bk" }
+      ]}
+    ]
+  },
+  {
+    id: "petroff",
+    name: { tr: "Petroff Savunması", en: "Petroff Defense", de: "Russische Verteidigung" },
+    side: "b", group: "e4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "petroff-main", name: "Classical (3.Nxe5 d6)", puzzlePly: 5, moves: [
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "e7", to: "e5", san: "e5", note: "e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "g8", to: "f6", san: "Nf6", note: "Petroff!" },
+        { from: "f3", to: "e5", san: "Nxe5", note: "Nxe5" }, { from: "d7", to: "d6", san: "d6", note: "Always d6 first!" },
+        { from: "e5", to: "f3", san: "Nf3", note: "Nf3" }, { from: "f6", to: "e4", san: "Nxe4", note: "Equalize" },
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d6", to: "d5", san: "d5", note: "Anchor knight" }
+      ]}
+    ]
+  },
+  {
+    id: "qga",
+    name: { tr: "Kabul Edilen Vezir Gambiti", en: "Queen's Gambit Accepted", de: "Angenommenes Damengambit" },
+    side: "b", group: "d4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "qga-main", name: "Main (3.Nf3 Nf6)", puzzlePly: 5, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "d7", to: "d5", san: "d5", note: "d5" },
+        { from: "c2", to: "c4", san: "c4", note: "c4" }, { from: "d5", to: "c4", san: "dxc4", note: "Accept!" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "g8", to: "f6", san: "Nf6", note: "Active play" },
+        { from: "e2", to: "e3", san: "e3", note: "e3" }, { from: "e7", to: "e6", san: "e6", note: "Prepare c5" },
+        { from: "f1", to: "c4", san: "Bxc4", note: "Bxc4" }, { from: "c7", to: "c5", san: "c5", note: "Hit d4!" }
+      ]}
+    ]
+  },
+  {
+    id: "kid",
+    name: { tr: "Şah Hint Savunması", en: "King's Indian Defense", de: "Königsindische Verteidigung" },
+    side: "b", group: "d4",
+    desc: { tr: "Ana planları ve sık karşılaşılan devam yollarını tahta üzerinde çalış.", en: "Study the main plans and common continuations directly on the board.", de: "Trainiere die Grundideen und häufigen Fortsetzungen direkt am Brett." },
+    variations: [
+      { id: "kid-main", name: "Classical (5...O-O)", puzzlePly: 7, moves: [
+        { from: "d2", to: "d4", san: "d4", note: "d4" }, { from: "g8", to: "f6", san: "Nf6", note: "Nf6" },
+        { from: "c2", to: "c4", san: "c4", note: "c4" }, { from: "g7", to: "g6", san: "g6", note: "g6" },
+        { from: "b1", to: "c3", san: "Nc3", note: "Nc3" }, { from: "f8", to: "g7", san: "Bg7", note: "Long diagonal" },
+        { from: "e2", to: "e4", san: "e4", note: "e4" }, { from: "d7", to: "d6", san: "d6", note: "Control e5" },
+        { from: "g1", to: "f3", san: "Nf3", note: "Nf3" }, { from: "e8", to: "g8", san: "O-O", note: "Castle", castle: "bk" }
+      ]}
+    ]
+  }
+];
+
+// Additional independently assembled branches for courses that begin with a single line.
+function addOpeningBranch(courseId, variationId, name, coords, sanLine, puzzlePly) {
+  const course = BASE_COURSES.find(c => c.id === courseId);
+  const san = sanLine.trim().split(/\s+/);
+  const moves = coords.trim().split(/\s+/).map((token, i) => {
+    const from = token.slice(0, 2), to = token.slice(2, 4);
+    const castle = from === "e1" && to === "g1" ? "wk" : from === "e8" && to === "g8" ? "bk" : undefined;
+    return { from, to, san: san[i] || token, note: san[i] || token, ...(castle ? { castle } : {}) };
+  });
+  course.variations.push({ id: variationId, name, puzzlePly, moves });
+}
+addOpeningBranch("scotch", "scotch-four-knights", "Four Knights (4...Nf6)", "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6", 6);
+addOpeningBranch("kings-gambit", "kings-gambit-falkbeer", "Falkbeer Countergambit (2...d5)", "e2e4 e7e5 f2f4 d7d5 e4d5 e5f4 g1f3 g8f6", "e4 e5 f4 d5 exd5 exf4 Nf3 Nf6", 4);
+addOpeningBranch("evans-gambit", "evans-gambit-declined", "Declined (4...Bb6)", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b6", "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6", 6);
+addOpeningBranch("trompowsky", "trompowsky-capture", "Exchange (2...d5 3.Bxf6)", "d2d4 g8f6 c1g5 d7d5 g5f6 e7f6 e2e3", "d4 Nf6 Bg5 d5 Bxf6 exf6 e3", 4);
+addOpeningBranch("catalan", "catalan-open-qga", "Open Catalan (4...dxc4)", "d2d4 d7d5 c2c4 e7e6 g1f3 g8f6 g2g3 d5c4 f1g2", "d4 d5 c4 e6 Nf3 Nf6 g3 dxc4 Bg2", 6);
+addOpeningBranch("petroff", "petroff-three-d4", "Steinitz (3.d4)", "e2e4 e7e5 g1f3 g8f6 d2d4 f6e4 f1d3 d7d5", "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5", 4);
+addOpeningBranch("qga", "qga-e4", "Central Setup (3.e4)", "d2d4 d7d5 c2c4 d5c4 e2e4 e7e5 g1f3", "d4 d5 c4 dxc4 e4 e5 Nf3", 4);
+addOpeningBranch("kid", "kid-fianchetto", "Fianchetto (5.g3)", "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 g2g3", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O g3", 8);
+addOpeningBranch("london", "london-queenside-pressure", "Queen-side Pressure", "d2d4 d7d5 c1f4 c7c5 e2e3 b8c6 g1f3 d8b6 b1c3", "d4 d5 Bf4 c5 e3 Nc6 Nf3 Qb6 Nc3", 6);
+addOpeningBranch("vienna", "vienna-bishop-development", "Quiet Bishop Development", "e2e4 e7e5 b1c3 f8c5 f1c4 d7d6 d2d3 g8f6", "e4 e5 Nc3 Bc5 Bc4 d6 d3 Nf6", 6);
+addOpeningBranch("carokann", "caro-classical-bf5", "Classical: Active Bishop", "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 g1f3", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nf3", 5);
+addOpeningBranch("french", "french-rubinstein", "Rubinstein Setup", "e2e4 e7e6 d2d4 d7d5 b1c3 d5e4 c3e4 b8d7 g1f3", "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3", 5);
+addOpeningBranch("scandinavian", "scandinavian-qa5", "Queen Retreat to a5", "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 c7c6 g1f3 c8f5", "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 c6 Nf3 Bf5", 5);
+addOpeningBranch("scotch", "scotch-gambit-bc4", "Scotch Gambit (4.Bc4)", "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4", "e4 e5 Nf3 Nc6 d4 exd4 Bc4", 5);
+addOpeningBranch("kings-gambit", "kings-gambit-kieseritzky", "Kieseritzky Line", "e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 d2d4", "e4 e5 f4 exf4 Nf3 g5 d4", 4);
+addOpeningBranch("evans-gambit", "evans-gambit-main-acceptance", "Accepted: Main Centre", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4", "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4", 6);
+addOpeningBranch("trompowsky", "trompowsky-ne4", "Knight Counter (2...Ne4)", "d2d4 g8f6 c1g5 f6e4 g5h4 c7c5 d4d5 d8b6", "d4 Nf6 Bg5 Ne4 Bh4 c5 d5 Qb6", 4);
+addOpeningBranch("catalan", "catalan-closed", "Closed Centre Setup", "d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8", "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O", 6);
+addOpeningBranch("petroff", "petroff-capture-centre", "Open Centre (3.d4)", "e2e4 e7e5 g1f3 g8f6 d2d4 e5d4 f3d4 f6e4", "e4 e5 Nf3 Nf6 d4 exd4 Nxd4 Nxe4", 5);
+addOpeningBranch("qga", "qga-classical-c5", "Classical Development (...c5)", "d2d4 d7d5 c2c4 d5c4 e2e3 g8f6 f1c4 e7e6 g1f3 c7c5", "d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5", 5);
+addOpeningBranch("kid", "kid-samisch", "Sämisch Structure", "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 f2f3 e8g8 c1e3", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3", 6);
+
+function getLocalized(val) {
+  if (val && typeof val === "object") return val[appState.lang] || val.en || val.tr || "";
+  return val || "";
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>\"']/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"}[ch]));
+}
+
+// ─── Storage & State ───
+const STORAGE_KEY = "crownrep_state_v1";
+function buildDefaultState() {
+  return {
+    lang: "tr",
+    user: null, // { name, email }
+    srs: {},
+    arenaRatings: {},
+    customCourses: [],
+    todayDone: 0,
+    todayDate: new Date().toISOString().slice(0, 10),
+    drillBest: 0,
+    timeBest: 0,
+    soundOn: true
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return buildDefaultState();
+    const parsed = JSON.parse(raw);
+    const base = buildDefaultState();
+    // The old UI populated 950 merely by displaying a course; strip those untouched baselines.
+    for (const [id, rating] of Object.entries(parsed.arenaRatings || {})) if (rating === 950) delete parsed.arenaRatings[id];
+    if (parsed.todayDate !== base.todayDate) { parsed.todayDate = base.todayDate; parsed.todayDone = 0; }
+    return { ...base, ...parsed };
+  } catch (e) { return buildDefaultState(); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+let appState = loadState();
+
+function getAllCourses() { return [...BASE_COURSES, ...(appState.customCourses || [])]; }
+function getAllLines() {
+  const out = [];
+  getAllCourses().forEach(c => c.variations.forEach(v => out.push({ ...v, courseId: c.id, courseName: getLocalized(c.name), side: c.side })));
+  return out;
+}
+function getSrs(id) {
+  if (!appState.srs[id]) appState.srs[id] = { reps: 0, intervalMin: 0, nextReviewAt: 0, errors: 0, mastered: false };
+  return appState.srs[id];
+}
+function getArenaRating(courseId) {
+  return typeof appState.arenaRatings[courseId] === "number" ? appState.arenaRatings[courseId] : 950;
+}
+function isDue(id) {
+  const s = appState.srs[id];
+  return !!(s && s.reps > 0 && Date.now() >= s.nextReviewAt);
+}
+
+// ─── Audio ───
+let audioCtx = null;
+function playTone(type) {
+  if (!appState.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === "move") {
+      osc.type = "triangle"; osc.frequency.setValueAtTime(320, now); osc.frequency.exponentialRampToValueAtTime(160, now + 0.06);
+      gain.gain.setValueAtTime(0.13, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === "error") {
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(180, now); osc.frequency.setValueAtTime(135, now + 0.07);
+      gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+      osc.start(now); osc.stop(now + 0.2);
+    } else {
+      osc.type = "sine"; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now + 0.08); osc.frequency.setValueAtTime(784, now + 0.16);
+      gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      osc.start(now); osc.stop(now + 0.33);
+    }
+  } catch (e) {}
+}
+
+// ─── Chess helpers ───
+const FILES = ["a","b","c","d","e","f","g","h"];
+const START_BOARD = [
+  ["bR","bN","bB","bQ","bK","bB","bN","bR"],
+  ["bP","bP","bP","bP","bP","bP","bP","bP"],
+  [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+  [null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],
+  ["wP","wP","wP","wP","wP","wP","wP","wP"],
+  ["wR","wN","wB","wQ","wK","wB","wN","wR"]
+];
+function cloneBoard(b) { return b.map(r => r.slice()); }
+function sqToRC(sq) { return [8 - parseInt(sq[1], 10), FILES.indexOf(sq[0])]; }
+function rcToSq(r, c) { return FILES[c] + (8 - r); }
+function applyMove(board, m) {
+  const nb = cloneBoard(board);
+  const [fr, fc] = sqToRC(m.from), [tr, tc] = sqToRC(m.to);
+  nb[tr][tc] = m.promotion ? `${nb[fr][fc][0]}${m.promotion.toUpperCase()}` : nb[fr][fc]; nb[fr][fc] = null;
+  if (m.castle === "wk") { nb[7][5] = nb[7][7]; nb[7][7] = null; }
+  else if (m.castle === "wq") { nb[7][3] = nb[7][0]; nb[7][0] = null; }
+  else if (m.castle === "bk") { nb[0][5] = nb[0][7]; nb[0][7] = null; }
+  else if (m.castle === "bq") { nb[0][3] = nb[0][0]; nb[0][0] = null; }
+  return nb;
+}
+function getBoardAtPly(line, plyCount) {
+  let b = cloneBoard(START_BOARD);
+  for (let i = 0; i < plyCount; i++) b = applyMove(b, line.moves[i]);
+  return b;
+}
+
+// ─── Session State ───
+let currentView = "courses", courseFilter = "all", searchTerm = "", courseSort = "frequency";
+let activeCourseId = BASE_COURSES[0].id, currentLineId = BASE_COURSES[0].variations[0].id;
+let mode = "practice", depth = "all", flipped = false, ply = 0, startPly = 0;
+let selectedSq = null, hintLevel = 0, lineErrors = 0, lineHints = 0, lineFinished = false, flashSq = null;
+let creatorBoardState = cloneBoard(START_BOARD), creatorSelectedSq = null, creatorMoveList = [];
+let drillStreak = 0, timeLeft = 60, timeScore = 0, timeActive = false, timerInterval = null, autoTimer = null, oppTimer = null;
+function readOpeningFrequencyCache() {
+  try { return JSON.parse(localStorage.getItem(`${STORAGE_KEY}_opening_frequency`) || "{}"); }
+  catch (e) { return Object.create(null); }
+}
+function saveOpeningFrequencyCache() {
+  try { localStorage.setItem(`${STORAGE_KEY}_opening_frequency`, JSON.stringify(openingFrequencyCache)); } catch (e) {}
+}
+let lichessExplorerToken = "", openingFrequencyCache = readOpeningFrequencyCache(), frequencySort = "frequency";
+
+// Playful, editorial opening-character estimates informed by published opening descriptions.
+// solidity and attack are separate traits; neither is calculated as 100 minus the other.
+const COURSE_STYLE = {
+  italian: { solidity: 52, attack: 63 }, ruy: { solidity: 72, attack: 48 }, london: { solidity: 82, attack: 40 },
+  vienna: { solidity: 42, attack: 69 }, sicilian: { solidity: 38, attack: 82 }, carokann: { solidity: 88, attack: 30 },
+  french: { solidity: 70, attack: 52 }, scandinavian: { solidity: 54, attack: 55 }, scotch: { solidity: 45, attack: 72 },
+  "kings-gambit": { solidity: 18, attack: 96 }, "evans-gambit": { solidity: 22, attack: 92 }, trompowsky: { solidity: 48, attack: 70 },
+  catalan: { solidity: 75, attack: 51 }, petroff: { solidity: 91, attack: 28 }, qga: { solidity: 57, attack: 57 }, kid: { solidity: 34, attack: 86 }
+};
+const VARIATION_STYLE = {
+  "scotch-four-knights": { solidity: 58, attack: 61 }, "scotch-gambit-bc4": { solidity: 31, attack: 82 },
+  "kings-gambit-falkbeer": { solidity: 35, attack: 82 }, "kings-gambit-kieseritzky": { solidity: 12, attack: 98 },
+  "evans-gambit-declined": { solidity: 58, attack: 48 }, "evans-gambit-main-acceptance": { solidity: 14, attack: 97 },
+  "trompowsky-capture": { solidity: 60, attack: 55 }, "trompowsky-ne4": { solidity: 31, attack: 79 },
+  "catalan-open-qga": { solidity: 68, attack: 57 }, "catalan-closed": { solidity: 84, attack: 42 },
+  "petroff-three-d4": { solidity: 43, attack: 74 }, "petroff-capture-centre": { solidity: 94, attack: 31 },
+  "qga-e4": { solidity: 38, attack: 77 }, "qga-classical-c5": { solidity: 65, attack: 58 },
+  "kid-fianchetto": { solidity: 40, attack: 85 }, "kid-samisch": { solidity: 27, attack: 91 },
+  "london-queenside-pressure": { solidity: 69, attack: 62 }, "vienna-bishop-development": { solidity: 64, attack: 49 },
+  "caro-classical-bf5": { solidity: 78, attack: 43 }, "french-rubinstein": { solidity: 82, attack: 38 },
+  "scandinavian-qa5": { solidity: 46, attack: 60 }
+};
+function getOpeningStyle(courseId, variationId) { return VARIATION_STYLE[variationId] || COURSE_STYLE[courseId] || { solidity: 50, attack: 50 }; }
+
+function getCurrentLine() { const l = getAllLines(); return l.find(x => x.id === currentLineId) || l[0]; }
+function getCurrentCourse() { const c = getAllCourses(); return c.find(x => x.id === activeCourseId) || c[0]; }
+function getMaxPly(l) {
+  if (mode === "puzzle") return Math.min(l.moves.length, (l.puzzlePly || 0) + 1);
+  if (depth === "all") return l.moves.length;
+  return Math.min(l.moves.length, parseInt(depth, 10) * 2);
+}
+function clearTimers() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  if (oppTimer) { clearTimeout(oppTimer); oppTimer = null; }
+  document.getElementById("btnAutoPlay").textContent = t("btn_auto");
+}
+function stopClock() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timeActive = false; }
+function startClock() {
+  stopClock(); timeLeft = 60; timeScore = 0; timeActive = true; renderTimer();
+  timerInterval = setInterval(() => {
+    timeLeft -= 1; renderTimer();
+    if (timeLeft <= 0) {
+      stopClock(); lineFinished = true;
+      if (timeScore > appState.timeBest) { appState.timeBest = timeScore; saveState(); }
+      setStatus(`Time up! Score: ${timeScore} (Best: ${appState.timeBest})`, "warn");
+      document.getElementById("btnNextLine").style.display = "inline-block";
+    }
+  }, 1000);
+}
+function renderTimer() {
+  const pill = document.getElementById("timerPill");
+  pill.classList.toggle("show", mode === "time");
+  pill.classList.toggle("low", timeLeft <= 10);
+  pill.textContent = `${Math.max(0, timeLeft)}s · ${timeScore}✓`;
+}
+function setStatus(text, kind = "info") {
+  document.getElementById("statusBanner").className = "status-banner " + kind;
+  document.getElementById("statusText").textContent = text;
+}
+
+// ─── Community Courses Data ───
+const COMMUNITY_SEED = [
+  { id: "demo-italian", name: "Italian: quiet centre", by: "Demo Creator 01", elo: 1280, flag: "🇹🇷", side: "w", lines: 3, cov: 42, courseRef: "italian", desc: "A short practice set for the c3 and d4 plan.", demo: true },
+  { id: "demo-london", name: "London: early ...c5", by: "Demo Creator 02", elo: 1460, flag: "🇩🇪", side: "w", lines: 2, cov: 35, courseRef: "london", desc: "Two common ways to meet pressure on the centre.", demo: true },
+  { id: "demo-caro", name: "Caro-Kann: advance structure", by: "Demo Creator 03", elo: 1530, flag: "🇮🇳", side: "b", lines: 4, cov: 51, courseRef: "carokann", desc: "A compact set of plans against the advanced pawn chain.", demo: true },
+  { id: "demo-sicilian", name: "Sicilian: open files", by: "Demo Creator 04", elo: 1710, flag: "🇨🇦", side: "b", lines: 3, cov: 48, courseRef: "sicilian", desc: "Practice development and central counterplay.", demo: true }
+];
+
+const REPORT_LIMIT = 1000;
+function renderCommunityView() {
+  const grid = document.getElementById("communityGrid");
+  grid.innerHTML = "";
+  if (!appState.likes) appState.likes = {};
+  if (!appState.reportCounts) appState.reportCounts = {};
+  if (!appState.reportedByMe) appState.reportedByMe = {};
+  const userCourses = (appState.customCourses || []).map(c => ({
+    id: c.id, name: getLocalized(c.name), by: c.authorName || (appState.user ? appState.user.name : t("guest")),
+    flag: c.flag || "🌐", elo: c.elo || 1200, side: c.side, lines: c.variations.length, cov: 1000, courseRef: c.id, desc: getLocalized(c.desc), isMine: true
+  }));
+  const visible = [...userCourses, ...COMMUNITY_SEED].filter(item => {
+    const count = appState.reportCounts[item.id] || 0;
+    return count < REPORT_LIMIT;
+  });
+  if (!visible.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">No community courses available.</div>`;
+    return;
+  }
+  visible.forEach(item => {
+    const liked = !!appState.likes[item.id];
+    const rCount = appState.reportCounts[item.id] || 0;
+    const alreadyReported = !!appState.reportedByMe[item.id];
+    if (!appState.comments) appState.comments = {};
+    const cList = appState.comments[item.id] || [];
+    const tile = document.createElement("div");
+    tile.className = "course-tile";
+    tile.innerHTML = `
+      <div>
+        <div class="tile-top">
+          <span class="badge ${item.side === "w" ? "badge-white" : "badge-black"}">${item.side === "w" ? t("f_white") : t("f_black")}</span>
+          <span class="badge badge-arena">${item.demo ? "Örnek kurs" : item.isMine ? "Özel Kurs" : item.lines + " varyant"}</span>
+        </div>
+        <h3>${escapeHTML(item.name)}</h3>
+        <div class="author-chip"><span class="author-flag">${escapeHTML(item.flag)}</span><span>${escapeHTML(item.by)} · <strong>${escapeHTML(item.elo)} Elo</strong></span></div>
+        <p>${escapeHTML(item.desc)}</p>
+      </div>
+      <div>
+        <div class="card-footer-row">
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-cref="${item.courseRef}">${t("btn_train")}</button>
+          <button class="btn btn-sm" data-ctoggle="${item.id}">Yorum (${cList.length})</button>
+          <button class="btn btn-sm" data-like="${item.id}">${liked ? "Beğenildi" : "Beğen"} · ${(item.cov % 97) + (liked ? 1 : 0)}</button>
+          <button class="btn btn-sm ${alreadyReported ? "btn-reported" : "btn-danger"}" data-report="${item.id}" title="Raporla / Geri Al">${alreadyReported ? "Geri Al" : "Rapor"} · ${rCount}</button>
+        </div>
+        <div class="comment-drawer" id="cd-${item.id}" style="display:none;">
+          <div class="comment-items">${cList.length ? cList.map(cm => `<div class="comment-item"><strong>${escapeHTML(cm.author)}</strong>: ${escapeHTML(cm.text)}</div>`).join("") : `<div class="hint-small" style="margin:0;">Henüz yorum yok. İlk yorumu sen yaz.</div>`}</div>
+          <div class="comment-form">
+            <input type="text" placeholder="Yorum yaz…" data-cinput="${item.id}">
+            <button class="btn btn-primary btn-sm" data-csend="${item.id}">Gönder</button>
+          </div>
+        </div>
+      </div>
+    `;
+    tile.querySelector(`[data-cref]`).addEventListener("click", () => openCourse(item.courseRef, "practice"));
+    tile.querySelector(`[data-ctoggle]`).addEventListener("click", () => {
+      const dr = tile.querySelector(`#cd-${item.id}`);
+      dr.style.display = dr.style.display === "none" ? "block" : "none";
+    });
+    tile.querySelector(`[data-csend]`).addEventListener("click", () => {
+      const inp = tile.querySelector(`[data-cinput="${item.id}"]`);
+      const txt = inp.value.trim();
+      if (txt.length < 2) return;
+      if (!appState.comments[item.id]) appState.comments[item.id] = [];
+      appState.comments[item.id].push({
+        author: appState.user ? appState.user.name : "Anonim",
+        text: txt
+      });
+      saveState();
+      renderCommunityView();
+      const reopened = document.getElementById(`cd-${item.id}`);
+      if (reopened) reopened.style.display = "block";
+    });
+    tile.querySelector(`[data-like]`).addEventListener("click", () => {
+      appState.likes[item.id] = !appState.likes[item.id]; saveState(); renderCommunityView();
+    });
+    tile.querySelector(`[data-report]`).addEventListener("click", () => {
+      if (appState.reportedByMe[item.id]) {
+        // Undo accidental report
+        delete appState.reportedByMe[item.id];
+        appState.reportCounts[item.id] = Math.max(0, (appState.reportCounts[item.id] || 1) - 1);
+      } else {
+        appState.reportedByMe[item.id] = true;
+        appState.reportCounts[item.id] = (appState.reportCounts[item.id] || 0) + 1;
+        if (appState.reportCounts[item.id] >= REPORT_LIMIT && item.isMine) {
+          appState.customCourses = (appState.customCourses || []).filter(c => c.id !== item.id);
+        }
+      }
+      saveState();
+      renderCommunityView();
+    });
+    grid.appendChild(tile);
+  });
+}
+
+// ─── Chess.com & Lichess Public API + Opening Deviation Analyzer ───
+function detectOpeningFromMoves(pgnText) {
+  const m = (pgnText || "").replace(/\{[^}]*\}/g, "");
+  if (m.includes("c5") && m.includes("c3")) return { id: "sicilian", name: "Sicilian Alapin", tip: "3...Nd5 / 4...cxd4 hits White's center." };
+  if (m.includes("c5")) return { id: "sicilian", name: "Sicilian Defense", tip: "Control d4 and counterattack early." };
+  if (m.includes("c6") && m.includes("d5")) return { id: "carokann", name: "Caro-Kann Defense", tip: "Develop Bf5 before playing ...e6!" };
+  if (m.includes("e6") && m.includes("d5")) return { id: "french", name: "French Defense", tip: "Strike the base with ...c5." };
+  if (m.includes("d5") && m.includes("Bf4")) return { id: "london", name: "London System", tip: "Complete c3-d4-e3 pyramid safely." };
+  if (m.includes("Bc4") && m.includes("Bc5")) return { id: "italian", name: "Italian Game", tip: "Stick to c3-d3 and castle early." };
+  if (m.includes("Bb5")) return { id: "ruy", name: "Ruy Lopez", tip: "Keep tension on c6 and e5." };
+  if (m.includes("d4") && m.includes("Nf6") && m.includes("g6")) return { id: "kid", name: "King's Indian Defense", tip: "Fianchetto Bg7 and castle." };
+  if (m.includes("e5") && m.includes("Nf6") && m.includes("Nxe5")) return { id: "petroff", name: "Petroff Defense", tip: "Always kick with ...d6 before ...Nxe4!" };
+  return { id: "italian", name: "Open Game (1.e4)", tip: "Review core central opening lines." };
+}
+
+function renderAnalyzedGames(games, label) {
+  const sum = document.getElementById("connSummary");
+  const res = document.getElementById("connResults");
+  const wins = games.filter(g => g.res === "1-0").length;
+  sum.style.display = "grid";
+  sum.innerHTML = `
+    <div class="stat-card"><span>Analyzed</span><strong>${games.length}</strong></div>
+    <div class="stat-card"><span>Source</span><strong style="font-size:1.1rem;">${label}</strong></div>
+    <div class="stat-card"><span>1-0 / Other</span><strong>${wins}/${games.length}</strong></div>
+  `;
+  res.innerHTML = "";
+  games.forEach(g => {
+    const det = g.courseId ? { id: g.courseId, name: g.eco, tip: g.note } : detectOpeningFromMoves(g.pgn);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.display = "flex";
+    card.style.flexWrap = "wrap";
+    card.style.alignItems = "center";
+    card.style.justifyContent = "space-between";
+    card.style.gap = "10px";
+    card.innerHTML = `
+      <div style="flex:1; min-width:220px;">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <strong style="font-size:0.9rem;">${escapeHTML(g.white)} vs ${escapeHTML(g.black)}</strong>
+          <span class="badge badge-due">${g.res}</span>
+          <span class="badge badge-ok">${det.name}</span>
+        </div>
+        <div class="hint-small" style="font-family:monospace; margin-top:4px;">${escapeHTML((g.pgn || "").slice(0, 72))}…</div>
+        <div class="note-box" style="margin-top:6px;">${escapeHTML(det.tip)}</div>
+      </div>
+      <button class="btn btn-primary btn-sm" data-train="${det.id}">${t("btn_train")}</button>
+    `;
+    card.querySelector(`[data-train]`).addEventListener("click", () => openCourse(det.id, "practice"));
+    res.appendChild(card);
+  });
+}
+
+async function fetchExternalGames() {
+  const platform = document.getElementById("connPlatform").value;
+  const user = document.getElementById("connUsername").value.trim().toLowerCase();
+  const msg = document.getElementById("connMsg");
+  if (!user) { msg.textContent = t("conn_need_user"); return; }
+  msg.textContent = t("conn_loading");
+  try {
+    if (platform === "chesscom") {
+      const archRes = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(user)}/games/archives`);
+      if (!archRes.ok) throw new Error("Player not found");
+      const arch = await archRes.json();
+      const archives = (arch.archives || []).slice(-3).reverse();
+      if (!archives.length) throw new Error("No games");
+      let combined = [];
+      for (const archiveUrl of archives) {
+        const gRes = await fetch(archiveUrl); if (!gRes.ok) continue;
+        const gJson = await gRes.json(); combined = [...(gJson.games || []), ...combined];
+        if (combined.length >= 6) break;
+      }
+      const lastGames = combined.slice(-6).reverse().map(g => ({
+        white: g.white?.username || "White",
+        black: g.black?.username || "Black",
+        res: g.white?.result === "win" ? "1-0" : (g.black?.result === "win" ? "0-1" : "½-½"),
+        pgn: (g.pgn || "").split("\n").filter(l => l.startsWith("1.")).join(" ")
+      }));
+      if (!lastGames.length) throw new Error("No PGN");
+      msg.textContent = `${t("conn_loaded_chesscom")} ${lastGames.length}`;
+      renderAnalyzedGames(lastGames, "Chess.com");
+    } else {
+      const lRes = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(user)}?max=6&pgnInJson=true`, {
+        headers: { Accept: "application/x-ndjson" }
+      });
+      if (!lRes.ok) throw new Error("Player not found");
+      const text = await lRes.text();
+      const lines = text.trim().split("\n").filter(Boolean).map(l => JSON.parse(l));
+      const lastGames = lines.map(g => ({
+        white: g.players?.white?.user?.name || "White",
+        black: g.players?.black?.user?.name || "Black",
+        res: g.winner === "white" ? "1-0" : (g.winner === "black" ? "0-1" : "½-½"),
+        pgn: (g.pgn || "").split("\n").filter(l => l.startsWith("1.")).join(" ")
+      }));
+      if (!lastGames.length) throw new Error("No games");
+      msg.textContent = `${t("conn_loaded_lichess")} ${lastGames.length}`;
+      renderAnalyzedGames(lastGames, "Lichess");
+    }
+  } catch (e) {
+    msg.textContent = t("conn_failed");
+    document.getElementById("connSummary").style.display = "none";
+    document.getElementById("connResults").innerHTML = "";
+  }
+}
+
+// ─── i18n Applier ───
+function applyTranslations() {
+  document.documentElement.lang = appState.lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.getElementById("mobileMenuBtn").textContent = appState.lang === "en" ? "☰ Menu" : "☰ Menü";
+  document.getElementById("courseSearch").placeholder = t("search_ph");
+  document.getElementById("btnAutoPlay").textContent = autoTimer ? t("btn_stop") : t("btn_auto");
+  document.getElementById("depthSelect").querySelector('option[value="all"]').textContent = t("depth_all");
+  document.getElementById("courseSort").value = courseSort;
+  document.getElementById("btnSound").textContent = appState.soundOn ? t("sound_on") : t("sound_off");
+  document.getElementById("btnSettingsSound").textContent = appState.soundOn ? t("sound_on") : t("sound_off");
+  document.querySelectorAll(".lang-pill").forEach(p => p.classList.toggle("active", p.dataset.lang === appState.lang));
+  renderAccountUI();
+  updateDuePill();
+  if (currentView === "courses") renderCoursesView();
+  if (currentView === "trainer") renderTrainer();
+  if (currentView === "stats") renderStatsView();
+  if (currentView === "community") renderCommunityView();
+  if (currentView === "leaderboard") renderLeaderboardView();
+}
+
+// ─── Local and requested showcase leaderboard entries ───
+let lbMode = "arena";
+function renderLeaderboardView() {
+  const arenaValues = Object.values(appState.arenaRatings || {}).filter(Number.isFinite);
+  const myArena = arenaValues.length ? Math.max(...arenaValues) : 950;
+  const localRow = appState.user && appState.user.name.trim().toLocaleLowerCase("tr-TR") !== "abidik" ? { name: appState.user.name, flag: appState.user.flag || "—", country: appState.user.country || "", drill: appState.drillBest || 0, time: appState.timeBest || 0, arena: myArena, isMe: true } : null;
+  const showcase = [
+    { name: "Granmasterelboy", flag: "🇹🇷", country: "Türkiye", drill: 0, time: 0, arena: Infinity, isShowcase: true },
+    { name: "Magnus Carlsen (Elbonun öğrencisi)", flag: "🇪🇺", country: "Avrupa", drill: 0, time: 0, arena: 999999, isShowcase: true }
+  ];
+  const rows = lbMode === "arena" ? [...showcase, ...(localRow ? [localRow] : [])] : (localRow ? [localRow] : []);
+  if (lbMode !== "arena") rows.sort((a, b) => b[lbMode] - a[lbMode]);
+  const headMap = { drill: t("lb_score_drill"), time: t("lb_score_time"), arena: t("lb_score_arena") };
+  document.getElementById("lbScoreHead").textContent = headMap[lbMode];
+  const tbody = document.getElementById("lbTableBody"); tbody.innerHTML = "";
+  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="4" class="hint-small">${escapeHTML(t("lb_sign_in"))}</td></tr>`; return; }
+  rows.forEach((r, idx) => {
+    const tr = document.createElement("tr");
+    if (r.isMe) tr.style.background = "var(--gold-soft)";
+    const score = r[lbMode] === Infinity ? "Tanımlanamamış" : Number(r[lbMode] || 0).toLocaleString(appState.lang);
+    tr.innerHTML = `
+      <td style="font-variant-numeric:tabular-nums; font-weight:700;">${idx + 1}</td>
+      <td><strong>${escapeHTML(r.name)}</strong></td>
+      <td>${r.flag}${r.country ? ` ${escapeHTML(r.country)}` : ""}</td>
+      <td style="text-align:right; font-variant-numeric:tabular-nums; font-weight:700;">${score}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderAccountUI() {
+  const u = appState.user;
+  document.getElementById("signedOutBox").style.display = u ? "none" : "block";
+  document.getElementById("signedInBox").style.display = u ? "block" : "none";
+  if (u) {
+    document.getElementById("signedInName").textContent = u.name;
+    document.getElementById("signedInEmail").textContent = u.email || t("acc_email_empty");
+    document.getElementById("signedInCountry").textContent = u.country ? `${u.flag || ""} ${u.country}`.trim() : "";
+    document.getElementById("sidebarUserText").textContent = u.name;
+    const tb = document.getElementById("topbarUserBadge"); if (tb) tb.textContent = u.name;
+    document.getElementById("sidebarAvatar").textContent = u.name[0].toUpperCase();
+  } else {
+    document.getElementById("signedInCountry").textContent = "";
+    document.getElementById("sidebarUserText").textContent = t("guest");
+    const tb = document.getElementById("topbarUserBadge"); if (tb) tb.textContent = t("guest");
+    document.getElementById("sidebarAvatar").textContent = "?";
+  }
+}
+
+// ─── Navigation & Gameplay ───
+function switchView(view) {
+  clearTimers(); stopClock(); currentView = view;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
+  document.querySelectorAll(".nav-btn, .donate-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("show");
+  if (view === "courses") renderCoursesView();
+  if (view === "stats") renderStatsView();
+  if (view === "community") renderCommunityView();
+  if (view === "leaderboard") renderLeaderboardView();
+  if (view === "trainer") resetLine();
+  updateDuePill();
+}
+function openCourse(id, initMode = "practice") {
+  const c = getAllCourses().find(x => x.id === id) || getAllCourses()[0];
+  activeCourseId = c.id; currentLineId = c.variations[0].id; mode = initMode; flipped = (c.side === "b");
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+  switchView("trainer");
+}
+function selectLine(id) {
+  clearTimers();
+  const l = getAllLines().find(x => x.id === id);
+  if (!l) return;
+  activeCourseId = l.courseId; currentLineId = l.id; flipped = (l.side === "b");
+  resetLine();
+}
+function resetLine() {
+  clearTimers();
+  const l = getCurrentLine();
+  selectedSq = null; hintLevel = 0; lineErrors = 0; lineHints = 0; lineFinished = false; flashSq = null;
+  startPly = (mode === "puzzle") ? Math.min(l.puzzlePly || 2, l.moves.length - 1) : 0;
+  ply = startPly;
+  document.getElementById("btnNextLine").style.display = "none";
+  if (mode === "time" && !timeActive) startClock();
+  renderTrainer();
+  if (mode === "learn") setStatus(t("msg_learn"), "info");
+  else if (mode === "puzzle") setStatus(t("msg_puzzle"), "info");
+  else maybePlayOpponent();
+}
+function maybePlayOpponent() {
+  const l = getCurrentLine(), maxPly = getMaxPly(l);
+  if (ply >= maxPly) { finishLine(); return; }
+  if ((ply % 2 === 0 ? "w" : "b") !== l.side) {
+    setStatus(t("msg_opp"), "info");
+    oppTimer = setTimeout(() => {
+      playTone("move"); ply++; selectedSq = null; hintLevel = 0; renderTrainer();
+      if (ply >= maxPly) finishLine();
+      else setStatus(mode === "puzzle" ? t("msg_puzzle") : t("msg_your_turn"), "info");
+    }, mode === "time" ? 180 : 300);
+  } else setStatus(mode === "puzzle" ? t("msg_puzzle") : t("msg_your_turn"), "info");
+}
+function finishLine() {
+  lineFinished = true;
+  const l = getCurrentLine(), s = getSrs(l.id), perfect = (lineErrors === 0 && lineHints === 0);
+  appState.todayDone += 1;
+  if (mode === "time") {
+    if (perfect) { timeScore += 1; timeLeft += 8; playTone("ok"); setStatus(`+8s bonus! Score: ${timeScore}`, "ok"); }
+    else { playTone("move"); setStatus("Finished (mistakes — no bonus).", "warn"); }
+    renderTimer(); saveState(); renderTrainer();
+    if (timeActive) setTimeout(() => { if (timeActive) pickNextLine(); }, 460);
+    return;
+  }
+  if (perfect) {
+    drillStreak += 1; if (drillStreak > appState.drillBest) appState.drillBest = drillStreak;
+    const intervals = [10, 1440, 4320, 10080, 20160];
+    s.reps += 1; s.intervalMin = intervals[Math.min(s.reps - 1, intervals.length - 1)];
+    s.nextReviewAt = Date.now() + s.intervalMin * 60000; s.mastered = s.reps >= 2;
+    if (mode === "arena") {
+      const r = getArenaRating(l.courseId) + 18; appState.arenaRatings[l.courseId] = r;
+      setStatus(`${t("m_arena")} +18 → ${r}`, "ok");
+    } else setStatus(`✓ ${l.name} (${drillStreak}x)`, "ok");
+    playTone("ok");
+  } else {
+    drillStreak = 0; s.errors += lineErrors; s.reps = 1; s.intervalMin = 1; s.nextReviewAt = Date.now() + 60000;
+    if (mode === "arena") {
+      const r = Math.max(400, getArenaRating(l.courseId) - 10); appState.arenaRatings[l.courseId] = r;
+      setStatus(`${t("m_arena")} -10 → ${r}`, "warn");
+    } else setStatus(`(${lineErrors} err, ${lineHints} hint)`, "warn");
+    playTone("move");
+  }
+  saveState(); updateDuePill();
+  document.getElementById("btnNextLine").style.display = "inline-block";
+  renderTrainer();
+}
+function onSquareClick(sq) {
+  if (mode === "learn" || lineFinished || (mode === "time" && !timeActive)) return;
+  const l = getCurrentLine(), maxPly = getMaxPly(l);
+  if (ply >= maxPly || (ply % 2 === 0 ? "w" : "b") !== l.side) return;
+  const board = getBoardAtPly(l, ply), [r, c] = sqToRC(sq), piece = board[r][c];
+  if (!selectedSq) { if (piece && piece[0] === l.side) { selectedSq = sq; renderBoard(); } return; }
+  if (selectedSq === sq) { selectedSq = null; renderBoard(); return; }
+  if (piece && piece[0] === l.side) { selectedSq = sq; renderBoard(); return; }
+  const expected = l.moves[ply];
+  if (selectedSq === expected.from && sq === expected.to) {
+    playTone("move"); flashSq = { sq, type: "ok" }; ply++; selectedSq = null; hintLevel = 0; renderTrainer();
+    setTimeout(() => { flashSq = null; renderBoard(); }, 200); maybePlayOpponent();
+  } else {
+    lineErrors += 1; if (mode === "drill") drillStreak = 0;
+    playTone("error"); flashSq = { sq, type: "error" }; setStatus(t("msg_wrong"), "error");
+    selectedSq = null; renderTrainer(); setTimeout(() => { flashSq = null; renderBoard(); }, 420);
+  }
+}
+function onHint() {
+  if (mode === "learn" || lineFinished) return;
+  const l = getCurrentLine(), maxPly = getMaxPly(l);
+  if (ply >= maxPly || (ply % 2 === 0 ? "w" : "b") !== l.side) return;
+  const expected = l.moves[ply]; lineHints += 1;
+  if (hintLevel === 0) { hintLevel = 1; setStatus(`${expected.note}`, "warn"); }
+  else if (hintLevel === 1) { hintLevel = 2; setStatus(`${expected.from.toUpperCase()} → ${expected.to.toUpperCase()} (${expected.san})`, "warn"); }
+  else { playTone("move"); ply++; selectedSq = null; hintLevel = 0; renderTrainer(); maybePlayOpponent(); return; }
+  renderTrainer();
+}
+function pickNextLine(forceClock = false) {
+  const c = getCurrentCourse(), all = getAllLines();
+  let pool;
+  if (mode === "arena") pool = c.variations.filter(v => v.id !== currentLineId).map(v => v.id);
+  else if (mode === "practice") {
+    const due = all.filter(l => isDue(l.id) && l.id !== currentLineId).map(l => l.id);
+    pool = due.length ? due : c.variations.filter(v => v.id !== currentLineId).map(v => v.id);
+  } else pool = all.filter(l => l.id !== currentLineId).map(l => l.id);
+  const chosenId = pool[Math.floor(Math.random() * pool.length)] || currentLineId;
+  if (mode === "time" && (forceClock || !timeActive)) startClock();
+  selectLine(chosenId);
+}
+
+// ─── Renderers ───
+function updateDuePill() {
+  const due = getAllLines().filter(l => isDue(l.id)).length;
+  const pill = document.getElementById("navDuePill");
+  pill.textContent = String(due); pill.style.display = due > 0 ? "inline-block" : "none";
+}
+const OPENING_DIFFICULTY = {
+  italian: 55, ruy: 72, london: 54, vienna: 64, sicilian: 84, carokann: 63,
+  french: 68, scandinavian: 57, scotch: 66, "kings-gambit": 79, "evans-gambit": 78,
+  trompowsky: 67, catalan: 81, petroff: 62, qga: 69, kid: 86
+};
+function getCourseDifficulty(course) {
+  if (OPENING_DIFFICULTY[course.id] !== undefined) return OPENING_DIFFICULTY[course.id];
+  return Math.max(50, Math.min(100, 50 + Math.max(0, course.variations.length - 1) * 5));
+}
+function renderCoursesView() {
+  const grid = document.getElementById("courseGrid"); grid.innerHTML = "";
+  const inventory = document.getElementById("courseInventory"), totalCourses = getAllCourses(), totalLines = totalCourses.reduce((n, c) => n + c.variations.length, 0);
+  inventory.textContent = t("course_inventory").replace("{courses}", totalCourses.length).replace("{lines}", totalLines);
+  document.getElementById("courseSortStatus").textContent = courseSort === "frequency" && !Object.keys(openingFrequencyCache).length ? t("course_sort_need_data") : "";
+  const q = searchTerm.trim().toLowerCase();
+  const courses = getAllCourses().filter(c => {
+    if (courseFilter === "w" && c.side !== "w") return false;
+    if (courseFilter === "b" && c.side !== "b") return false;
+    if (courseFilter === "e4" && c.group !== "e4") return false;
+    if (courseFilter === "d4" && c.group !== "d4") return false;
+    if (q && !(getLocalized(c.name) + " " + getLocalized(c.desc) + " " + (c.author ? c.author.name + " " + c.author.country : "")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const metric = (c, key) => {
+    const vals = c.variations.map(v => {
+      if (key === "haramPct") return getOpeningStyle(c.id, v.id).solidity;
+      if (key === "halalPct") return getOpeningStyle(c.id, v.id).attack;
+      return openingFrequencyCache[v.id]?.[key];
+    }).filter(Number.isFinite);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  };
+  if (courseSort !== "default") courses.sort((a, b) => {
+    if (courseSort === "name") return getLocalized(a.name).localeCompare(getLocalized(b.name));
+    if (courseSort === "arena") return getArenaRating(b.id) - getArenaRating(a.id);
+    const key = courseSort === "haram" ? "haramPct" : courseSort === "halal" ? "halalPct" : "frequencyPct";
+    const av = metric(a, key), bv = metric(b, key);
+    if (av === null && bv === null) return 0;
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    return bv - av;
+  });
+  if (!courses.length) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">${t("no_course")}</div>`; return; }
+  courses.forEach(c => {
+    const mastered = c.variations.filter(v => getSrs(v.id).mastered).length;
+    const due = c.variations.filter(v => isDue(v.id)).length;
+    const pct = Math.round((mastered / Math.max(1, c.variations.length)) * 100);
+    const tile = document.createElement("div"); tile.className = "course-tile";
+    tile.innerHTML = `
+      <div>
+        <div class="tile-top">
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <span class="badge ${c.side === "w" ? "badge-white" : "badge-black"}">${c.side === "w" ? t("f_white") : t("f_black")}</span>
+            ${due > 0 ? `<span class="badge badge-due">${due} ${t("due_word")}</span>` : ""}
+          </div>
+          <span class="badge badge-arena" title="${escapeHTML(t("difficulty_help"))}">${t("difficulty_badge")} ${getCourseDifficulty(c)}/100</span>
+        </div>
+        <h3>${escapeHTML(getLocalized(c.name))}</h3>
+        ${c.author ? `<div class="author-chip"><span class="author-flag">${escapeHTML(c.author.flag)}</span><span>${escapeHTML(c.author.name)} · ${escapeHTML(c.author.country)}</span></div>` : ""}
+        <p>${escapeHTML(getLocalized(c.desc))}</p>
+      </div>
+      <div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="tile-meta"><span>${c.variations.length} ${t("variations")} · ${mastered} ${t("mastered_word")}</span><span>${pct}%</span></div>
+        <div class="hint-small" style="margin:4px 0 0;">${t("freq_sort_haram")}: ${Math.round(metric(c, "haramPct"))}/100 · ${t("freq_sort_helal")}: ${Math.round(metric(c, "halalPct"))}/100</div>
+        ${metric(c, "frequencyPct") !== null ? `<div class="hint-small" style="margin:2px 0 0;">${t("freq_sort_common")}: ${metric(c, "frequencyPct").toFixed(2)}%</div>` : ""}
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-op="${c.id}">${t("btn_train")}</button>
+          <button class="btn btn-sm" data-ol="${c.id}">${t("btn_learn")}</button>
+        </div>
+      </div>
+    `;
+    tile.querySelector(`[data-op="${c.id}"]`).addEventListener("click", () => openCourse(c.id, "practice"));
+    tile.querySelector(`[data-ol="${c.id}"]`).addEventListener("click", () => openCourse(c.id, "learn"));
+    grid.appendChild(tile);
+  });
+}
+function renderTrainer() {
+  const l = getCurrentLine(), c = getCurrentCourse(), maxPly = getMaxPly(l);
+  const hideVar = (mode === "arena" && !lineFinished && ply < 4);
+  document.getElementById("currentTitle").textContent = c.author ? `${c.author.flag} ${l.courseName} — ${c.author.name}` : l.courseName;
+  document.getElementById("currentMeta").textContent = hideVar ? `${t("msg_var_hidden")} · ${t("m_arena")} ${getArenaRating(l.courseId)}` : `${l.name}`;
+  const sb = document.getElementById("sideBadge");
+  sb.textContent = l.side === "w" ? t("f_white") : t("f_black");
+  sb.className = "badge " + (l.side === "w" ? "badge-white" : "badge-black");
+  const doneSteps = Math.max(0, ply - startPly), totalSteps = Math.max(1, maxPly - startPly);
+  document.getElementById("stepCounter").textContent = `${doneSteps}/${totalSteps}`;
+  document.getElementById("progressFill").style.width = `${Math.round((doneSteps / totalSteps) * 100)}%`;
+  const bh = document.getElementById("btnHint");
+  bh.textContent = hintLevel === 0 ? t("hint_1") : hintLevel === 1 ? t("hint_2") : t("hint_3");
+  bh.disabled = lineFinished || ply >= maxPly || (ply % 2 === 0 ? "w" : "b") !== l.side;
+  const ratingWasPlayed = Object.prototype.hasOwnProperty.call(appState.arenaRatings || {}, l.courseId);
+  document.getElementById("modeInfo").textContent = mode === "arena" ? `${t("m_arena")}: ${getArenaRating(l.courseId)}${ratingWasPlayed ? "" : ` (${t("rating_unplayed")})`} · ${t("arena_rating_help")}` : `Err: ${lineErrors} · Hint: ${lineHints}`;
+  document.getElementById("playActions").style.display = mode === "learn" ? "none" : "flex";
+  document.getElementById("learnActions").style.display = mode === "learn" ? "flex" : "none";
+  document.getElementById("varPanelTitle").textContent = `${getLocalized(c.name)} (${c.variations.length})`;
+  renderTimer(); renderBoard(); renderMoves(); renderVarList();
+}
+function renderBoard() {
+  const l = getCurrentLine(), board = getBoardAtPly(l, ply), lastMove = ply > 0 ? l.moves[ply - 1] : null;
+  const expected = (mode !== "learn" && !lineFinished && ply < getMaxPly(l) && (ply % 2 === 0 ? "w" : "b") === l.side) ? l.moves[ply] : null;
+  const grid = document.getElementById("boardGrid"); grid.innerHTML = "";
+  for (let vi = 0; vi < 8; vi++) {
+    for (let vj = 0; vj < 8; vj++) {
+      const r = flipped ? 7 - vi : vi, c = flipped ? 7 - vj : vj, sq = rcToSq(r, c);
+      const btn = document.createElement("button"); btn.type = "button";
+      btn.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark"); btn.setAttribute("aria-label", sq);
+      if (lastMove && (sq === lastMove.from || sq === lastMove.to)) btn.classList.add("last-move");
+      if (selectedSq === sq) btn.classList.add("selected");
+      if (expected && hintLevel >= 1 && sq === expected.from) btn.classList.add("hint-from");
+      if (expected && hintLevel >= 2 && sq === expected.to) btn.classList.add("hint-to");
+      if (flashSq && flashSq.sq === sq) btn.classList.add(flashSq.type === "error" ? "flash-error" : "flash-ok");
+      if (vj === 0) { const e = document.createElement("span"); e.className = "coord coord-rank"; e.textContent = String(8 - r); btn.appendChild(e); }
+      if (vi === 7) { const e = document.createElement("span"); e.className = "coord coord-file"; e.textContent = FILES[c]; btn.appendChild(e); }
+      const p = board[r][c]; if (p) btn.insertAdjacentHTML("beforeend", PIECE_SVGS[p]);
+      btn.addEventListener("click", () => onSquareClick(sq));
+      grid.appendChild(btn);
+    }
+  }
+}
+function creatorCanMove(board, from, to) {
+  const [fr, fc] = sqToRC(from), [tr, tc] = sqToRC(to), piece = board[fr][fc], target = board[tr][tc];
+  if (!piece || (target && target[0] === piece[0]) || from === to) return false;
+  const dr = tr - fr, dc = tc - fc, kind = piece[1];
+  if (kind === "P") {
+    const dir = piece[0] === "w" ? -1 : 1, start = piece[0] === "w" ? 6 : 1;
+    if (dc === 0 && !target && dr === dir) return true;
+    if (dc === 0 && !target && fr === start && dr === dir * 2 && !board[fr + dir][fc]) return true;
+    return Math.abs(dc) === 1 && dr === dir && !!target;
+  }
+  if (kind === "N") return (Math.abs(dr) === 2 && Math.abs(dc) === 1) || (Math.abs(dr) === 1 && Math.abs(dc) === 2);
+  if (kind === "K") {
+    if (Math.max(Math.abs(dr), Math.abs(dc)) === 1) return true;
+    if (dr === 0 && Math.abs(dc) === 2 && fc === 4) {
+      const rookCol = dc > 0 ? 7 : 0, step = dc > 0 ? 1 : -1;
+      if (board[fr][rookCol] !== `${piece[0]}R`) return false;
+      for (let col = fc + step; col !== rookCol; col += step) if (board[fr][col]) return false;
+      return true;
+    }
+    return false;
+  }
+  const diagonal = Math.abs(dr) === Math.abs(dc) && dr !== 0;
+  const straight = (dr === 0) !== (dc === 0);
+  if (kind === "B" && !diagonal || kind === "R" && !straight || kind === "Q" && !diagonal && !straight) return false;
+  const stepR = Math.sign(dr), stepC = Math.sign(dc);
+  for (let r = fr + stepR, c = fc + stepC; r !== tr || c !== tc; r += stepR, c += stepC) if (board[r][c]) return false;
+  return true;
+}
+function renderCreatorBoard() {
+  const grid = document.getElementById("creatorBoard"); if (!grid) return;
+  grid.innerHTML = "";
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const sq = rcToSq(r, c), btn = document.createElement("button"); btn.type = "button";
+    btn.className = `sq ${(r + c) % 2 === 0 ? "light" : "dark"}${creatorSelectedSq === sq ? " selected" : ""}`;
+    btn.setAttribute("aria-label", sq); const piece = creatorBoardState[r][c]; if (piece) btn.insertAdjacentHTML("beforeend", PIECE_SVGS[piece]);
+    btn.addEventListener("click", () => onCreatorSquareClick(sq)); grid.appendChild(btn);
+  }
+}
+function onCreatorSquareClick(sq) {
+  const status = document.getElementById("creatorBoardStatus"), [r, c] = sqToRC(sq), piece = creatorBoardState[r][c];
+  if (creatorSelectedSq === sq) { creatorSelectedSq = null; renderCreatorBoard(); return; }
+  if (!creatorSelectedSq) {
+    if (!piece) { status.textContent = t("creator_need_piece"); return; }
+    const turn = creatorMoveList.length % 2 === 0 ? "w" : "b";
+    if (piece[0] !== turn) { status.textContent = t("creator_wrong_turn"); return; }
+    creatorSelectedSq = sq; renderCreatorBoard(); return;
+  }
+  if (piece && piece[0] === (creatorMoveList.length % 2 === 0 ? "w" : "b")) { creatorSelectedSq = sq; renderCreatorBoard(); return; }
+  if (!creatorCanMove(creatorBoardState, creatorSelectedSq, sq)) { status.textContent = t("creator_illegal"); return; }
+  const [fr, fc] = sqToRC(creatorSelectedSq), moving = creatorBoardState[fr][fc], capture = !!piece;
+  const castle = moving[1] === "K" && Math.abs(sqToRC(sq)[1] - fc) === 2 ? `${moving[0]}${sq[0] === "g" ? "k" : "q"}` : undefined;
+  const promotion = moving[1] === "P" && (sq[1] === "8" || sq[1] === "1") ? "q" : undefined;
+  const san = castle ? (sq[0] === "g" ? "O-O" : "O-O-O") : `${moving[1] === "P" ? "" : moving[1]}${capture ? "x" : ""}${sq}${promotion ? "=Q" : ""}`;
+  const move = { from: creatorSelectedSq, to: sq, san, note: san, ...(castle ? { castle } : {}), ...(promotion ? { promotion } : {}) };
+  creatorMoveList.push(move); creatorBoardState = applyMove(creatorBoardState, move); creatorSelectedSq = null;
+  document.getElementById("newMoves").value = creatorMoveList.map(m => `${m.from}${m.to}`).join(" ");
+  status.textContent = `${t("creator_board_move")} ${Math.ceil(creatorMoveList.length / 2)}${creatorMoveList.length % 2 ? "." : "…"}`; renderCreatorBoard();
+}
+function undoCreatorMove() {
+  creatorMoveList.pop(); creatorBoardState = cloneBoard(START_BOARD);
+  for (const move of creatorMoveList) creatorBoardState = applyMove(creatorBoardState, move);
+  creatorSelectedSq = null; document.getElementById("newMoves").value = creatorMoveList.map(m => `${m.from}${m.to}`).join(" "); renderCreatorBoard();
+}
+function resetCreatorBoard() {
+  creatorMoveList = []; creatorBoardState = cloneBoard(START_BOARD); creatorSelectedSq = null;
+  document.getElementById("newMoves").value = ""; document.getElementById("creatorBoardStatus").textContent = ""; renderCreatorBoard();
+}
+function renderMoves() {
+  const l = getCurrentLine(), maxPly = getMaxPly(l), box = document.getElementById("movesBox"); box.innerHTML = "";
+  for (let i = 0; i < maxPly; i++) {
+    if (i % 2 === 0) { const num = document.createElement("span"); num.className = "move-num"; num.textContent = (i / 2 + 1) + "."; box.appendChild(num); }
+    const chip = document.createElement("span"); chip.className = "move-chip";
+    if ((mode === "learn") || (i < ply) || lineFinished) {
+      chip.textContent = l.moves[i].san; chip.classList.add(i === ply - 1 ? "current" : "past");
+      if (mode === "learn") chip.addEventListener("click", () => { clearTimers(); ply = i + 1; renderTrainer(); });
+    } else { chip.textContent = (i === ply) ? "?" : "·"; chip.classList.add("hidden-move"); }
+    box.appendChild(chip);
+  }
+  const nb = document.getElementById("noteBox");
+  if (mode === "learn") nb.textContent = ply === 0 ? t("msg_learn") : `${Math.ceil(ply / 2)}. ${l.moves[ply - 1].san} — ${l.moves[ply - 1].note}`;
+  else if (lineFinished) nb.textContent = `✓ ${l.name}`;
+  else if (hintLevel > 0 && ply < maxPly) nb.textContent = `${l.moves[ply].note}`;
+  else if (ply > 0) nb.textContent = `${l.moves[ply - 1].san} — ${l.moves[ply - 1].note}`;
+  else nb.textContent = t("msg_hidden");
+}
+function renderVarList() {
+  const c = getCurrentCourse(), list = document.getElementById("varList"); list.innerHTML = "";
+  const ordered = [...c.variations].sort((a, b) => {
+    const aa = openingFrequencyCache[a.id], bb = openingFrequencyCache[b.id];
+    const av = frequencySort === "haram" ? getOpeningStyle(c.id, a.id).solidity : frequencySort === "halal" ? getOpeningStyle(c.id, a.id).attack : (aa?.frequencyPct ?? -1);
+    const bv = frequencySort === "haram" ? getOpeningStyle(c.id, b.id).solidity : frequencySort === "halal" ? getOpeningStyle(c.id, b.id).attack : (bb?.frequencyPct ?? -1);
+    return bv - av;
+  });
+  ordered.forEach((v, index) => {
+    const s = getSrs(v.id), btn = document.createElement("button"); btn.type = "button";
+    btn.className = "var-row" + (v.id === currentLineId ? " active" : "");
+    let badge = `<span class="badge badge-new">New</span>`;
+    if (s.reps > 0) badge = isDue(v.id) ? `<span class="badge badge-due">${t("due_word")}</span>` : `<span class="badge badge-ok">${s.mastered ? "✓" : s.reps + "x"}</span>`;
+    const data = openingFrequencyCache[v.id];
+    const style = getOpeningStyle(c.id, v.id);
+    const ranked = frequencySort !== "frequency" || !!data;
+    const stat = `<small class="hint-small" style="display:block;margin:3px 0 0;">${ranked ? `#${index + 1} · ` : ""}Haramball ${style.solidity}/100 · Helalball ${style.attack}/100${data ? ` · ${data.frequencyPct.toFixed(2)}% / ${data.games.toLocaleString()} ${t("freq_games")} · ${t("freq_draw")}: ${Math.round(data.draws / Math.max(1, data.games) * 100)}% · ${t("freq_decisive")}: ${Math.round((data.white + data.black) / Math.max(1, data.games) * 100)}%` : ""}</small>`;
+    btn.innerHTML = `<span>${escapeHTML(v.name)}${stat}</span>${badge}`;
+    btn.addEventListener("click", () => selectLine(v.id));
+    list.appendChild(btn);
+  });
+}
+function explorerUrl(moves) {
+  const url = new URL("https://explorer.lichess.ovh/lichess");
+  url.searchParams.set("variant", "standard"); url.searchParams.set("moves", "1");
+  if (moves.length) url.searchParams.set("play", moves.map(m => `${m.from}${m.to}${m.promotion || ""}`).join(","));
+  return url;
+}
+async function fetchExplorerPosition(moves) {
+  const response = await fetch(explorerUrl(moves), { headers: { Authorization: `Bearer ${lichessExplorerToken}`, Accept: "application/json" } });
+  if (!response.ok) { const error = new Error(String(response.status)); error.status = response.status; throw error; }
+  return response.json();
+}
+function explorerPace() { return new Promise(resolve => setTimeout(resolve, 1100)); }
+function explorerCounts(data) {
+  const white = Number(data.white || 0), draws = Number(data.draws || 0), black = Number(data.black || 0);
+  return { games: white + draws + black, white, draws, black };
+}
+async function loadCurrentCourseFrequency() {
+  const status = document.getElementById("frequencyStatus");
+  if (!lichessExplorerToken) { status.textContent = t("freq_need_token"); return; }
+  status.textContent = t("freq_loading");
+  document.getElementById("btnLoadFrequency").disabled = true;
+  try {
+    const courses = getAllCourses(), allVariants = courses.flatMap(course => course.variations), root = explorerCounts(await fetchExplorerPosition([]));
+    if (!root.games) { status.textContent = t("freq_empty"); return; }
+    for (let i = 0; i < allVariants.length; i++) {
+      const line = allVariants[i];
+      status.textContent = `${t("freq_loading")} ${i + 1}/${allVariants.length}`;
+      await explorerPace();
+      const counts = explorerCounts(await fetchExplorerPosition(line.moves));
+      openingFrequencyCache[line.id] = { ...counts, frequencyPct: counts.games / root.games * 100, rootGames: root.games };
+      if (line.courseId === activeCourseId) renderVarList();
+    }
+    saveOpeningFrequencyCache();
+    renderVarList(); status.textContent = `${t("freq_loaded")} ${root.games.toLocaleString()} ${t("freq_sample_games")}`;
+  } catch (error) {
+    status.textContent = error.status === 401 || error.status === 403 ? t("freq_unauthorized") : error.status === 429 ? t("freq_rate_limit") : t("freq_failed");
+  } finally { document.getElementById("btnLoadFrequency").disabled = false; }
+}
+function renderStatsView() {
+  const all = getAllLines(), mastered = all.filter(l => getSrs(l.id).mastered).length, due = all.filter(l => isDue(l.id)).length;
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><span>${t("sc_total")}</span><strong>${all.length}</strong></div>
+    <div class="stat-card"><span>${t("sc_mastered")}</span><strong>${mastered}</strong></div>
+    <div class="stat-card"><span>${t("sc_due")}</span><strong>${due}</strong></div>
+    <div class="stat-card"><span>${t("sc_today")}</span><strong>${appState.todayDone}</strong></div>
+    <div class="stat-card"><span>${t("sc_drill")}</span><strong>${appState.drillBest}</strong></div>
+    <div class="stat-card"><span>${t("sc_time")}</span><strong>${appState.timeBest}</strong></div>
+  `;
+  const tbody = document.getElementById("statsTableBody"); tbody.innerHTML = "";
+  getAllCourses().forEach(c => {
+    const m = c.variations.filter(v => getSrs(v.id).mastered).length, d = c.variations.filter(v => isDue(v.id)).length;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${c.author ? escapeHTML(c.author.flag) + " " : ""}${escapeHTML(getLocalized(c.name))}</strong>${c.author ? `<div class="hint-small" style="margin:1px 0 0;">${escapeHTML(c.author.name)}</div>` : ""}</td><td>${c.side === "w" ? t("f_white") : t("f_black")}</td><td>${m}/${c.variations.length}</td><td>${d}</td><td><span class="badge badge-arena">${getArenaRating(c.id)}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ─── Event Listeners ───
+document.querySelectorAll(".nav-btn, .donate-nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.add("open"); document.getElementById("backdrop").classList.add("show");
+});
+document.getElementById("backdrop").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.remove("open"); document.getElementById("backdrop").classList.remove("show");
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("backdrop").classList.remove("show");
+  }
+});
+document.querySelectorAll(".filter-chip").forEach(chip => chip.addEventListener("click", () => {
+  courseFilter = chip.dataset.filter;
+  document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === chip));
+  renderCoursesView();
+}));
+document.getElementById("courseSearch").addEventListener("input", e => { searchTerm = e.target.value; renderCoursesView(); });
+document.getElementById("courseSort").addEventListener("change", e => { courseSort = e.target.value; renderCoursesView(); });
+document.getElementById("btnQuickPractice").addEventListener("click", () => {
+  const due = getAllLines().filter(l => isDue(l.id)); const target = due[0] || getAllLines()[0];
+  openCourse(target.courseId, "practice");
+});
+document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
+  clearTimers(); stopClock(); mode = b.dataset.mode;
+  document.querySelectorAll(".mode-btn").forEach(x => x.classList.toggle("active", x.dataset.mode === mode));
+  if (mode === "time") pickNextLine(true); else if (mode === "arena") pickNextLine(false); else resetLine();
+}));
+document.getElementById("depthSelect").addEventListener("change", e => { depth = e.target.value; resetLine(); });
+document.getElementById("btnHint").addEventListener("click", onHint);
+document.getElementById("btnRestart").addEventListener("click", () => { if (mode === "time" && !timeActive) startClock(); resetLine(); });
+document.getElementById("btnFlip").addEventListener("click", () => { flipped = !flipped; renderBoard(); });
+document.getElementById("btnFlipLearn").addEventListener("click", () => { flipped = !flipped; renderBoard(); });
+document.getElementById("btnSound").addEventListener("click", () => { appState.soundOn = !appState.soundOn; saveState(); applyTranslations(); });
+document.getElementById("btnGoCreator").addEventListener("click", () => switchView("creator"));
+document.getElementById("btnLoadFrequency").addEventListener("click", loadCurrentCourseFrequency);
+document.getElementById("frequencySort").addEventListener("change", e => { frequencySort = e.target.value; renderVarList(); });
+document.getElementById("btnUseExplorerToken").addEventListener("click", () => {
+  lichessExplorerToken = document.getElementById("lichessExplorerToken").value.trim();
+  document.getElementById("frequencyTokenStatus").textContent = lichessExplorerToken ? t("freq_token_ready") : t("freq_need_token");
+});
+document.getElementById("btnClearExplorerToken").addEventListener("click", () => {
+  lichessExplorerToken = ""; document.getElementById("lichessExplorerToken").value = "";
+  document.getElementById("frequencyTokenStatus").textContent = t("freq_token_cleared");
+  document.getElementById("frequencyStatus").textContent = ""; renderVarList();
+});
+document.getElementById("btnDemoGames").addEventListener("click", () => {
+  fetchExternalGames();
+});
+document.getElementById("btnSettingsSound").addEventListener("click", () => { appState.soundOn = !appState.soundOn; saveState(); applyTranslations(); });
+document.getElementById("btnNextLine").addEventListener("click", () => pickNextLine(mode === "time"));
+document.getElementById("btnBackCourses").addEventListener("click", () => switchView("courses"));
+document.getElementById("btnPrev").addEventListener("click", () => { clearTimers(); if (ply > 0) { ply--; renderTrainer(); } });
+document.getElementById("btnNext").addEventListener("click", () => { clearTimers(); if (ply < getMaxPly(getCurrentLine())) { playTone("move"); ply++; renderTrainer(); } });
+document.getElementById("btnStudyStart").addEventListener("click", () => { clearTimers(); ply = 0; renderTrainer(); });
+document.getElementById("btnAutoPlay").addEventListener("click", () => {
+  if (autoTimer) { clearTimers(); return; }
+  const maxPly = getMaxPly(getCurrentLine()); if (ply >= maxPly) ply = 0;
+  document.getElementById("btnAutoPlay").textContent = t("btn_stop");
+  autoTimer = setInterval(() => { if (ply < maxPly) { playTone("move"); ply++; renderTrainer(); } else clearTimers(); }, 800);
+});
+
+// Settings: Language & Account
+document.querySelectorAll(".lang-pill").forEach(p => p.addEventListener("click", () => {
+  appState.lang = p.dataset.lang; saveState(); applyTranslations();
+}));
+document.getElementById("btnSignIn").addEventListener("click", () => {
+  const name = document.getElementById("accName").value.trim();
+  const emailInput = document.getElementById("accEmail"), email = emailInput.value.trim();
+  const countryValue = document.getElementById("accCountry").value;
+  const [flag = "", country = ""] = countryValue ? countryValue.split("|") : [];
+  if (!name) { document.getElementById("accMsg").textContent = t("acc_err"); return; }
+  if (email && !emailInput.checkValidity()) { document.getElementById("accMsg").textContent = t("acc_err_email"); return; }
+  appState.user = { name, email, country, flag }; saveState(); document.getElementById("accMsg").textContent = ""; renderAccountUI();
+});
+document.getElementById("btnSignOut").addEventListener("click", () => {
+  appState.user = null; saveState(); renderAccountUI();
+});
+
+// Creator
+document.getElementById("btnAddCustom").addEventListener("click", () => {
+  const cName = document.getElementById("newCourseName").value.trim();
+  const vName = document.getElementById("newVarName").value.trim();
+  const authorName = document.getElementById("newAuthorName").value.trim() || (appState.user ? appState.user.name : "Local creator");
+  const [flag, country] = document.getElementById("newCountry").value.split("|");
+  const elo = Math.max(400, Math.min(3000, Number(document.getElementById("newElo").value) || 1200));
+  const side = document.getElementById("newSide").value, group = document.getElementById("newCat").value;
+  const raw = document.getElementById("newMoves").value.trim().split(/\s+/).filter(Boolean);
+  const msg = document.getElementById("creatorMsg");
+  const nowTs = Date.now();
+  if (appState.lastCourseCreatedAt && (nowTs - appState.lastCourseCreatedAt) < 30000) {
+    msg.textContent = "Anti-spam: Please wait 30 seconds before adding another course."; return;
+  }
+  const badWords = ["spam", "scam", "asdf", "test123", "xxx"];
+  const combinedText = (cName + " " + vName).toLowerCase();
+  if (badWords.some(w => combinedText.includes(w))) {
+    msg.textContent = "Invalid or spam course name."; return;
+  }
+  if (cName.length < 3 || vName.length < 3 || raw.length < 4) {
+    msg.textContent = "Name min 3 chars and at least 4 moves required."; return;
+  }
+  const moves = []; let board = cloneBoard(START_BOARD);
+  for (const tok of raw) {
+    if (!/^[a-h][1-8][a-h][1-8]$/.test(tok) || tok.slice(0,2) === tok.slice(2,4)) {
+      msg.textContent = `Invalid move: ${tok}`; return;
+    }
+    const from = tok.slice(0,2), to = tok.slice(2,4), [fr, fc] = sqToRC(from), [tr, tc] = sqToRC(to), moving = board[fr][fc];
+    const captured = !!board[tr][tc];
+    const castle = moving?.[1] === "K" && Math.abs(tc - fc) === 2 ? `${moving[0]}${to[0] === "g" ? "k" : "q"}` : undefined;
+    const promotion = moving?.[1] === "P" && (to[1] === "8" || to[1] === "1") ? "q" : undefined;
+    const san = castle ? (to[0] === "g" ? "O-O" : "O-O-O") : `${moving && moving[1] !== "P" ? moving[1] : ""}${captured ? "x" : ""}${to}${promotion ? "=Q" : ""}`;
+    const move = { from, to, san, note: san, ...(castle ? { castle } : {}), ...(promotion ? { promotion } : {}) };
+    moves.push(move); board = applyMove(board, move);
+  }
+  appState.lastCourseCreatedAt = nowTs;
+  let existing = appState.customCourses.find(c => getLocalized(c.name).toLowerCase() === cName.toLowerCase());
+  if (!existing) {
+    const cDesc = document.getElementById("newDesc").value.trim() || "Oyuncu tarafından paylaşılan açılış kursu.";
+    existing = { id: "custom-" + Date.now(), name: cName, side, group, desc: cDesc, authorName, country, flag, elo, variations: [] };
+    appState.customCourses.push(existing);
+  }
+  existing.variations.push({ id: "cv-" + Date.now(), name: vName, puzzlePly: Math.max(0, moves.length - 2), moves });
+  saveState(); msg.textContent = t("msg_saved");
+  document.getElementById("newVarName").value = ""; document.getElementById("newMoves").value = ""; document.getElementById("newDesc").value = ""; resetCreatorBoard();
+});
+
+// Reset
+document.getElementById("btnResetAsk").addEventListener("click", () => document.getElementById("confirmReset").classList.add("show"));
+document.getElementById("btnResetNo").addEventListener("click", () => document.getElementById("confirmReset").classList.remove("show"));
+document.getElementById("btnResetYes").addEventListener("click", () => {
+  const keepLang = appState.lang;
+  appState = buildDefaultState(); appState.lang = keepLang; drillStreak = 0; saveState();
+  document.getElementById("confirmReset").classList.remove("show"); applyTranslations();
+});
+
+document.querySelectorAll("[data-lb]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lbMode = btn.dataset.lb;
+    document.querySelectorAll("[data-lb]").forEach(x => x.classList.toggle("active", x === btn));
+    renderLeaderboardView();
+  });
+});
+document.getElementById("btnCreateUndo").addEventListener("click", undoCreatorMove);
+document.getElementById("btnCreateReset").addEventListener("click", resetCreatorBoard);
+renderCreatorBoard();
+applyTranslations();
+</script>
+</body>
+</html>
