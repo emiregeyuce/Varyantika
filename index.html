@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Varyantika — Free Chess Opening Trainer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2232%22%20height%3D%2232%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23cfb3ec%22%2F%3E%3Cpath%20d%3D%22M29.4%209.5h5.2v4.6h4.6v5.1h-4.6v4.3h-5.2v-4.3h-4.6v-5.1h4.6z%22%20fill%3D%22%23d9ad3c%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2027.5c0-4.2%203.8-6.4%208-6.4s8%202.2%208%206.4l-2.4%208.5H26.4z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2021.1c4.2%200%208%202.2%208%206.4l-2.4%208.5H32z%22%20fill%3D%22%23e9e1f0%22%2F%3E%3Cpath%20d%3D%22M24%2027.5c0-4.2%203.8-6.4%208-6.4s8%202.2%208%206.4l-2.4%208.5H26.4z%22%20fill%3D%22none%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2234.5%22%20width%3D%2218%22%20height%3D%224.2%22%20rx%3D%222.1%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26.6%2038.7h10.8l2.6%2010.6H24z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32%2038.7h5.4l2.6%2010.6H32z%22%20fill%3D%22%23e9e1f0%22%2F%3E%3Cpath%20d%3D%22M26.6%2038.7h10.8l2.6%2010.6H24z%22%20fill%3D%22none%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2049.3h22c1.8%200%203%201.4%203%203.2H18c0-1.8%201.2-3.2%203-3.2z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2252.5%22%20width%3D%2230%22%20height%3D%224%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M32%2052.5h13.4c.9%200%201.6.7%201.6%201.6v.8c0%20.9-.7%201.6-1.6%201.6H32z%22%20fill%3D%22%23e9e1f0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2252.5%22%20width%3D%2230%22%20height%3D%224%22%20rx%3D%221.6%22%20fill%3D%22none%22%20stroke%3D%22%2330223b%22%20stroke-width%3D%222.1%22%2F%3E%3C%2Fsvg%3E">
 <style>
   :root {
     /* Baby Purple (Lavender) & Clean Sunny Yellow Palette */
@@ -81,10 +82,12 @@
     margin-bottom: 12px;
   }
   .logo-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    background: #85778e;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: transparent;
+    overflow: hidden;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -328,8 +331,8 @@
     border-radius: 4px;
     white-space: nowrap;
   }
-  .badge-white { background: #f6f3f7; border: 1px solid #d5cce3; color: #241936; }
-  .badge-black { background: #26183d; color: #4b4551; }
+  .badge-white { background: #f6f3f7; border: 1px solid #d5cce3; color: #241936; border-radius: 999px; padding: 3px 10px; }
+  .badge-black { background: #2c2138; border: 1px solid #2c2138; color: #ffffff; border-radius: 999px; padding: 3px 10px; }
   .badge-due { background: var(--gold-soft); border: 1px solid var(--gold-border); color: #554d32; }
   .badge-ok { background: var(--accent-soft); color: var(--accent); }
   .badge-new { background: var(--info-soft); color: var(--info); }
@@ -675,6 +678,66 @@
   .course-tile:hover { border-color: #b5a9bd; transform: none; }
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #75647e; outline-offset: 2px; }
 
+
+  /* Play Match interactive highlights (reusing existing theme variables) */
+  .sq.legal-dot::before {
+    content: "";
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    border-radius: 50%;
+    background: rgba(48, 44, 53, 0.28);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sq.legal-cap::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    border-radius: 50%;
+    border: 4px solid rgba(48, 44, 53, 0.28);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sq.in-check::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sq-error);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .play-elo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .play-elo-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+  }
+  .play-elo-pill {
+    min-width: 64px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .play-opening-select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.86rem;
+  }
+
 </style>
 </head>
 <body>
@@ -692,7 +755,7 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="logo">
-      <div class="logo-mark">C</div>
+      <div class="logo-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="14" fill="#cfb3ec"/><path d="M29.4 9.5h5.2v4.6h4.6v5.1h-4.6v4.3h-5.2v-4.3h-4.6v-5.1h4.6z" fill="#d9ad3c" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M24 27.5c0-4.2 3.8-6.4 8-6.4s8 2.2 8 6.4l-2.4 8.5H26.4z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M32 21.1c4.2 0 8 2.2 8 6.4l-2.4 8.5H32z" fill="#e9e1f0"/><path d="M24 27.5c0-4.2 3.8-6.4 8-6.4s8 2.2 8 6.4l-2.4 8.5H26.4z" fill="none" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><rect x="23" y="34.5" width="18" height="4.2" rx="2.1" fill="#ffffff" stroke="#30223b" stroke-width="2.1"/><path d="M26.6 38.7h10.8l2.6 10.6H24z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M32 38.7h5.4l2.6 10.6H32z" fill="#e9e1f0"/><path d="M26.6 38.7h10.8l2.6 10.6H24z" fill="none" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 49.3h22c1.8 0 3 1.4 3 3.2H18c0-1.8 1.2-3.2 3-3.2z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><rect x="17" y="52.5" width="30" height="4" rx="1.6" fill="#ffffff" stroke="#30223b" stroke-width="2.1"/><path d="M32 52.5h13.4c.9 0 1.6.7 1.6 1.6v.8c0 .9-.7 1.6-1.6 1.6H32z" fill="#e9e1f0"/><rect x="17" y="52.5" width="30" height="4" rx="1.6" fill="none" stroke="#30223b" stroke-width="2.1"/></svg></div>
       <div class="logo-text">
         <strong>Varyantika</strong>
         <span data-i18n="tagline">Free for everyone</span>
@@ -702,8 +765,11 @@
     <div class="nav-group">
       <button class="nav-btn active" data-view="courses"><span data-i18n="nav_courses">Kurslar</span></button>
       <button class="nav-btn" data-view="trainer">
-        <span data-i18n="nav_trainer">Çalışma Tahtası</span>
+        <span data-i18n="nav_trainer">Açılış Öğrenme</span>
         <span class="nav-pill" id="navDuePill" style="display:none;">0</span>
+      </button>
+      <button class="nav-btn" data-view="play">
+        <span data-i18n="nav_play">Maç Yap</span>
       </button>
       <button class="nav-btn" data-view="community"><span data-i18n="nav_community">Topluluk</span></button>
       <button class="nav-btn" data-view="connect"><span data-i18n="nav_connect">Chess.com / Lichess</span></button>
@@ -731,9 +797,12 @@
     <!-- VIEW 1: COURSES -->
     <section class="view active" id="view-courses">
       <div class="page-head">
-        <div>
-          <h1 data-i18n="courses_title">Açılış Kursları</h1>
-          <p data-i18n="courses_sub">Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.</p>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" style="border-radius:10px; flex-shrink:0; box-shadow:0 2px 6px rgba(48,34,59,0.12);" aria-hidden="true"><rect x="0" y="0" width="64" height="64" rx="14" fill="#cfb3ec"/><path d="M29.4 9.5h5.2v4.6h4.6v5.1h-4.6v4.3h-5.2v-4.3h-4.6v-5.1h4.6z" fill="#d9ad3c" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M24 27.5c0-4.2 3.8-6.4 8-6.4s8 2.2 8 6.4l-2.4 8.5H26.4z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M32 21.1c4.2 0 8 2.2 8 6.4l-2.4 8.5H32z" fill="#e9e1f0"/><path d="M24 27.5c0-4.2 3.8-6.4 8-6.4s8 2.2 8 6.4l-2.4 8.5H26.4z" fill="none" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><rect x="23" y="34.5" width="18" height="4.2" rx="2.1" fill="#ffffff" stroke="#30223b" stroke-width="2.1"/><path d="M26.6 38.7h10.8l2.6 10.6H24z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M32 38.7h5.4l2.6 10.6H32z" fill="#e9e1f0"/><path d="M26.6 38.7h10.8l2.6 10.6H24z" fill="none" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 49.3h22c1.8 0 3 1.4 3 3.2H18c0-1.8 1.2-3.2 3-3.2z" fill="#ffffff" stroke="#30223b" stroke-width="2.1" stroke-linejoin="round"/><rect x="17" y="52.5" width="30" height="4" rx="1.6" fill="#ffffff" stroke="#30223b" stroke-width="2.1"/><path d="M32 52.5h13.4c.9 0 1.6.7 1.6 1.6v.8c0 .9-.7 1.6-1.6 1.6H32z" fill="#e9e1f0"/><rect x="17" y="52.5" width="30" height="4" rx="1.6" fill="none" stroke="#30223b" stroke-width="2.1"/></svg>
+          <div>
+            <h1 data-i18n="courses_title" style="margin:0;">Açılış Kursları</h1>
+            <p data-i18n="courses_sub" style="margin:2px 0 0;">Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.</p>
+          </div>
         </div>
         <button class="btn btn-gold" id="btnQuickPractice" data-i18n="btn_start_due">Tekrar Bekleyenleri Başlat</button>
       </div>
@@ -748,8 +817,8 @@
         <label for="courseSort" class="hint-small" style="margin:0;" data-i18n="course_sort_label">Sırala</label>
         <select id="courseSort" class="course-sort">
           <option value="frequency" data-i18n="course_sort_frequency">En sık oynanan</option>
-          <option value="haram" data-i18n="course_sort_haram">En Haramball</option>
-          <option value="halal" data-i18n="course_sort_halal">En Helalball</option>
+          <option value="haram" data-i18n="course_sort_haram">En Defansif</option>
+          <option value="halal" data-i18n="course_sort_halal">En Ofansif</option>
           <option value="arena" data-i18n="course_sort_arena">Varyantika Elo</option>
           <option value="name" data-i18n="course_sort_name">Ada göre</option>
         </select>
@@ -843,13 +912,111 @@
               <label for="frequencySort" data-i18n="freq_sort_label">Sırala</label>
               <select id="frequencySort">
                 <option value="frequency" data-i18n="freq_sort_common">En sık</option>
-                <option value="haram" data-i18n="freq_sort_haram">Haramball</option>
-                <option value="halal" data-i18n="freq_sort_helal">Helalball</option>
+                <option value="haram" data-i18n="freq_sort_haram">Defansif</option>
+                <option value="halal" data-i18n="freq_sort_helal">Ofansif</option>
               </select>
               <span id="frequencyStatus" class="hint-small" style="margin:0;"></span>
             </div>
             <div class="var-list" id="varList"></div>
-            <p class="hint-small" style="margin-bottom:0;" data-i18n="freq_style_note">Haramball oranı beraberlik payıdır; Helalball oranı sonuçlanan oyunların payıdır. Bu esprili gösterge gerçek saldırganlık ölçümü değildir.</p>
+            <p class="hint-small" style="margin-bottom:0;" data-i18n="freq_style_note">Defansif ve Ofansif oranları, açılışın tipik yapısına göre belirlenmiş ve toplamı her zaman %100 olacak şekilde dengelenmiş tahmini yüzdelerdir. Lichess’ten gelen beraberlik ve sonuçlu oyun oranları ayrı gösterilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VIEW: PLAY MATCH (Friend / Adjustable Elo Bot / Custom Opening) -->
+    <section class="view" id="view-play">
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="play_title">Maç Yap</h1>
+          <p data-i18n="play_sub">İstersen arkadaşınla aynı cihazda, istersen Elo seviyesini ayarladığın botla maç yap. Özel bir açılışla da başlayabilirsin.</p>
+        </div>
+      </div>
+
+      <div class="trainer-layout">
+        <div class="card">
+          <div class="board-topbar">
+            <div>
+              <p class="opening-title" id="playBoardTitle">Standart Başlangıç</p>
+              <p class="opening-meta" id="playBoardMeta">Arkadaşla · 2 Oyuncu</p>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span class="badge badge-white" id="playTurnBadge">Beyaz</span>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board-grid" id="playBoardGrid" role="grid" aria-label="Match Chessboard"></div>
+          </div>
+
+          <div class="status-banner info" id="playStatusBanner">
+            <span id="playStatusText">Yeni bir maç başlat veya taşını oyna.</span>
+            <span id="playMoveCounter" style="font-size:0.78rem; font-weight:700; white-space:nowrap;">1.</span>
+          </div>
+
+          <div class="board-actions">
+            <button class="btn btn-primary" id="btnPlayNew" data-i18n="play_btn_new">Yeni Maç</button>
+            <button class="btn" id="btnPlayUndo" data-i18n="play_btn_undo">Geri Al</button>
+            <button class="btn" id="btnPlayFlip" data-i18n="btn_flip">Çevir</button>
+            <button class="btn btn-danger" id="btnPlayResign" data-i18n="play_btn_resign">Pes Et</button>
+            <button class="btn" id="btnPlayCopyPgn" data-i18n="play_btn_pgn">PGN Kopyala</button>
+            <a class="btn" id="btnPlayLichess" href="https://lichess.org/paste" target="_blank" rel="noopener noreferrer" data-i18n="play_btn_lichess">Lichess’te Analiz</a>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:13px;">
+          <div class="card">
+            <strong style="display:block; margin-bottom:10px; font-size:0.95rem;" data-i18n="play_settings_title">Maç Ayarları</strong>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label data-i18n="play_opponent_label">Rakip</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="filter-chip active" data-play-opp="bot" id="btnOppBot" data-i18n="play_opp_bot">Bot ile Oyna</button>
+                <button type="button" class="filter-chip" data-play-opp="friend" id="btnOppFriend" data-i18n="play_opp_friend">Arkadaşla (2 Oyuncu)</button>
+              </div>
+            </div>
+
+            <div id="playBotControls">
+              <div class="field" style="margin-bottom:10px;">
+                <label for="playBotElo" data-i18n="play_bot_elo_label">Bot Elo Seviyesi</label>
+                <div class="play-elo-row">
+                  <input type="range" id="playBotElo" min="400" max="2400" step="100" value="1200">
+                  <span class="play-elo-pill" id="playBotEloVal">1200</span>
+                </div>
+                <span class="hint-small" id="playBotDesc" style="margin:3px 0 0;"></span>
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label for="playUserColor" data-i18n="play_color_label">Senin Rengin</label>
+                <select id="playUserColor" class="play-opening-select">
+                  <option value="w" data-i18n="f_white">Beyaz</option>
+                  <option value="b" data-i18n="f_black">Siyah</option>
+                  <option value="random" data-i18n="play_color_random">Rastgele</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="playFriendControls" style="display:none; margin-bottom:10px;">
+              <label style="display:flex; align-items:center; gap:7px; font-size:0.84rem; cursor:pointer;">
+                <input type="checkbox" id="playAutoFlip">
+                <span data-i18n="play_auto_flip">Her hamlede tahtayı otomatik çevir</span>
+              </label>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="playOpeningSelect" data-i18n="play_opening_label">Özel Açılışla Başla</label>
+              <select id="playOpeningSelect" class="play-opening-select"></select>
+              <span class="hint-small" id="playOpeningHint" style="margin:3px 0 0;"></span>
+            </div>
+
+            <button class="btn btn-gold" id="btnPlayStartSetup" style="width:100%;" data-i18n="play_btn_start">Bu Ayarlarla Maçı Başlat</button>
+          </div>
+
+          <div class="card">
+            <strong style="display:block; margin-bottom:8px; font-size:0.92rem;" data-i18n="play_moves_title">Hamleler</strong>
+            <div class="moves-box" id="playMovesBox"></div>
+            <div class="hint-small" id="playPgnStatus" style="margin:6px 0 0;"></div>
           </div>
         </div>
       </div>
@@ -862,7 +1029,7 @@
           <h1 data-i18n="comm_title">Topluluk Kursları</h1>
           <p data-i18n="comm_sub">Kendi kursların bu tarayıcıda saklanır. Bu dosya ortak sunucuya yükleme yapmaz.</p>
         </div>
-        <button class="btn btn-primary" id="btnGoCreator">+ Yeni Kurs</button>
+        <button class="btn btn-primary" id="btnGoCreator" data-i18n="btn_new_course">+ Yeni Kurs</button>
       </div>
       <div class="course-grid" id="communityGrid"></div>
     </section>
@@ -879,14 +1046,14 @@
       <div class="card" style="max-width:740px; margin-bottom:14px;">
         <div class="form-grid">
           <div class="field">
-            <label for="connPlatform">Platform</label>
+            <label for="connPlatform" data-i18n="conn_platform">Platform</label>
             <select id="connPlatform">
               <option value="chesscom">Chess.com</option>
               <option value="lichess">Lichess</option>
             </select>
           </div>
           <div class="field">
-            <label for="connUsername">Username</label>
+            <label for="connUsername" data-i18n="conn_username">Kullanıcı Adı</label>
             <input id="connUsername" placeholder="hikaru / magnuscarlsen">
           </div>
         </div>
@@ -960,7 +1127,7 @@
               <option value="🇬🇧|United Kingdom">🇬🇧 United Kingdom</option><option value="🇺🇸|United States">🇺🇸 United States</option>
               <option value="🇮🇳|India">🇮🇳 India</option><option value="🌐|International">🌐 International</option>
               <option value="🇨🇳|China">🇨🇳 China</option><option value="🇷🇺|Russia">🇷🇺 Russia</option>
-              <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Avrupa">🇪🇺 Avrupa</option>
+              <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Europa">🇪🇺 Europa</option>
             </select>
           </div>
         </div>
@@ -985,7 +1152,7 @@
           <textarea id="newMoves" placeholder="e2e4 e7e5 f2f4 e5f4 g1f3 d7d5"></textarea>
         </div>
         <div class="field">
-          <label for="newDesc">Yorum / Açıklama (Not)</label>
+          <label for="newDesc" data-i18n="lbl_desc">Yorum / Açıklama (Not)</label>
           <textarea id="newDesc" placeholder="Bu açılışın ana fikri, tuzakları veya rakipten beklediğin hamleler…" style="min-height:60px;"></textarea>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -1000,7 +1167,7 @@
       <div class="page-head">
         <div>
           <h1 data-i18n="lb_title">Lider Tablosu</h1>
-          <p data-i18n="lb_sub">Örnek sıralama ve senin canlı skorların.</p>
+          <p data-i18n="lb_sub">Gerçek skor sunucusu olmadığı için yalnızca bu cihazdaki kullanıcı gösterilir.</p>
         </div>
       </div>
 
@@ -1016,8 +1183,8 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Oyuncu</th>
-                <th>Ülke</th>
+                <th data-i18n="lb_th_player">Oyuncu</th>
+                <th data-i18n="lb_th_country">Ülke</th>
                 <th style="text-align:right;" id="lbScoreHead">Seri</th>
               </tr>
             </thead>
@@ -1091,7 +1258,7 @@
                   <option value="🇬🇧|United Kingdom">🇬🇧 United Kingdom</option><option value="🇺🇸|United States">🇺🇸 United States</option>
                   <option value="🇮🇳|India">🇮🇳 India</option><option value="🌐|International">🌐 International</option>
                   <option value="🇨🇳|China">🇨🇳 China</option><option value="🇷🇺|Russia">🇷🇺 Russia</option>
-                  <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Avrupa">🇪🇺 Avrupa</option>
+                  <option value="🌍|Africa (regional)">🌍 Africa (regional)</option><option value="🇪🇺|Europa">🇪🇺 Europa</option>
                 </select>
               </div>
             </div>
@@ -1159,7 +1326,7 @@
           </div>
           <div class="donate-card">
             <strong data-i18n="don_note_title">Yapım Notu</strong>
-            <span data-i18n="don_note">Emir Ege Yüce ve Codex tarafından 1 gün içinde yapıldı.</span>
+            <span data-i18n="don_note">Emir Ege Yüce tarafından Codex, Gemini, Claude ve DeepSeek'in destekleriyle hazırlanmıştır.</span>
           </div>
         </div>
       </div>
@@ -1170,151 +1337,689 @@
 <script>
 // ─── i18n Dictionary (TR / EN / DE) ───
 const I18N = {
-  tr: {
-    nav_leaderboard: "Lider Tablosu", lb_title: "Lider Tablosu", lb_sub: "Gerçek skor sunucusu olmadığı için yalnızca bu cihazdaki kullanıcı gösterilir.", lb_tab_drill: "Drill Serisi", lb_tab_time: "Zaman Yarışı", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill Serisi", lb_score_time: "Zaman Skoru", lb_score_arena: "Varyantika Elo", lb_sign_in: "Gerçek yerel oyuncu skorunu görmek için Ayarlar'da kullanıcı adı belirle.",
-    nav_community: "Topluluk", nav_connect: "Chess.com / Lichess", comm_title: "Topluluk Kursları", comm_sub: "Kendi kursların bu tarayıcıda saklanır. Bu dosya ortak sunucuya yükleme yapmaz. Beğenebilir ve hemen çalışabilirsin.", conn_title: "Chess.com & Lichess Bağla", conn_sub: "Son oyunlarını çekip açılışta hangi hamlede teoriden saptığını ve nerede hata yaptığını gör.", btn_fetch_games: "Oyunları Analiz Et", btn_demo_games: "Örnek Oyunlarla Dene",
-    tagline: "Herkes için ücretsiz",
-    nav_courses: "Kurslar", nav_trainer: "Çalışma Tahtası", nav_creator: "Kurs Oluştur",
-    btn_demo_games: "Son gerçek oyunları getir ve analiz et", course_sort_default: "Önerilen sıra", course_sort_frequency: "En sık oynanan", course_sort_haram: "En sağlam · Haramball", course_sort_halal: "En atak · Helalball", course_sort_arena: "Kişisel Varyantika Elo", course_sort_name: "Ada göre", course_sort_label: "Sırala", course_inventory: "{courses} açılış · {lines} varyant", course_sort_need_data: "Gerçek oynanma sıklığı için tahtada Lichess verisini bir kez yükle.",
-    depth_help: "3/5 tam hamle boyunca gösterir; Tümü seçilen açılış satırının tamamını gösterir.", arena_rating_help: "Yalnızca Varyantika Elo modunda satırı hatasız ve ipucusuz bitirince +18, hata yapınca veya ipucu kullanınca −10 alırsın. Diğer çalışma modları puanı değiştirmez. Başlangıç 950; çevrimiçi rakiplere karşı Elo değildir.", rating_unplayed: "başlangıç puanı", difficulty_badge: "Zorluk", difficulty_help: "50–100 arası tahmini açılış zorluğu; teori miktarı, varyant dallanması ve taktik karmaşıklığa göre belirlenir. Bu, kazanılan Elo değildir.", lb_scoring_title: "Puanlama nasıl çalışır?", lb_scoring_body: "Kurs kartlarındaki 50–100 zorluk puanı açılışın tahmini öğrenme zorluğunu gösterir; Elo değildir. Varyantika Elo, her açılışta ayrı tuttuğun çalışma puanıdır: 950’den başlar, yalnızca bu modda hatasız ve ipucusuz bitiriş +18, hata veya ipucu −10 getirir. Tabloda açılış puanlarının en yükseği gösterilir.", difficulty_badge: "Schwierigkeit", difficulty_help: "Geschätzte Eröffnungsschwierigkeit von 50 bis 100, basierend auf Theorieumfang, Variantenverzweigung und taktischer Komplexität. Das ist keine erspielte Elo-Zahl.", lb_scoring_title: "So funktioniert die Wertung", lb_scoring_body: "Der Schwierigkeitswert 50–100 auf den Kurskarten schätzt, wie schwer eine Eröffnung zu lernen ist; er ist keine Elo-Zahl. Fehlerfreie Linien ohne Hinweise bringen +18, Fehler oder Hinweise −10. Die Rangliste zeigt deinen höchsten Eröffnungswert.", th_arena: "Varyantika Elo", creator_board_title: "Hamleleri tahtadan kur", creator_board_help: "Taşın bulunduğu kareye, sonra gideceği kareye tıkla. Hamleler koordinat alanına eklenir. Şah güvenliği, geçerken alma ve rok tehdidi tam denetlenmez.", creator_undo: "Geri al", creator_reset: "Tahtayı sıfırla", creator_need_piece: "Önce taş seç.", creator_wrong_turn: "Sıra bu renkte değil.", creator_illegal: "Bu taş bu kareye gidemez.", creator_board_move: "Hamle eklendi.",
-    conn_need_user: "Gerçek oyunları getirmek için platformu ve kullanıcı adını gir.", conn_loading: "Gerçek oyunlar yükleniyor…", conn_failed: "Oyunlar API'den alınamadı. Platformu, kullanıcı adını ve bağlantıyı kontrol et.", conn_loaded_chesscom: "Chess.com'dan gerçek oyunlar yüklendi:", conn_loaded_lichess: "Lichess'ten gerçek oyunlar yüklendi:",
-    nav_stats: "İstatistikler", nav_settings: "Ayarlar", nav_donate: "Bağış",
-    guest: "Misafir",
-    courses_title: "Açılış Kursları",
-    courses_sub: "Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.",
-    btn_start_due: "Tekrar Bekleyenleri Başlat",
-    f_all: "Tümü", f_white: "Beyaz", f_black: "Siyah",
-    search_ph: "Açılış ara… (ör. İtalyan, Sicilya)",
-    no_course: "Eşleşen kurs bulunamadı.",
-    btn_train: "Çalış", btn_learn: "Öğren",
-    variations: "varyant", mastered_word: "ezber", due_word: "tekrar",
-    m_learn: "Tahtada Gez", m_practice: "Hatırlama", m_drill: "Seri", m_time: "Sprint", m_puzzle: "Açılış Sorusu", m_arena: "Varyantika Elo",
-    btn_restart: "Baştan", btn_flip: "Çevir", btn_next_line: "Sonraki →", btn_prev: "← Önceki", btn_next: "Sonraki →",
-    btn_auto: "Otomatik Oynat", btn_stop: "Durdur", btn_back_courses: "← Kurslar",
-    sound_on: "Ses: Açık", sound_off: "Ses: Kapalı",
-    freq_load: "Tüm sıklıkları getir", freq_sort_label: "Sırala", freq_sort_common: "En sık", freq_sort_haram: "Haramball/sağlamlık", freq_sort_helal: "Helalball/ataklık", freq_games: "oyun", freq_draw: "beraberlik", freq_decisive: "sonuçlu",
-    freq_style_note: "Haramball (sağlamlık) ve Helalball (ataklık) 0–100 arası, açılışın tipik yapısına göre verilmiş editoryal tahminlerdir. Lichess’ten gelen beraberlik ve sonuçlu oyun oranları ayrı gösterilir.",
-    freq_token_label: "Lichess veri tokeni (isteğe bağlı)", freq_token_note: "Sıklık, Lichess dereceli oyun havuzuna göre hesaplanır. Token yalnızca bu sayfa açıkken bellekte tutulur.", freq_token_link: "Lichess’te token oluştur", freq_token_use: "Bu oturumda kullan", freq_token_clear: "Tokenı temizle", freq_token_ready: "Token bu oturumda kullanılacak.", freq_token_cleared: "Token temizlendi.",
-    freq_need_token: "Veriyi almak için Lichess tokenını ekle.", freq_loading: "Sıklıklar alınıyor…", freq_loaded: "Lichess oyun havuzundan güncellendi.", freq_sample_games: "başlangıç konumu oyunu örneği.", freq_unauthorized: "Token geçersiz veya yetkisiz (401). Lichess tokenını kontrol et.", freq_rate_limit: "Lichess istek sınırına ulaşıldı (429). Bir dakika bekleyip tekrar dene.", freq_failed: "Sıklık verisi alınamadı. Bağlantıyı veya tokenı kontrol et.", freq_empty: "Bu satır için örnek havuzunda oyun bulunamadı.",
-    hint_1: "İpucu (1/3)", hint_2: "Hedefi Göster (2/3)", hint_3: "Hamleyi Yap (3/3)",
-    lbl_depth: "Derinlik:", depth_all: "Tamamı", depth_help: "3/5 tam hamle boyunca gösterir; Tümü seçilen açılış satırının tamamını gösterir.",
-    msg_learn: "Öğren modundasın: hamleleri adım adım gez.",
-    msg_puzzle: "Kritik konum! Bu açılışta en doğru hamleyi bul.",
-    msg_opp: "Rakip oynuyor…", msg_your_turn: "Sıra sende: doğru hamleyi oyna.",
-    msg_wrong: "Yanlış hamle. Tekrar dene veya İpucu al.",
-    msg_hidden: "Hamleler gizli. Tahtadan doğru hamleyi kendin bul.",
-    msg_var_hidden: "Rakibin varyantı gizli",
-    creator_title: "Kendi Varyantını Ekle", creator_sub: "Özel bir açılış satırını koordinat olarak ekleyip ezberleyebilirsin.",
-    lbl_course_name: "Kurs Adı", lbl_var_name: "Varyant Adı", lbl_side: "Taraf", lbl_group: "Grup", lbl_moves: "Hamleler", lbl_author: "Katkı sahibi", lbl_country: "Ülke", lbl_elo: "Elo",
-    btn_save_var: "Kaydet", msg_saved: "Kaydedildi! Kurslar ekranından hemen çalışabilirsin.",
-    stats_title: "İstatistikler", stats_sub: "Tüm ilerlemen cihazında saklanır.", stats_table_title: "Kurs Bazlı İlerleme & Hatırlama Puanı",
-    th_course: "Kurs", th_side: "Taraf", th_mastered: "Ezberlenen", th_due: "Tekrar",
-    sc_total: "Toplam Varyant", sc_mastered: "Ezberlenen", sc_due: "Tekrar Bekleyen", sc_today: "Bugün Çalışılan", sc_drill: "Drill Rekoru", sc_time: "Zaman Rekoru",
-    settings_title: "Ayarlar", settings_sub: "Hesap, dil seçimi ve tercihlerini buradan yönetebilirsin.",
-    acc_title: "Hesap / Oturum Aç", acc_note: "Bu prototipte oturum bilgileri yalnızca bu tarayıcıda saklanır.",
-    acc_name: "Kullanıcı Adı", acc_email: "E-posta (isteğe bağlı)", acc_country: "Ülke (isteğe bağlı)", country_none: "Seçme", btn_sign_in: "Oturum Aç", btn_sign_out: "Çıkış Yap", acc_email_empty: "E-posta eklenmedi.",
-    acc_err: "Kullanıcı adını gir.", acc_err_email: "E-posta biçimini düzelt veya alanı boş bırak.",
-    lang_title: "Dil / Language / Sprache", pref_title: "Tercihler & Veri",
-    btn_reset_all: "Tüm Verileri Sıfırla", reset_confirm_msg: "Tüm ilerleme ve ayarlar silinsin mi?", btn_yes_reset: "Evet, Sıfırla", btn_cancel: "İptal",
-    donate_title: "Bağış", donate_sub: "Bağış isteğe bağlıdır; tüm çalışma özellikleri ücretsizdir.",
-    donate_p1: "Varyantika'nın geliştirilmesine gönüllü bağışla katkı sağlayabilirsin.",
-    don_note_title: "Yapım Notu", don_note: "Emir Ege Yüce ve Codex tarafından 1 gün içinde yapıldı.", don_free: "Ücretsiz katkı", don_share: "Varyantika'yı arkadaşlarınla paylaşabilirsin."
+  "tr": {
+    "nav_leaderboard": "Lider Tablosu",
+    "lb_title": "Lider Tablosu",
+    "lb_sub": "Gerçek skor sunucusu olmadığı için yalnızca bu cihazdaki kullanıcı gösterilir.",
+    "lb_tab_drill": "Seri Rekoru",
+    "lb_tab_time": "Sprint Skoru",
+    "lb_tab_arena": "Varyantika Elo",
+    "lb_score_drill": "Seri Rekoru",
+    "lb_score_time": "Sprint Skoru",
+    "lb_score_arena": "Varyantika Elo",
+    "lb_th_player": "Oyuncu",
+    "lb_th_country": "Ülke",
+    "lb_sign_in": "Yerel skorunu görmek için Ayarlar bölümünde kullanıcı adı belirle.",
+    "nav_community": "Topluluk",
+    "nav_connect": "Chess.com / Lichess",
+    "comm_title": "Topluluk Kursları",
+    "comm_sub": "Kendi kursların bu tarayıcıda saklanır. Bu dosya ortak sunucuya yükleme yapmaz. Beğenebilir ve hemen çalışabilirsin.",
+    "comm_empty": "Gösterilecek topluluk kursu yok.",
+    "comm_demo_badge": "Örnek kurs",
+    "comm_custom_badge": "Özel kurs",
+    "comm_comment": "Yorum",
+    "comm_like": "Beğen",
+    "comm_liked": "Beğenildi",
+    "comm_report": "Rapor",
+    "comm_undo_report": "Geri Al",
+    "comm_no_comment": "Henüz yorum yok. İlk yorumu sen yaz.",
+    "comm_comment_ph": "Yorum yaz…",
+    "comm_send": "Gönder",
+    "btn_new_course": "+ Yeni Kurs",
+    "conn_title": "Chess.com & Lichess Bağla",
+    "conn_sub": "Son oyunlarını çekip açılışta hangi hamlede teoriden saptığını gör ve doğrudan analiz et.",
+    "conn_platform": "Platform",
+    "conn_username": "Kullanıcı Adı",
+    "btn_fetch_games": "Oyunları Analiz Et",
+    "btn_demo_games": "Son gerçek oyunları getir ve analiz et",
+    "conn_stat_analyzed": "Analiz Edilen",
+    "conn_stat_source": "Kaynak",
+    "conn_stat_wins": "1-0 / Toplam",
+    "conn_open_game": "Sitede Analiz Et",
+    "conn_need_user": "Gerçek oyunları getirmek için platformu ve kullanıcı adını gir.",
+    "conn_loading": "Gerçek oyunlar yükleniyor…",
+    "conn_failed": "Oyunlar API'den alınamadı. Platformu, kullanıcı adını ve bağlantıyı kontrol et.",
+    "conn_loaded_chesscom": "Chess.com'dan gerçek oyunlar yüklendi:",
+    "conn_loaded_lichess": "Lichess'ten gerçek oyunlar yüklendi:",
+    "tagline": "Herkes için ücretsiz",
+    "nav_courses": "Kurslar",
+    "nav_trainer": "Açılış Öğrenme",
+    "nav_play": "Maç Yap",
+    "nav_creator": "Kurs Oluştur",
+    "nav_stats": "İstatistikler",
+    "nav_settings": "Ayarlar",
+    "nav_donate": "Bağış",
+    "guest": "Misafir",
+    "courses_title": "Açılış Kursları",
+    "courses_sub": "Üyelik veya ödeme duvarı yok. İstediğin açılışı seç ve tüm varyantlarıyla çalış.",
+    "course_sort_default": "Önerilen sıra",
+    "course_sort_frequency": "En sık oynanan",
+    "course_sort_haram": "En Defansif",
+    "course_sort_halal": "En Ofansif",
+    "course_sort_arena": "Kişisel Varyantika Elo",
+    "course_sort_name": "Ada göre",
+    "course_sort_label": "Sırala",
+    "course_inventory": "{courses} açılış · {lines} varyant",
+    "course_sort_need_data": "Gerçek oynanma sıklığı için tahtada Lichess verisini bir kez yükle.",
+    "btn_start_due": "Tekrar Bekleyenleri Başlat",
+    "f_all": "Tümü",
+    "f_white": "Beyaz",
+    "f_black": "Siyah",
+    "search_ph": "Açılış ara… (ör. İtalyan, Sicilya)",
+    "no_course": "Eşleşen kurs bulunamadı.",
+    "btn_train": "Çalış",
+    "btn_learn": "Öğren",
+    "variations": "varyant",
+    "mastered_word": "ezber",
+    "due_word": "tekrar",
+    "m_learn": "Tahtada Gez",
+    "m_practice": "Hatırlama",
+    "m_drill": "Seri",
+    "m_time": "Sprint",
+    "m_puzzle": "Açılış Sorusu",
+    "m_arena": "Varyantika Elo",
+    "btn_restart": "Baştan",
+    "btn_flip": "Çevir",
+    "btn_next_line": "Sonraki →",
+    "btn_prev": "← Önceki",
+    "btn_next": "Sonraki →",
+    "btn_auto": "Otomatik Oynat",
+    "btn_stop": "Durdur",
+    "btn_back_courses": "← Kurslar",
+    "sound_on": "Ses: Açık",
+    "sound_off": "Ses: Kapalı",
+    "freq_load": "Tüm sıklıkları getir",
+    "freq_sort_label": "Sırala",
+    "freq_sort_common": "En sık",
+    "freq_sort_haram": "Defansif",
+    "freq_sort_helal": "Ofansif",
+    "freq_games": "oyun",
+    "freq_draw": "beraberlik",
+    "freq_decisive": "sonuçlu",
+    "freq_style_note": "Defansif ve Ofansif oranları, açılışın tipik yapısına göre belirlenmiş ve toplamı her zaman %100 olacak şekilde dengelenmiş tahmini yüzdelerdir. Lichess’ten gelen beraberlik ve sonuçlu oyun oranları ayrı gösterilir.",
+    "freq_token_label": "Lichess veri tokeni (isteğe bağlı)",
+    "freq_token_note": "Sıklık, Lichess dereceli oyun havuzuna göre hesaplanır. Token yalnızca bu sayfa açıkken bellekte tutulur.",
+    "freq_token_link": "Lichess’te token oluştur",
+    "freq_token_use": "Bu oturumda kullan",
+    "freq_token_clear": "Tokenı temizle",
+    "freq_token_ready": "Token bu oturumda kullanılacak.",
+    "freq_token_cleared": "Token temizlendi.",
+    "freq_need_token": "Veriyi almak için Lichess tokenını ekle.",
+    "freq_loading": "Sıklıklar alınıyor…",
+    "freq_loaded": "Lichess oyun havuzundan güncellendi.",
+    "freq_sample_games": "başlangıç konumu oyunu örneği.",
+    "freq_unauthorized": "Token geçersiz veya yetkisiz (401). Lichess tokenını kontrol et.",
+    "freq_rate_limit": "Lichess istek sınırına ulaşıldı (429). Bir dakika bekleyip tekrar dene.",
+    "freq_failed": "Sıklık verisi alınamadı. Bağlantıyı veya tokenı kontrol et.",
+    "freq_empty": "Bu satır için örnek havuzunda oyun bulunamadı.",
+    "hint_1": "İpucu (1/3)",
+    "hint_2": "Hedefi Göster (2/3)",
+    "hint_3": "Hamleyi Yap (3/3)",
+    "lbl_depth": "Derinlik:",
+    "depth_all": "Tamamı",
+    "depth_help": "3/5 tam hamle boyunca gösterir; Tamamı seçilen açılış satırının tamamını gösterir.",
+    "arena_rating_help": "Yalnızca Varyantika Elo modunda satırı hatasız ve ipucusuz bitirince +18, hata yapınca veya ipucu kullanınca −10 alırsın. Diğer çalışma modları puanı değiştirmez. Başlangıç 950; çevrimiçi rakiplere karşı Elo değildir.",
+    "rating_unplayed": "başlangıç puanı",
+    "difficulty_badge": "Zorluk",
+    "difficulty_help": "50–100 arası tahmini açılış zorluğu; teori miktarı, varyant dallanması ve taktik karmaşıklığa göre belirlenir. Bu, kazanılan Elo değildir.",
+    "lb_scoring_title": "Puanlama nasıl çalışır?",
+    "lb_scoring_body": "Kurs kartlarındaki 50–100 zorluk puanı açılışın tahmini öğrenme zorluğunu gösterir; Elo değildir. Varyantika Elo, her açılışta ayrı tuttuğun çalışma puanıdır: 950’den başlar, yalnızca bu modda hatasız ve ipucusuz bitiriş +18, hata veya ipucu −10 getirir. Tabloda açılış puanlarının en yükseği gösterilir.",
+    "msg_learn": "Öğren modundasın: hamleleri adım adım gez.",
+    "msg_puzzle": "Kritik konum! Bu açılışta en doğru hamleyi bul.",
+    "msg_opp": "Rakip oynuyor…",
+    "msg_your_turn": "Sıra sende: doğru hamleyi oyna.",
+    "msg_wrong": "Yanlış hamle. Tekrar dene veya İpucu al.",
+    "msg_hidden": "Hamleler gizli. Tahtadan doğru hamleyi kendin bul.",
+    "msg_var_hidden": "Rakibin varyantı gizli",
+    "creator_title": "Kendi Varyantını Ekle",
+    "creator_sub": "Özel bir açılış satırını koordinat olarak ekleyip ezberleyebilirsin.",
+    "creator_board_title": "Hamleleri tahtadan kur",
+    "creator_board_help": "Taşın bulunduğu kareye, sonra gideceği kareye tıkla. Hamleler koordinat alanına eklenir. Şah güvenliği, geçerken alma ve rok tehdidi tam denetlenmez.",
+    "creator_undo": "Geri al",
+    "creator_reset": "Tahtayı sıfırla",
+    "creator_need_piece": "Önce taş seç.",
+    "creator_wrong_turn": "Sıra bu renkte değil.",
+    "creator_illegal": "Bu taş bu kareye gidemez.",
+    "creator_board_move": "Hamle eklendi.",
+    "lbl_course_name": "Kurs Adı",
+    "lbl_var_name": "Varyant Adı",
+    "lbl_side": "Taraf",
+    "lbl_group": "Grup",
+    "lbl_moves": "Hamleler",
+    "lbl_author": "Katkı sahibi",
+    "lbl_country": "Ülke",
+    "lbl_elo": "Elo",
+    "lbl_desc": "Yorum / Açıklama (Not)",
+    "btn_save_var": "Kaydet",
+    "msg_saved": "Kaydedildi! Kurslar ekranından hemen çalışabilirsin.",
+    "stats_title": "İstatistikler",
+    "stats_sub": "Tüm ilerlemen cihazında saklanır.",
+    "stats_table_title": "Kurs Bazlı İlerleme & Varyantika Elo",
+    "th_course": "Kurs",
+    "th_side": "Taraf",
+    "th_mastered": "Ezberlenen",
+    "th_due": "Tekrar",
+    "th_arena": "Varyantika Elo",
+    "sc_total": "Toplam Varyant",
+    "sc_mastered": "Ezberlenen",
+    "sc_due": "Tekrar Bekleyen",
+    "sc_today": "Bugün Çalışılan",
+    "sc_drill": "Seri Rekoru",
+    "sc_time": "Sprint Rekoru",
+    "settings_title": "Ayarlar",
+    "settings_sub": "Hesap, dil seçimi ve tercihlerini buradan yönetebilirsin.",
+    "acc_title": "Hesap / Oturum Aç",
+    "acc_note": "Bu prototipte oturum bilgileri yalnızca bu tarayıcıda saklanır.",
+    "acc_name": "Kullanıcı Adı",
+    "acc_email": "E-posta (isteğe bağlı)",
+    "acc_country": "Ülke (isteğe bağlı)",
+    "country_none": "Seçme",
+    "btn_sign_in": "Oturum Aç",
+    "btn_sign_out": "Çıkış Yap",
+    "acc_email_empty": "E-posta eklenmedi.",
+    "acc_err": "Kullanıcı adını gir.",
+    "acc_err_email": "E-posta biçimini düzelt veya alanı boş bırak.",
+    "lang_title": "Dil / Language / Sprache",
+    "pref_title": "Tercihler & Veri",
+    "btn_reset_all": "Tüm Verileri Sıfırla",
+    "reset_confirm_msg": "Tüm ilerleme ve ayarlar silinsin mi?",
+    "btn_yes_reset": "Evet, Sıfırla",
+    "btn_cancel": "İptal",
+    "donate_title": "Bağış",
+    "donate_sub": "Bağış isteğe bağlıdır; tüm çalışma özellikleri ücretsizdir.",
+    "donate_p1": "Varyantika'nın geliştirilmesine gönüllü bağışla katkı sağlayabilirsin.",
+    "don_note_title": "Yapım Notu",
+    "don_note": "Emir Ege Yüce tarafından Codex, Gemini, Claude ve DeepSeek'in destekleriyle hazırlanmıştır.",
+    "don_free": "Ücretsiz katkı",
+    "don_share": "Varyantika'yı arkadaşlarınla paylaşabilirsin.",
+    "play_title": "Maç Yap",
+    "play_sub": "İstersen arkadaşınla aynı cihazda, istersen Elo seviyesini ayarladığın botla maç yap. Özel bir açılışla da başlayabilirsin.",
+    "play_settings_title": "Maç Ayarları",
+    "play_opponent_label": "Rakip",
+    "play_opp_bot": "Bot ile Oyna",
+    "play_opp_friend": "Arkadaşla (2 Oyuncu)",
+    "play_bot_elo_label": "Bot Elo Seviyesi",
+    "play_color_label": "Senin Rengin",
+    "play_color_random": "Rastgele",
+    "play_auto_flip": "Her hamlede tahtayı otomatik çevir",
+    "play_opening_label": "Özel Açılışla Başla",
+    "play_opening_standard": "Standart Başlangıç Konumu",
+    "play_btn_start": "Bu Ayarlarla Maçı Başlat",
+    "play_btn_new": "Yeni Maç",
+    "play_btn_undo": "Geri Al",
+    "play_btn_resign": "Pes Et",
+    "play_btn_pgn": "PGN Kopyala",
+    "play_btn_lichess": "Lichess’te Analiz",
+    "play_moves_title": "Hamleler",
+    "play_turn_white": "Sıra Beyazda",
+    "play_turn_black": "Sıra Siyahta",
+    "play_check": "Şah!",
+    "play_bot_thinking": "Bot düşünüyor…",
+    "play_checkmate_w": "Şah mat! Beyaz kazandı.",
+    "play_checkmate_b": "Şah mat! Siyah kazandı.",
+    "play_stalemate": "Pat! Oyun berabere.",
+    "play_draw_50": "50 hamle kuralı: berabere.",
+    "play_draw_mat": "Yetersiz materyal: berabere.",
+    "play_resigned_w": "Beyaz pes etti. Siyah kazandı.",
+    "play_resigned_b": "Siyah pes etti. Beyaz kazandı.",
+    "play_pgn_copied": "PGN panoya kopyalandı.",
+    "play_pgn_failed": "PGN kopyalanamadı."
   },
-  en: {
-    nav_leaderboard: "Leaderboard", lb_title: "Leaderboard", lb_sub: "There is no shared score server, so only the user on this device is shown.", lb_tab_drill: "Drill Streak", lb_tab_time: "Time Sprint", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill Streak", lb_score_time: "Time Score", lb_score_arena: "Varyantika Elo", lb_sign_in: "Set a username in Settings to see the real local player's scores.",
-    nav_community: "Community", nav_connect: "Chess.com / Lichess", comm_title: "Community Courses", comm_sub: "Courses you create stay in this browser; this file has no shared upload service. Like and train any course instantly.", conn_title: "Connect Chess.com & Lichess", conn_sub: "Pull recent games to spot where you deviated from theory and drill weak openings.", btn_fetch_games: "Analyze Games", btn_demo_games: "Load and analyze recent real games",
-    tagline: "Free for everyone",
-    nav_courses: "Courses", nav_trainer: "Trainer Board", nav_creator: "Create Course",
-    nav_stats: "Statistics", nav_settings: "Settings", nav_donate: "Donate",
-    guest: "Guest",
-    courses_title: "Opening Courses",
-    courses_sub: "No subscription or paywall. Pick any opening and train every variation.",
-    course_sort_default: "Recommended order", course_sort_frequency: "Most played", course_sort_haram: "Most solid · Haramball", course_sort_halal: "Most attacking · Helalball", course_sort_arena: "Your Varyantika Elo", course_sort_name: "Name", course_sort_label: "Sort", course_inventory: "{courses} openings · {lines} variations", course_sort_need_data: "Load Lichess data once on the trainer board for real game frequency.",
-    btn_start_due: "Start Due Reviews",
-    f_all: "All", f_white: "White", f_black: "Black",
-    search_ph: "Search openings… (e.g. Italian, Sicilian)",
-    no_course: "No matching courses found.",
-    btn_train: "Train", btn_learn: "Learn",
-    variations: "lines", mastered_word: "mastered", due_word: "due",
-    m_learn: "Board Walk", m_practice: "Recall", m_drill: "Streak", m_time: "Sprint", m_puzzle: "Opening Quiz", m_arena: "Varyantika Elo",
-    btn_restart: "Restart", btn_flip: "Flip", btn_next_line: "Next →", btn_prev: "← Prev", btn_next: "Next →",
-    btn_auto: "Autoplay", btn_stop: "Stop", btn_back_courses: "← Courses",
-    sound_on: "Sound: On", sound_off: "Sound: Off",
-    freq_load: "Load all frequencies", freq_sort_label: "Sort", freq_sort_common: "Most played", freq_sort_haram: "Haramball/solid", freq_sort_helal: "Helalball/attack",
-    freq_games: "games", freq_draw: "draws", freq_decisive: "decisive", freq_style_note: "Haramball (solidity) and Helalball (attacking) are editorial 0–100 estimates based on an opening's typical structure. Actual Lichess draw and decisive-game shares are shown separately.",
-    freq_token_label: "Lichess data token (optional)", freq_token_note: "Frequency uses Lichess rated games. The token stays in memory only while this page is open.", freq_token_link: "Create a token on Lichess", freq_token_use: "Use for this session", freq_token_clear: "Clear token", freq_token_ready: "Token will be used for this session.", freq_token_cleared: "Token cleared.",
-    freq_need_token: "Add a Lichess token to fetch this data.", freq_loading: "Loading frequencies…", freq_loaded: "Updated from the Lichess game pool.", freq_sample_games: "starting-position games sampled.", freq_unauthorized: "Token is invalid or unauthorized (401). Check the Lichess token.", freq_rate_limit: "Lichess rate limit reached (429). Wait one minute before trying again.", freq_failed: "Could not load frequency data. Check the connection or token.", freq_empty: "No games for this line in the sampled pool.",
-    hint_1: "Hint (1/3)", hint_2: "Show Target (2/3)", hint_3: "Play Move (3/3)",
-    lbl_depth: "Depth:", depth_all: "All", depth_help: "3/5 shows that many full moves; All shows the entire selected opening line.", arena_rating_help: "Only Varyantika Elo mode changes this rating: a flawless line without hints earns +18; a mistake or hint costs 10. Other practice modes do not affect it. Starts at 950; this is not online Elo against opponents.", rating_unplayed: "starting score", difficulty_badge: "Difficulty", difficulty_help: "Estimated opening difficulty from 50 to 100, based on theory volume, branching, and tactical complexity. It is not earned Elo.", lb_scoring_title: "How scoring works", lb_scoring_body: "The 50–100 difficulty score on course cards estimates how hard an opening is to learn; it is not Elo. Varyantika Elo is your practice score for each opening: it starts at 950, and only this mode changes it (+18 for a flawless line with no hints; −10 for a mistake or hint). The leaderboard shows your highest opening score.", th_arena: "Varyantika Elo", creator_board_title: "Build the line on the board", creator_board_help: "Click a piece, then its destination square. Moves are added to the coordinate field below. King safety, en passant, and castling checks are not fully validated.", creator_undo: "Undo", creator_reset: "Reset board", creator_need_piece: "Select a piece first.", creator_wrong_turn: "That side is not to move.", creator_illegal: "That piece cannot move to this square.", creator_board_move: "Move added.",
-    conn_need_user: "Enter the platform and username to load real games.", conn_loading: "Loading real games…", conn_failed: "Could not fetch games from the API. Check the platform, username, and connection.", conn_loaded_chesscom: "Loaded real games from Chess.com:", conn_loaded_lichess: "Loaded real games from Lichess:",
-    msg_learn: "Learn mode: step through each move.",
-    msg_puzzle: "Critical position! Find the best opening move.",
-    msg_opp: "Opponent is moving…", msg_your_turn: "Your turn: find the right move.",
-    msg_wrong: "Wrong move. Try again or use Hint.",
-    msg_hidden: "Moves are hidden. Play the right move on the board.",
-    msg_var_hidden: "Opponent variation hidden",
-    creator_title: "Add Your Own Variation", creator_sub: "Enter a custom opening line using coordinates and train it in every mode.",
-    lbl_course_name: "Course Name", lbl_var_name: "Variation Name", lbl_side: "Side", lbl_group: "Group", lbl_moves: "Moves", lbl_author: "Contributor", lbl_country: "Country", lbl_elo: "Elo",
-    btn_save_var: "Save", msg_saved: "Saved! You can train it from Courses right away.",
-    stats_title: "Statistics", stats_sub: "All progress is stored locally in your browser.", stats_table_title: "Course Progress & Varyantika Elo",
-    th_course: "Course", th_side: "Side", th_mastered: "Mastered", th_due: "Due",
-    sc_total: "Total Lines", sc_mastered: "Mastered", sc_due: "Due Reviews", sc_today: "Done Today", sc_drill: "Drill Best", sc_time: "Time Best",
-    settings_title: "Settings", settings_sub: "Manage your account, language, and preferences.",
-    acc_title: "Account / Sign In", acc_note: "In this prototype, sign-in is stored locally in your browser only.",
-    acc_name: "Username", acc_email: "Email (optional)", acc_country: "Country (optional)", country_none: "Skip", btn_sign_in: "Sign In", btn_sign_out: "Sign Out", acc_email_empty: "No email added.",
-    acc_err: "Enter a username.", acc_err_email: "Correct the email format or leave it blank.",
-    lang_title: "Language / Dil / Sprache", pref_title: "Preferences & Data",
-    btn_reset_all: "Reset All Data", reset_confirm_msg: "Delete all progress and settings?", btn_yes_reset: "Yes, Reset", btn_cancel: "Cancel",
-    donate_title: "Donations", donate_sub: "Donations are optional; all training features are free.",
-    donate_p1: "You can contribute to Varyantika’s development with a voluntary donation.",
-    don_note_title: "Project note", don_note: "Made by Emir Ege Yüce and Codex in one day.", don_free: "Free contribution", don_share: "Sharing Varyantika with friends helps a lot."
+  "en": {
+    "nav_leaderboard": "Leaderboard",
+    "lb_title": "Leaderboard",
+    "lb_sub": "There is no shared score server, so only the user on this device is shown.",
+    "lb_tab_drill": "Streak Best",
+    "lb_tab_time": "Sprint Score",
+    "lb_tab_arena": "Varyantika Elo",
+    "lb_score_drill": "Streak Best",
+    "lb_score_time": "Sprint Score",
+    "lb_score_arena": "Varyantika Elo",
+    "lb_th_player": "Player",
+    "lb_th_country": "Country",
+    "lb_sign_in": "Set a username in Settings to see the real local player's scores.",
+    "nav_community": "Community",
+    "nav_connect": "Chess.com / Lichess",
+    "comm_title": "Community Courses",
+    "comm_sub": "Courses you create stay in this browser; this file has no shared upload service. Like and train any course instantly.",
+    "comm_empty": "No community courses available.",
+    "comm_demo_badge": "Sample course",
+    "comm_custom_badge": "Custom course",
+    "comm_comment": "Comments",
+    "comm_like": "Like",
+    "comm_liked": "Liked",
+    "comm_report": "Report",
+    "comm_undo_report": "Undo",
+    "comm_no_comment": "No comments yet. Be the first to comment.",
+    "comm_comment_ph": "Write a comment…",
+    "comm_send": "Send",
+    "btn_new_course": "+ New Course",
+    "conn_title": "Connect Chess.com & Lichess",
+    "conn_sub": "Pull recent games to spot openings, drill weak lines, and jump straight to site analysis.",
+    "conn_platform": "Platform",
+    "conn_username": "Username",
+    "btn_fetch_games": "Analyze Games",
+    "btn_demo_games": "Load and analyze recent real games",
+    "conn_stat_analyzed": "Analyzed",
+    "conn_stat_source": "Source",
+    "conn_stat_wins": "1-0 / Total",
+    "conn_open_game": "Open Analysis",
+    "conn_need_user": "Enter the platform and username to load real games.",
+    "conn_loading": "Loading real games…",
+    "conn_failed": "Could not fetch games from the API. Check the platform, username, and connection.",
+    "conn_loaded_chesscom": "Loaded real games from Chess.com:",
+    "conn_loaded_lichess": "Loaded real games from Lichess:",
+    "tagline": "Free for everyone",
+    "nav_courses": "Courses",
+    "nav_trainer": "Opening Trainer",
+    "nav_play": "Play Match",
+    "nav_creator": "Create Course",
+    "nav_stats": "Statistics",
+    "nav_settings": "Settings",
+    "nav_donate": "Donate",
+    "guest": "Guest",
+    "courses_title": "Opening Courses",
+    "courses_sub": "No subscription or paywall. Pick any opening and train every variation.",
+    "course_sort_default": "Recommended order",
+    "course_sort_frequency": "Most played",
+    "course_sort_haram": "Most Defensive",
+    "course_sort_halal": "Most Offensive",
+    "course_sort_arena": "Your Varyantika Elo",
+    "course_sort_name": "Name",
+    "course_sort_label": "Sort",
+    "course_inventory": "{courses} openings · {lines} variations",
+    "course_sort_need_data": "Load Lichess data once on the trainer board for real game frequency.",
+    "btn_start_due": "Start Due Reviews",
+    "f_all": "All",
+    "f_white": "White",
+    "f_black": "Black",
+    "search_ph": "Search openings… (e.g. Italian, Sicilian)",
+    "no_course": "No matching courses found.",
+    "btn_train": "Train",
+    "btn_learn": "Learn",
+    "variations": "lines",
+    "mastered_word": "mastered",
+    "due_word": "due",
+    "m_learn": "Board Walk",
+    "m_practice": "Recall",
+    "m_drill": "Streak",
+    "m_time": "Sprint",
+    "m_puzzle": "Opening Quiz",
+    "m_arena": "Varyantika Elo",
+    "btn_restart": "Restart",
+    "btn_flip": "Flip",
+    "btn_next_line": "Next →",
+    "btn_prev": "← Prev",
+    "btn_next": "Next →",
+    "btn_auto": "Autoplay",
+    "btn_stop": "Stop",
+    "btn_back_courses": "← Courses",
+    "sound_on": "Sound: On",
+    "sound_off": "Sound: Off",
+    "freq_load": "Load all frequencies",
+    "freq_sort_label": "Sort",
+    "freq_sort_common": "Most played",
+    "freq_sort_haram": "Defensive",
+    "freq_sort_helal": "Offensive",
+    "freq_games": "games",
+    "freq_draw": "draws",
+    "freq_decisive": "decisive",
+    "freq_style_note": "Defensive and Offensive shares are editorial percentages based on an opening's typical structure and always sum to 100%. Actual Lichess draw and decisive-game shares are shown separately.",
+    "freq_token_label": "Lichess data token (optional)",
+    "freq_token_note": "Frequency uses Lichess rated games. The token stays in memory only while this page is open.",
+    "freq_token_link": "Create a token on Lichess",
+    "freq_token_use": "Use for this session",
+    "freq_token_clear": "Clear token",
+    "freq_token_ready": "Token will be used for this session.",
+    "freq_token_cleared": "Token cleared.",
+    "freq_need_token": "Add a Lichess token to fetch this data.",
+    "freq_loading": "Loading frequencies…",
+    "freq_loaded": "Updated from the Lichess game pool.",
+    "freq_sample_games": "starting-position games sampled.",
+    "freq_unauthorized": "Token is invalid or unauthorized (401). Check the Lichess token.",
+    "freq_rate_limit": "Lichess rate limit reached (429). Wait one minute before trying again.",
+    "freq_failed": "Could not load frequency data. Check the connection or token.",
+    "freq_empty": "No games for this line in the sampled pool.",
+    "hint_1": "Hint (1/3)",
+    "hint_2": "Show Target (2/3)",
+    "hint_3": "Play Move (3/3)",
+    "lbl_depth": "Depth:",
+    "depth_all": "All",
+    "depth_help": "3/5 shows that many full moves; All shows the entire selected opening line.",
+    "arena_rating_help": "Only Varyantika Elo mode changes this rating: a flawless line without hints earns +18; a mistake or hint costs −10. Other practice modes do not affect it. Starts at 950; this is not online Elo against opponents.",
+    "rating_unplayed": "starting score",
+    "difficulty_badge": "Difficulty",
+    "difficulty_help": "Estimated opening difficulty from 50 to 100, based on theory volume, branching, and tactical complexity. It is not earned Elo.",
+    "lb_scoring_title": "How scoring works",
+    "lb_scoring_body": "The 50–100 difficulty score on course cards estimates how hard an opening is to learn; it is not Elo. Varyantika Elo is your practice score for each opening: it starts at 950, and only this mode changes it (+18 for a flawless line with no hints; −10 for a mistake or hint). The leaderboard shows your highest opening score.",
+    "msg_learn": "Learn mode: step through each move.",
+    "msg_puzzle": "Critical position! Find the best opening move.",
+    "msg_opp": "Opponent is moving…",
+    "msg_your_turn": "Your turn: find the right move.",
+    "msg_wrong": "Wrong move. Try again or use Hint.",
+    "msg_hidden": "Moves are hidden. Play the right move on the board.",
+    "msg_var_hidden": "Opponent variation hidden",
+    "creator_title": "Add Your Own Variation",
+    "creator_sub": "Enter a custom opening line using coordinates and train it in every mode.",
+    "creator_board_title": "Build the line on the board",
+    "creator_board_help": "Click a piece, then its destination square. Moves are added to the coordinate field below. King safety, en passant, and castling checks are not fully validated.",
+    "creator_undo": "Undo",
+    "creator_reset": "Reset board",
+    "creator_need_piece": "Select a piece first.",
+    "creator_wrong_turn": "That side is not to move.",
+    "creator_illegal": "That piece cannot move to this square.",
+    "creator_board_move": "Move added.",
+    "lbl_course_name": "Course Name",
+    "lbl_var_name": "Variation Name",
+    "lbl_side": "Side",
+    "lbl_group": "Group",
+    "lbl_moves": "Moves",
+    "lbl_author": "Contributor",
+    "lbl_country": "Country",
+    "lbl_elo": "Elo",
+    "lbl_desc": "Comment / Description (Note)",
+    "btn_save_var": "Save",
+    "msg_saved": "Saved! You can train it from Courses right away.",
+    "stats_title": "Statistics",
+    "stats_sub": "All progress is stored locally in your browser.",
+    "stats_table_title": "Course Progress & Varyantika Elo",
+    "th_course": "Course",
+    "th_side": "Side",
+    "th_mastered": "Mastered",
+    "th_due": "Due",
+    "th_arena": "Varyantika Elo",
+    "sc_total": "Total Lines",
+    "sc_mastered": "Mastered",
+    "sc_due": "Due Reviews",
+    "sc_today": "Done Today",
+    "sc_drill": "Streak Best",
+    "sc_time": "Sprint Best",
+    "settings_title": "Settings",
+    "settings_sub": "Manage your account, language, and preferences.",
+    "acc_title": "Account / Sign In",
+    "acc_note": "In this prototype, sign-in is stored locally in your browser only.",
+    "acc_name": "Username",
+    "acc_email": "Email (optional)",
+    "acc_country": "Country (optional)",
+    "country_none": "Skip",
+    "btn_sign_in": "Sign In",
+    "btn_sign_out": "Sign Out",
+    "acc_email_empty": "No email added.",
+    "acc_err": "Enter a username.",
+    "acc_err_email": "Correct the email format or leave it blank.",
+    "lang_title": "Language / Dil / Sprache",
+    "pref_title": "Preferences & Data",
+    "btn_reset_all": "Reset All Data",
+    "reset_confirm_msg": "Delete all progress and settings?",
+    "btn_yes_reset": "Yes, Reset",
+    "btn_cancel": "Cancel",
+    "donate_title": "Donations",
+    "donate_sub": "Donations are optional; all training features are free.",
+    "donate_p1": "You can contribute to Varyantika’s development with a voluntary donation.",
+    "don_note_title": "Project note",
+    "don_note": "Created by Emir Ege Yüce with support from Codex, Gemini, Claude, and DeepSeek.",
+    "don_free": "Free contribution",
+    "don_share": "Sharing Varyantika with friends helps a lot.",
+    "play_title": "Play Match",
+    "play_sub": "Play locally against a friend or challenge a bot with an adjustable Elo rating. You can also start from any custom opening.",
+    "play_settings_title": "Match Settings",
+    "play_opponent_label": "Opponent",
+    "play_opp_bot": "Play vs Bot",
+    "play_opp_friend": "Play vs Friend (2P)",
+    "play_bot_elo_label": "Bot Elo Rating",
+    "play_color_label": "Your Color",
+    "play_color_random": "Random",
+    "play_auto_flip": "Auto-flip board after each move",
+    "play_opening_label": "Start from Opening",
+    "play_opening_standard": "Standard Starting Position",
+    "play_btn_start": "Start Match With Settings",
+    "play_btn_new": "New Match",
+    "play_btn_undo": "Undo",
+    "play_btn_resign": "Resign",
+    "play_btn_pgn": "Copy PGN",
+    "play_btn_lichess": "Analyze on Lichess",
+    "play_moves_title": "Moves",
+    "play_turn_white": "White to move",
+    "play_turn_black": "Black to move",
+    "play_check": "Check!",
+    "play_bot_thinking": "Bot is thinking…",
+    "play_checkmate_w": "Checkmate! White wins.",
+    "play_checkmate_b": "Checkmate! Black wins.",
+    "play_stalemate": "Stalemate! Draw.",
+    "play_draw_50": "50-move rule: draw.",
+    "play_draw_mat": "Insufficient material: draw.",
+    "play_resigned_w": "White resigned. Black wins.",
+    "play_resigned_b": "Black resigned. White wins.",
+    "play_pgn_copied": "PGN copied to clipboard.",
+    "play_pgn_failed": "Could not copy PGN."
   },
-  de: {
-    nav_leaderboard: "Rangliste", lb_title: "Rangliste", lb_sub: "Diese Ein-Datei-App hat keinen gemeinsamen Wertungsserver. Nur der Benutzer auf diesem Gerät wird angezeigt.", lb_tab_drill: "Drill-Serie", lb_tab_time: "Zeit-Sprint", lb_tab_arena: "Varyantika Elo", lb_score_drill: "Drill-Serie", lb_score_time: "Zeitwertung", lb_score_arena: "Varyantika Elo", lb_sign_in: "Lege unter Einstellungen einen Benutzernamen fest, um die lokalen Spielerwerte zu sehen.",
-    nav_community: "Community", nav_connect: "Chess.com / Lichess", comm_title: "Community-Kurse", comm_sub: "Deine Kurse bleiben in diesem Browser; diese Datei hat keinen gemeinsamen Upload-Dienst. Liken und sofort trainieren.", conn_title: "Chess.com & Lichess verbinden", conn_sub: "Prüfe letzte Partien, finde Eröffnungsfehler und trainiere gezielt.", btn_fetch_games: "Partien analysieren", btn_demo_games: "Beispielpartien testen",
-    tagline: "Kostenlos für alle",
-    nav_courses: "Kurse", nav_trainer: "Trainingsbrett", nav_creator: "Kurs erstellen",
-    nav_stats: "Statistiken", nav_settings: "Einstellungen", nav_donate: "Spenden",
-    guest: "Gast",
-    courses_title: "Eröffnungskurse",
-    courses_sub: "Kein Abo, keine Paywall. Wähle eine Eröffnung und trainiere alle Varianten.",
-    btn_start_due: "Fällige starten",
-    f_all: "Alle", f_white: "Weiß", f_black: "Schwarz",
-    search_ph: "Eröffnung suchen… (z. B. Italienisch)",
-    no_course: "Keine passenden Kurse gefunden.",
-    btn_train: "Trainieren", btn_learn: "Lernen",
-    variations: "Varianten", mastered_word: "gemeistert", due_word: "fällig",
-    m_learn: "Brettgang", m_practice: "Abrufen", m_drill: "Serie", m_time: "Sprint", m_puzzle: "Eröffnungsquiz", m_arena: "Varyantika Elo",
-    btn_restart: "Neustart", btn_flip: "Drehen", btn_next_line: "Weiter →", btn_prev: "← Zurück", btn_next: "Weiter →",
-    btn_auto: "Autoplay", btn_stop: "Stopp", btn_back_courses: "← Kurse",
-    sound_on: "Ton: An", sound_off: "Ton: Aus",
-    freq_load: "Alle Häufigkeiten laden", freq_sort_label: "Sortieren", freq_sort_common: "Am häufigsten", freq_sort_haram: "Haramball/solide", freq_sort_helal: "Helalball/angreifend",
-    freq_games: "Partien", freq_draw: "Remis", freq_decisive: "entschieden", freq_style_note: "Haramball (solide) und Helalball (angreifend) sind redaktionelle Schätzwerte von 0–100 zur typischen Eröffnungsstruktur. Tatsächliche Remis- und Entscheidungsanteile aus Lichess werden separat angezeigt.",
-    freq_token_label: "Lichess-Datentoken (optional)", freq_token_note: "Die Häufigkeit basiert auf gewerteten Lichess-Partien. Das Token bleibt nur im Arbeitsspeicher, solange diese Seite geöffnet ist.", freq_token_link: "Token bei Lichess erstellen", freq_token_use: "Für diese Sitzung nutzen", freq_token_clear: "Token löschen", freq_token_ready: "Token wird für diese Sitzung verwendet.", freq_token_cleared: "Token gelöscht.",
-    freq_need_token: "Füge ein Lichess-Token hinzu, um diese Daten abzurufen.", freq_loading: "Häufigkeiten werden geladen…", freq_loaded: "Aus dem Lichess-Partienpool aktualisiert.", freq_sample_games: "Partien der Ausgangsstellung ausgewertet.", freq_unauthorized: "Token ungültig oder nicht berechtigt (401). Prüfe dein Lichess-Token.", freq_rate_limit: "Lichess-Anfragelimit erreicht (429). Warte eine Minute und versuche es erneut.", freq_failed: "Häufigkeitsdaten konnten nicht geladen werden. Prüfe Verbindung oder Token.", freq_empty: "Keine Partien für diese Variante im Datenpool gefunden.",
-    hint_1: "Hinweis (1/3)", hint_2: "Ziel zeigen (2/3)", hint_3: "Zug spielen (3/3)",
-    lbl_depth: "Tiefe:", depth_all: "Alle",
-    msg_learn: "Lernmodus: Gehe die Züge Schritt für Schritt durch.",
-    msg_puzzle: "Kritische Stellung! Finde den richtigen Eröffnungszug.",
-    msg_opp: "Gegner zieht…", msg_your_turn: "Du bist dran: Finde den richtigen Zug.",
-    msg_wrong: "Falscher Zug. Versuche es erneut oder nutze Hinweis.",
-    msg_hidden: "Züge sind verborgen. Spiele den richtigen Zug auf dem Brett.",
-    msg_var_hidden: "Gegnerische Variante verborgen",
-    creator_title: "Eigene Variante hinzufügen", creator_sub: "Füge eine eigene Eröffnung per Koordinaten hinzu.",
-    lbl_course_name: "Kursname", lbl_var_name: "Variantenname", lbl_side: "Seite", lbl_group: "Gruppe", lbl_moves: "Züge", lbl_author: "Mitwirkende Person", lbl_country: "Land", lbl_elo: "Elo",
-    btn_save_var: "Speichern", msg_saved: "Gespeichert! Sofort unter Kurse trainierbar.",
-    stats_title: "Statistiken", stats_sub: "Dein Fortschritt wird lokal im Browser gespeichert.", stats_table_title: "Kursfortschritt & Varyantika Elo", th_arena: "Varyantika Elo",
-    th_course: "Kurs", th_side: "Seite", th_mastered: "Gemeistert", th_due: "Fällig",
-    sc_total: "Varianten gesamt", sc_mastered: "Gemeistert", sc_due: "Fällig", sc_today: "Heute geübt", sc_drill: "Drill-Rekord", sc_time: "Zeit-Rekord",
-    settings_title: "Einstellungen", settings_sub: "Verwalte Konto, Sprache und Einstellungen.",
-    acc_title: "Konto / Anmelden", acc_note: "In diesem Prototyp wird die Anmeldung nur lokal im Browser gespeichert.",
-    acc_name: "Benutzername", acc_email: "E-Mail (optional)", acc_country: "Land (optional)", country_none: "Keine Auswahl", btn_sign_in: "Anmelden", btn_sign_out: "Abmelden", acc_email_empty: "Keine E-Mail hinzugefügt.",
-    acc_err: "Bitte einen Benutzernamen eingeben.", acc_err_email: "E-Mail-Format korrigieren oder Feld leer lassen.",
-    lang_title: "Sprache / Language / Dil", pref_title: "Optionen & Daten",
-    btn_reset_all: "Alle Daten löschen", reset_confirm_msg: "Alle Fortschritte und Einstellungen löschen?", btn_yes_reset: "Ja, löschen", btn_cancel: "Abbrechen",
-    donate_title: "Spenden", donate_sub: "Spenden sind freiwillig; alle Trainingsfunktionen sind kostenlos.",
-    donate_p1: "Du kannst mit einer freiwilligen Spende zur Entwicklung von Varyantika beitragen.",
-    don_note_title: "Projektnotiz", don_note: "Von Emir Ege Yüce und Codex innerhalb eines Tages erstellt.", don_free: "Kostenloser Beitrag", don_share: "Varyantika mit Freunden zu teilen hilft sehr."
+  "de": {
+    "nav_leaderboard": "Rangliste",
+    "lb_title": "Rangliste",
+    "lb_sub": "Diese Ein-Datei-App hat keinen gemeinsamen Wertungsserver. Nur der Benutzer auf diesem Gerät wird angezeigt.",
+    "lb_tab_drill": "Serien-Rekord",
+    "lb_tab_time": "Sprint-Wertung",
+    "lb_tab_arena": "Varyantika Elo",
+    "lb_score_drill": "Serien-Rekord",
+    "lb_score_time": "Sprint-Wertung",
+    "lb_score_arena": "Varyantika Elo",
+    "lb_th_player": "Spieler",
+    "lb_th_country": "Land",
+    "lb_sign_in": "Lege unter Einstellungen einen Benutzernamen fest, um die lokalen Spielerwerte zu sehen.",
+    "nav_community": "Community",
+    "nav_connect": "Chess.com / Lichess",
+    "comm_title": "Community-Kurse",
+    "comm_sub": "Deine Kurse bleiben in diesem Browser; diese Datei hat keinen gemeinsamen Upload-Dienst. Liken und sofort trainieren.",
+    "comm_empty": "Keine Community-Kurse verfügbar.",
+    "comm_demo_badge": "Beispielkurs",
+    "comm_custom_badge": "Eigener Kurs",
+    "comm_comment": "Kommentare",
+    "comm_like": "Liken",
+    "comm_liked": "Geliked",
+    "comm_report": "Melden",
+    "comm_undo_report": "Rückgängig",
+    "comm_no_comment": "Noch keine Kommentare. Schreibe den ersten.",
+    "comm_comment_ph": "Kommentar schreiben…",
+    "comm_send": "Senden",
+    "btn_new_course": "+ Neuer Kurs",
+    "conn_title": "Chess.com & Lichess verbinden",
+    "conn_sub": "Lade letzte Partien, erkenne Eröffnungen und öffne die Analyse direkt auf der Plattform.",
+    "conn_platform": "Plattform",
+    "conn_username": "Benutzername",
+    "btn_fetch_games": "Partien analysieren",
+    "btn_demo_games": "Letzte echte Partien laden und analysieren",
+    "conn_stat_analyzed": "Analysiert",
+    "conn_stat_source": "Quelle",
+    "conn_stat_wins": "1-0 / Gesamt",
+    "conn_open_game": "Analyse öffnen",
+    "conn_need_user": "Gib Plattform und Benutzernamen ein, um echte Partien zu laden.",
+    "conn_loading": "Echte Partien werden geladen…",
+    "conn_failed": "Partien konnten nicht von der API geladen werden. Prüfe Plattform, Benutzername und Verbindung.",
+    "conn_loaded_chesscom": "Echte Partien von Chess.com geladen:",
+    "conn_loaded_lichess": "Echte Partien von Lichess geladen:",
+    "tagline": "Kostenlos für alle",
+    "nav_courses": "Kurse",
+    "nav_trainer": "Eröffnungstrainer",
+    "nav_play": "Partie spielen",
+    "nav_creator": "Kurs erstellen",
+    "nav_stats": "Statistiken",
+    "nav_settings": "Einstellungen",
+    "nav_donate": "Spenden",
+    "guest": "Gast",
+    "courses_title": "Eröffnungskurse",
+    "courses_sub": "Kein Abo, keine Paywall. Wähle eine Eröffnung und trainiere alle Varianten.",
+    "course_sort_default": "Empfohlene Reihenfolge",
+    "course_sort_frequency": "Am häufigsten",
+    "course_sort_haram": "Am defensivsten",
+    "course_sort_halal": "Am offensivsten",
+    "course_sort_arena": "Dein Varyantika Elo",
+    "course_sort_name": "Name",
+    "course_sort_label": "Sortieren",
+    "course_inventory": "{courses} Eröffnungen · {lines} Varianten",
+    "course_sort_need_data": "Lade Lichess-Daten einmal im Trainer für echte Häufigkeiten.",
+    "btn_start_due": "Fällige starten",
+    "f_all": "Alle",
+    "f_white": "Weiß",
+    "f_black": "Schwarz",
+    "search_ph": "Eröffnung suchen… (z. B. Italienisch)",
+    "no_course": "Keine passenden Kurse gefunden.",
+    "btn_train": "Trainieren",
+    "btn_learn": "Lernen",
+    "variations": "Varianten",
+    "mastered_word": "gemeistert",
+    "due_word": "fällig",
+    "m_learn": "Brettgang",
+    "m_practice": "Abrufen",
+    "m_drill": "Serie",
+    "m_time": "Sprint",
+    "m_puzzle": "Eröffnungsquiz",
+    "m_arena": "Varyantika Elo",
+    "btn_restart": "Neustart",
+    "btn_flip": "Drehen",
+    "btn_next_line": "Weiter →",
+    "btn_prev": "← Zurück",
+    "btn_next": "Weiter →",
+    "btn_auto": "Autoplay",
+    "btn_stop": "Stopp",
+    "btn_back_courses": "← Kurse",
+    "sound_on": "Ton: An",
+    "sound_off": "Ton: Aus",
+    "freq_load": "Alle Häufigkeiten laden",
+    "freq_sort_label": "Sortieren",
+    "freq_sort_common": "Am häufigsten",
+    "freq_sort_haram": "Defensiv",
+    "freq_sort_helal": "Offensiv",
+    "freq_games": "Partien",
+    "freq_draw": "Remis",
+    "freq_decisive": "entschieden",
+    "freq_style_note": "Defensiv- und Offensivanteile sind redaktionelle Prozentwerte zur typischen Eröffnungsstruktur und ergeben zusammen stets 100%. Tatsächliche Remis- und Entscheidungsanteile aus Lichess werden separat angezeigt.",
+    "freq_token_label": "Lichess-Datentoken (optional)",
+    "freq_token_note": "Die Häufigkeit basiert auf gewerteten Lichess-Partien. Das Token bleibt nur im Arbeitsspeicher, solange diese Seite geöffnet ist.",
+    "freq_token_link": "Token bei Lichess erstellen",
+    "freq_token_use": "Für diese Sitzung nutzen",
+    "freq_token_clear": "Token löschen",
+    "freq_token_ready": "Token wird für diese Sitzung verwendet.",
+    "freq_token_cleared": "Token gelöscht.",
+    "freq_need_token": "Füge ein Lichess-Token hinzu, um diese Daten abzurufen.",
+    "freq_loading": "Häufigkeiten werden geladen…",
+    "freq_loaded": "Aus dem Lichess-Partienpool aktualisiert.",
+    "freq_sample_games": "Partien der Ausgangsstellung ausgewertet.",
+    "freq_unauthorized": "Token ungültig oder nicht berechtigt (401). Prüfe dein Lichess-Token.",
+    "freq_rate_limit": "Lichess-Anfragelimit erreicht (429). Warte eine Minute und versuche es erneut.",
+    "freq_failed": "Häufigkeitsdaten konnten nicht geladen werden. Prüfe Verbindung oder Token.",
+    "freq_empty": "Keine Partien für diese Variante im Datenpool gefunden.",
+    "hint_1": "Hinweis (1/3)",
+    "hint_2": "Ziel zeigen (2/3)",
+    "hint_3": "Zug spielen (3/3)",
+    "lbl_depth": "Tiefe:",
+    "depth_all": "Alle",
+    "depth_help": "3/5 zeigt so viele volle Züge; Alle zeigt die gesamte ausgewählte Variante.",
+    "arena_rating_help": "Nur der Varyantika-Elo-Modus ändert diese Wertung: fehlerfrei ohne Hinweise +18, Fehler oder Hinweis −10. Startwert 950; keine Online-Elo gegen Gegner.",
+    "rating_unplayed": "Startwert",
+    "difficulty_badge": "Schwierigkeit",
+    "difficulty_help": "Geschätzte Eröffnungsschwierigkeit von 50 bis 100, basierend auf Theorieumfang, Variantenverzweigung und taktischer Komplexität. Das ist keine erspielte Elo-Zahl.",
+    "lb_scoring_title": "So funktioniert die Wertung",
+    "lb_scoring_body": "Der Schwierigkeitswert 50–100 auf den Kurskarten schätzt, wie schwer eine Eröffnung zu lernen ist; er ist keine Elo-Zahl. Varyantika Elo startet bei 950; fehlerfreie Linien ohne Hinweise bringen +18, Fehler oder Hinweise −10. Die Rangliste zeigt deinen höchsten Eröffnungswert.",
+    "msg_learn": "Lernmodus: Gehe die Züge Schritt für Schritt durch.",
+    "msg_puzzle": "Kritische Stellung! Finde den richtigen Eröffnungszug.",
+    "msg_opp": "Gegner zieht…",
+    "msg_your_turn": "Du bist dran: Finde den richtigen Zug.",
+    "msg_wrong": "Falscher Zug. Versuche es erneut oder nutze Hinweis.",
+    "msg_hidden": "Züge sind verborgen. Spiele den richtigen Zug auf dem Brett.",
+    "msg_var_hidden": "Gegnerische Variante verborgen",
+    "creator_title": "Eigene Variante hinzufügen",
+    "creator_sub": "Füge eine eigene Eröffnung per Koordinaten hinzu.",
+    "creator_board_title": "Variante auf dem Brett erstellen",
+    "creator_board_help": "Klicke eine Figur und dann das Zielfeld an. Züge werden unten eingetragen.",
+    "creator_undo": "Rückgängig",
+    "creator_reset": "Brett zurücksetzen",
+    "creator_need_piece": "Wähle zuerst eine Figur aus.",
+    "creator_wrong_turn": "Diese Seite ist nicht am Zug.",
+    "creator_illegal": "Diese Figur kann dorthin nicht ziehen.",
+    "creator_board_move": "Zug hinzugefügt.",
+    "lbl_course_name": "Kursname",
+    "lbl_var_name": "Variantenname",
+    "lbl_side": "Seite",
+    "lbl_group": "Gruppe",
+    "lbl_moves": "Züge",
+    "lbl_author": "Mitwirkende Person",
+    "lbl_country": "Land",
+    "lbl_elo": "Elo",
+    "lbl_desc": "Kommentar / Beschreibung",
+    "btn_save_var": "Speichern",
+    "msg_saved": "Gespeichert! Sofort unter Kurse trainierbar.",
+    "stats_title": "Statistiken",
+    "stats_sub": "Dein Fortschritt wird lokal im Browser gespeichert.",
+    "stats_table_title": "Kursfortschritt & Varyantika Elo",
+    "th_course": "Kurs",
+    "th_side": "Seite",
+    "th_mastered": "Gemeistert",
+    "th_due": "Fällig",
+    "th_arena": "Varyantika Elo",
+    "sc_total": "Varianten gesamt",
+    "sc_mastered": "Gemeistert",
+    "sc_due": "Fällig",
+    "sc_today": "Heute geübt",
+    "sc_drill": "Serien-Rekord",
+    "sc_time": "Sprint-Rekord",
+    "settings_title": "Einstellungen",
+    "settings_sub": "Verwalte Konto, Sprache und Einstellungen.",
+    "acc_title": "Konto / Anmelden",
+    "acc_note": "In diesem Prototyp wird die Anmeldung nur lokal im Browser gespeichert.",
+    "acc_name": "Benutzername",
+    "acc_email": "E-Mail (optional)",
+    "acc_country": "Land (optional)",
+    "country_none": "Keine Auswahl",
+    "btn_sign_in": "Anmelden",
+    "btn_sign_out": "Abmelden",
+    "acc_email_empty": "Keine E-Mail hinzugefügt.",
+    "acc_err": "Bitte einen Benutzernamen eingeben.",
+    "acc_err_email": "E-Mail-Format korrigieren oder Feld leer lassen.",
+    "lang_title": "Sprache / Language / Dil",
+    "pref_title": "Optionen & Daten",
+    "btn_reset_all": "Alle Daten löschen",
+    "reset_confirm_msg": "Alle Fortschritte und Einstellungen löschen?",
+    "btn_yes_reset": "Ja, löschen",
+    "btn_cancel": "Abbrechen",
+    "donate_title": "Spenden",
+    "donate_sub": "Spenden sind freiwillig; alle Trainingsfunktionen sind kostenlos.",
+    "donate_p1": "Du kannst mit einer freiwilligen Spende zur Entwicklung von Varyantika beitragen.",
+    "don_note_title": "Projektnotiz",
+    "don_note": "Erstellt von Emir Ege Yüce mit Unterstützung von Codex, Gemini, Claude und DeepSeek.",
+    "don_free": "Kostenloser Beitrag",
+    "don_share": "Varyantika mit Freunden zu teilen hilft sehr.",
+    "play_title": "Partie spielen",
+    "play_sub": "Spiele lokal gegen einen Freund oder gegen einen Bot mit einstellbarer Elo-Zahl. Du kannst auch mit einer Eröffnung starten.",
+    "play_settings_title": "Partie-Einstellungen",
+    "play_opponent_label": "Gegner",
+    "play_opp_bot": "Gegen Bot spielen",
+    "play_opp_friend": "Gegen Freund (2P)",
+    "play_bot_elo_label": "Bot-Elo-Wert",
+    "play_color_label": "Deine Farbe",
+    "play_color_random": "Zufällig",
+    "play_auto_flip": "Brett nach jedem Zug automatisch drehen",
+    "play_opening_label": "Mit Eröffnung starten",
+    "play_opening_standard": "Standard-Ausgangsstellung",
+    "play_btn_start": "Partie mit diesen Einstellungen starten",
+    "play_btn_new": "Neue Partie",
+    "play_btn_undo": "Rückgängig",
+    "play_btn_resign": "Aufgeben",
+    "play_btn_pgn": "PGN kopieren",
+    "play_btn_lichess": "Auf Lichess analysieren",
+    "play_moves_title": "Züge",
+    "play_turn_white": "Weiß am Zug",
+    "play_turn_black": "Schwarz am Zug",
+    "play_check": "Schach!",
+    "play_bot_thinking": "Bot denkt nach…",
+    "play_checkmate_w": "Schachmatt! Weiß gewinnt.",
+    "play_checkmate_b": "Schachmatt! Schwarz gewinnt.",
+    "play_stalemate": "Patt! Remis.",
+    "play_draw_50": "50-Züge-Regel: Remis.",
+    "play_draw_mat": "Unzureichendes Material: Remis.",
+    "play_resigned_w": "Weiß gibt auf. Schwarz gewinnt.",
+    "play_resigned_b": "Schwarz gibt auf. Weiß gewinnt.",
+    "play_pgn_copied": "PGN in die Zwischenablage kopiert.",
+    "play_pgn_failed": "PGN konnte nicht kopiert werden."
   }
 };
 
@@ -1703,6 +2408,154 @@ addOpeningBranch("petroff", "petroff-capture-centre", "Open Centre (3.d4)", "e2e
 addOpeningBranch("qga", "qga-classical-c5", "Classical Development (...c5)", "d2d4 d7d5 c2c4 d5c4 e2e3 g8f6 f1c4 e7e6 g1f3 c7c5", "d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5", 5);
 addOpeningBranch("kid", "kid-samisch", "Sämisch Structure", "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 f2f3 e8g8 c1e3", "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3", 6);
 
+
+// ─── Expanded Opening Courses & Variations (Validated) ───
+BASE_COURSES.push({
+  id: "qg-declined",
+  name: {"tr": "Vezir Gambiti Reddedilen (QGD)", "en": "Queen's Gambit Declined", "de": "Abgelehntes Damengambit"},
+  side: "b", group: "d4",
+  desc: {"tr": "1.d4 d5 2.c4 e6 ile sağlam merkez yapısı kurma ve klasik planlar.", "en": "Build a rock-solid center with 1.d4 d5 2.c4 e6 and classic plans.", "de": "Baue mit 1.d4 d5 2.c4 e6 ein solides Zentrum mit klassischen Plänen auf."},
+  variations: []
+});
+addOpeningBranch("qg-declined", "qgd-orthodox", "Orthodox Defense (4...Be7)", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4 b7b6", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6", 6);
+addOpeningBranch("qg-declined", "qgd-exchange", "Exchange Variation (4.cxd5)", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5 e6d5 c1g5 c7c6 e2e3 f8e7 f1d3 e8g8", "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O", 5);
+addOpeningBranch("qg-declined", "qgd-tartakower", "Tartakower (6...h6 7.Bh4 b6)", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4 b7b6 c4d5 f6d5", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5", 8);
+
+BASE_COURSES.push({
+  id: "slav",
+  name: {"tr": "Slav Savunması", "en": "Slav Defense", "de": "Slawische Verteidigung"},
+  side: "b", group: "d4",
+  desc: {"tr": "c6 ile d5 piyonunu destekleyip c8 filini aktif tutan güvenilir savunma.", "en": "Support d5 with ...c6 while keeping the c8-bishop free and active.", "de": "Stütze d5 mit ...c6 und halte den c8-Läufer flexibel und aktiv."},
+  variations: []
+});
+addOpeningBranch("slav", "slav-main", "Main Line (3.Nf3 Nf6 4.Nc3)", "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5 e2e3 e7e6 f1c4 f8b4", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4", 6);
+addOpeningBranch("slav", "slav-semi", "Semi-Slav (4...e6)", "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6 e2e3 b8d7 f1d3 d5c4 d3c4 b7b5", "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5", 7);
+addOpeningBranch("slav", "slav-exchange", "Exchange Slav (3.cxd5)", "d2d4 d7d5 c2c4 c7c6 c4d5 c6d5 b1c3 g8f6 c1f4 b8c6 e2e3 a7a6 g1f3 c8g4", "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 a6 Nf3 Bg4", 5);
+
+BASE_COURSES.push({
+  id: "english",
+  name: {"tr": "İngiliz Açılışı", "en": "English Opening", "de": "Englische Eröffnung"},
+  side: "w", group: "other",
+  desc: {"tr": "1.c4 ile merkez karelerini kanattan kontrol eden esnek ve pozisyonel açılış.", "en": "A flexible positional opening fighting for d5 from the flank with 1.c4.", "de": "Eine flexible Positionseröffnung mit 1.c4 und Kontrolle über d5."},
+  variations: []
+});
+addOpeningBranch("english", "english-sym", "Symmetrical (1...c5)", "c2c4 c7c5 b1c3 b8c6 g2g3 g7g6 f1g2 f8g7 g1f3 g8f6 e1g1 e8g8", "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O O-O", 6);
+addOpeningBranch("english", "english-rev-sic", "Reversed Sicilian (1...e5)", "c2c4 e7e5 b1c3 g8f6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6 g1f3 b8c6", "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3 Nc6", 6);
+addOpeningBranch("english", "english-botvinnik", "Botvinnik Setup (e4 + g3)", "c2c4 e7e5 b1c3 b8c6 g2g3 g7g6 f1g2 f8g7 e2e4 d7d6 g1e2 f7f5", "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 f5", 6);
+
+BASE_COURSES.push({
+  id: "reti",
+  name: {"tr": "Réti Açılışı", "en": "Réti Opening", "de": "Réti-Eröffnung"},
+  side: "w", group: "other",
+  desc: {"tr": "1.Nf3 ve fianchetto ile hipermodern merkez kontrolü ve esnek dönüşümler.", "en": "Hypermodern control with 1.Nf3 and kingside fianchetto transpositions.", "de": "Hypermoderne Zentrumskontrolle mit 1.Nf3 und Fianchetto."},
+  variations: []
+});
+addOpeningBranch("reti", "reti-classic", "Classical (1...d5 2.c4)", "g1f3 d7d5 c2c4 d5c4 e2e3 g8f6 f1c4 e7e6 e1g1 c7c5 d2d4 a7a6", "Nf3 d5 c4 dxc4 e3 Nf6 Bxc4 e6 O-O c5 d4 a6", 4);
+addOpeningBranch("reti", "reti-kia", "King's Indian Attack (g3 + Bg2)", "g1f3 d7d5 g2g3 g8f6 f1g2 c7c6 e1g1 c8f5 d2d3 e7e6 b1d2 h7h6", "Nf3 d5 g3 Nf6 Bg2 c6 O-O Bf5 d3 e6 Nbd2 h6", 6);
+
+BASE_COURSES.push({
+  id: "nimzo",
+  name: {"tr": "Nimzo-Hint Savunması", "en": "Nimzo-Indian Defense", "de": "Nimzo-Indische Verteidigung"},
+  side: "b", group: "d4",
+  desc: {"tr": "c3 atını ...Bb4 ile açmaza alıp e4 karesini ve piyon yapısını baskı altına alır.", "en": "Pin the c3-knight with ...Bb4 to control e4 and damage White's structure.", "de": "Fessle den Springer auf c3 mit ...Bb4 und kontrolliere das Feld e4."},
+  variations: []
+});
+addOpeningBranch("nimzo", "nimzo-rubinstein", "Rubinstein (4.e3)", "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8c6", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6", 6);
+addOpeningBranch("nimzo", "nimzo-samisch", "Sämisch (4.a3)", "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3 c7c5 e2e3 b8c6 f1d3 e8g8", "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O", 6);
+addOpeningBranch("nimzo", "nimzo-classical", "Classical (4.Qc2)", "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8 a2a3 b4c3 c2c3 b7b6 c1g5 c8b7", "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7", 6);
+
+BASE_COURSES.push({
+  id: "grunfeld",
+  name: {"tr": "Grünfeld Savunması", "en": "Grünfeld Defense", "de": "Grünfeld-Indische Verteidigung"},
+  side: "b", group: "d4",
+  desc: {"tr": "Beyazın merkez kurmasına izin verip ...Bg7, ...d5 ve ...c5 ile dinamik karşı saldırı.", "en": "Let White build a big center, then undermine it with ...d5, ...Bg7 and ...c5.", "de": "Lass Weiß ein Zentrum aufbauen und greife es dynamisch mit ...d5 und ...c5 an."},
+  variations: []
+});
+addOpeningBranch("grunfeld", "grunfeld-exchange", "Exchange Variation (4.cxd5)", "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 f1c4 c7c5", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5", 7);
+addOpeningBranch("grunfeld", "grunfeld-russian", "Russian System (4.Nf3 Bg7 5.Qb3)", "d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 d1b3 d5c4 b3c4 e8g8 e2e4 c8g4", "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Bg4", 7);
+
+BASE_COURSES.push({
+  id: "pirc",
+  name: {"tr": "Pirc Savunması", "en": "Pirc Defense", "de": "Pirc-Verteidigung"},
+  side: "b", group: "e4",
+  desc: {"tr": "1.e4'e karşı ...d6, ...Nf6 ve ...g6 ile hızlı rok ve kanat karşı oyunu.", "en": "Counter 1.e4 with ...d6, ...Nf6, ...g6, fast castling and sharp counterplay.", "de": "Antworte auf 1.e4 mit ...d6, ...Nf6, ...g6 und aktivem Gegenspiel."},
+  variations: []
+});
+addOpeningBranch("pirc", "pirc-classical", "Classical (4.Nf3)", "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 g1f3 f8g7 f1e2 e8g8 e1g1 c7c6", "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6", 6);
+addOpeningBranch("pirc", "pirc-austrian", "Austrian Attack (4.f4)", "e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8 f1d3 b8a6", "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6", 6);
+
+BASE_COURSES.push({
+  id: "alekhine",
+  name: {"tr": "Alekhine Savunması", "en": "Alekhine's Defense", "de": "Aljechin-Verteidigung"},
+  side: "b", group: "e4",
+  desc: {"tr": "1...Nf6 ile e4 piyonuna saldırıp Beyaz piyonlarını erken ilerlemeye kışkırtır.", "en": "Provoke White's pawns forward early with 1...Nf6 and attack the overextended center.", "de": "Provoziere frühe Bauernzüge mit 1...Nf6 und greife das Zentrum später an."},
+  variations: []
+});
+addOpeningBranch("alekhine", "alekhine-modern", "Modern (4.Nf3)", "e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 c8g4 f1e2 e7e6 e1g1 f8e7", "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7", 6);
+addOpeningBranch("alekhine", "alekhine-four-pawns", "Four Pawns Attack (4.c4)", "e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 f2f4 d6e5 f4e5 b8c6", "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6", 6);
+
+BASE_COURSES.push({
+  id: "philidor",
+  name: {"tr": "Philidor Savunması", "en": "Philidor Defense", "de": "Philidor-Verteidigung"},
+  side: "b", group: "e4",
+  desc: {"tr": "2...d6 ile e5'i sağlamca koruyan, esnek ve pratik bir savunma.", "en": "A practical, compact defense guarding e5 firmly with 2...d6.", "de": "Eine kompakte, praktische Verteidigung mit 2...d6 zur Deckung von e5."},
+  variations: []
+});
+addOpeningBranch("philidor", "philidor-hanham", "Hanham Variation (3...Nd7)", "e2e4 e7e5 g1f3 d7d6 d2d4 b8d7 f1c4 c7c6 e1g1 f8e7 d4e5 d6e5", "e4 e5 Nf3 d6 d4 Nbd7 Bc4 c6 O-O Be7 dxe5 dxe5", 5);
+addOpeningBranch("philidor", "philidor-exchange", "Exchange Line (3...exd4)", "e2e4 e7e5 g1f3 d7d6 d2d4 e5d4 f3d4 g8f6 b1c3 f8e7 f1e2 e8g8", "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O", 5);
+
+BASE_COURSES.push({
+  id: "four-knights",
+  name: {"tr": "Dört At Oyunu", "en": "Four Knights Game", "de": "Vierspringerspiel"},
+  side: "w", group: "e4",
+  desc: {"tr": "Hızlı taş gelişimi ve güvenli merkez kontrolüne dayalı klasik açılış.", "en": "A classical opening built on rapid piece development and central control.", "de": "Eine klassische Eröffnung mit schneller Entwicklung und sicherem Zentrum."},
+  variations: []
+});
+addOpeningBranch("four-knights", "fk-spanish", "Spanish Four Knights (4.Bb5)", "e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3 d7d6", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6", 6);
+addOpeningBranch("four-knights", "fk-scotch", "Scotch Four Knights (4.d4)", "e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 d2d4 e5d4 f3d4 f8b4 d4c6 b7c6", "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6", 6);
+
+BASE_COURSES.push({
+  id: "queens-gambit",
+  name: {"tr": "Vezir Gambiti (Beyaz)", "en": "Queen's Gambit (White)", "de": "Damengambit (Weiß)"},
+  side: "w", group: "d4",
+  desc: {"tr": "1.d4 d5 2.c4 ile merkezde üstünlük ve baskı kurmaya yönelik temel repertuvar.", "en": "White's flagship 1.d4 d5 2.c4 system for lasting central pressure.", "de": "Das klassische 1.d4 d5 2.c4 System für anhaltenden Druck im Zentrum."},
+  variations: []
+});
+addOpeningBranch("queens-gambit", "qg-main-bf4", "Bf4 / Bg5 Main Line", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4", 6);
+addOpeningBranch("queens-gambit", "qg-exchange-plan", "Carlsbad Exchange Plan", "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5 e6d5 c1g5 c7c6 e2e3 f8e7 f1d3", "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3", 6);
+addOpeningBranch("queens-gambit", "qg-vs-slav", "vs Slav (3.Nf3 Nf6 4.e3)", "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 e2e3 c8f5 b1c3 e7e6 f3h4 f5g6", "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6", 6);
+
+BASE_COURSES.push({
+  id: "colle",
+  name: {"tr": "Colle Sistemi", "en": "Colle System", "de": "Colle-System"},
+  side: "w", group: "d4",
+  desc: {"tr": "d4, Nf3, e3, Bd3, c3 ve e4 yarmasıyla kolay öğrenilen saldırı sistemi.", "en": "An easy-to-learn d4 system aiming for a central e4 break and kingside attack.", "de": "Ein leicht zu erlernendes d4-System mit dem Ziel e4 und Königsangriff."},
+  variations: []
+});
+addOpeningBranch("colle", "colle-classic", "Classic e4 Break", "d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 c2c3 b8c6 b1d2 f8d6 e1g1 e8g8", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O", 6);
+addOpeningBranch("colle", "colle-zukertort", "Zukertort (b3 + Bb2)", "d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 b2b3 b8c6 c1b2 f8d6 e1g1 e8g8", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O", 6);
+
+// ─── Additional Classic Variations for Existing Courses ───
+addOpeningBranch("italian", "italian-evans-idea", "Giuoco Pianissimo (d3 + c3 + Nbd2)", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1 a7a6 a2a4 e8g8", "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 a4 O-O", 8);
+addOpeningBranch("italian", "italian-greco", "Classical Center (4.c3 Nf6 5.d4)", "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 b1c3 f6e4", "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4", 8);
+addOpeningBranch("ruy", "ruy-closed-chigorin", "Closed Chigorin (9...Na5)", "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8 h2h3 c6a5", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5", 8);
+addOpeningBranch("ruy", "ruy-open", "Open Variation (5...Nxe4)", "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f6e4 d2d4 b7b5 a4b3 d7d5 d4e5 c8e6", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6", 8);
+addOpeningBranch("ruy", "ruy-marshall", "Marshall Attack (8...d5)", "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 e8g8 c2c3 d7d5", "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5", 8);
+addOpeningBranch("sicilian", "sicilian-najdorf", "Najdorf (5...a6)", "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4b3 c8e6", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6", 8);
+addOpeningBranch("sicilian", "sicilian-taimanov", "Taimanov (2...e6 4...Nc6)", "e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 b8c6 b1c3 d8c7 f1e2 a7a6 e1g1 g8f6", "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be2 a6 O-O Nf6", 7);
+addOpeningBranch("sicilian", "sicilian-kan", "Kan / Paulsen (4...a6)", "e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 a7a6 f1d3 g8f6 e1g1 d7d6 c2c4 g7g6", "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O d6 c4 g6", 7);
+addOpeningBranch("sicilian", "sicilian-rossolimo", "Rossolimo (3.Bb5)", "e2e4 c7c5 g1f3 b8c6 f1b5 g7g6 e1g1 f8g7 c2c3 g8f6 f1e1 e8g8", "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O", 5);
+addOpeningBranch("carokann", "caro-exchange", "Exchange Variation (3.exd5)", "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 c2c3 g8f6 c1f4 c8g4 d1b3 d8d7", "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7", 5);
+addOpeningBranch("carokann", "caro-panov", "Panov-Botvinnik (3.exd5 cxd5 4.c4)", "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 e7e6 g1f3 f8e7 c4d5 f6d5", "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5", 6);
+addOpeningBranch("carokann", "caro-fantasy", "Fantasy Variation (3.f3)", "e2e4 c7c6 d2d4 d7d5 f2f3 d5e4 f3e4 e7e5 g1f3 c8g4 f1c4 b8d7", "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7", 5);
+addOpeningBranch("french", "french-winawer", "Winawer (3.Nc3 Bb4)", "e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3 g8e7 d1g4 e8g8", "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O", 6);
+addOpeningBranch("french", "french-tarrasch", "Tarrasch (3.Nd2)", "e2e4 e7e6 d2d4 d7d5 b1d2 c7c5 e4d5 e6d5 g1f3 b8c6 f1b5 f8d6 e1g1 g8e7", "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 O-O Ne7", 6);
+addOpeningBranch("french", "french-exchange", "Exchange Variation (3.exd5)", "e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 f1d3 g8f6 g1f3 f8d6 e1g1 e8g8 c1g5 c8g4", "e4 e6 d4 d5 exd5 exd5 Bd3 Nf6 Nf3 Bd6 O-O O-O Bg5 Bg4", 5);
+addOpeningBranch("london", "london-jobava", "Jobava London (2.Nc3 + 3.Bf4)", "d2d4 d7d5 b1c3 g8f6 c1f4 c7c5 e2e3 a7a6 g1f3 b8c6 d4c5 e7e6", "d4 d5 Nc3 Nf6 Bf4 c5 e3 a6 Nf3 Nc6 dxc5 e6", 6);
+addOpeningBranch("vienna", "vienna-frankenstein", "Frankenstein-Dracula (3...Nxe4)", "e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 d1h5 e4d6 c4b3 b8c6 c3b5 g7g6", "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6", 5);
+addOpeningBranch("scandinavian", "scand-qd6", "Qd6 Line (3...Qd6)", "e2e4 d7d5 e4d5 d8d5 b1c3 d5d6 d2d4 g8f6 g1f3 c7c6 g2g3 c8f5", "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 g3 Bf5", 6);
+addOpeningBranch("petroff", "petroff-stafford", "Stafford Gambit Trap (4.Nxc6 dxc6)", "e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 d2d3 f8c5 f1e2 h7h5", "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5", 6);
+
 function getLocalized(val) {
   if (val && typeof val === "object") return val[appState.lang] || val.en || val.tr || "";
   return val || "";
@@ -1839,7 +2692,8 @@ const COURSE_STYLE = {
   vienna: { solidity: 42, attack: 69 }, sicilian: { solidity: 38, attack: 82 }, carokann: { solidity: 88, attack: 30 },
   french: { solidity: 70, attack: 52 }, scandinavian: { solidity: 54, attack: 55 }, scotch: { solidity: 45, attack: 72 },
   "kings-gambit": { solidity: 18, attack: 96 }, "evans-gambit": { solidity: 22, attack: 92 }, trompowsky: { solidity: 48, attack: 70 },
-  catalan: { solidity: 75, attack: 51 }, petroff: { solidity: 91, attack: 28 }, qga: { solidity: 57, attack: 57 }, kid: { solidity: 34, attack: 86 }
+  catalan: { solidity: 75, attack: 51 }, petroff: { solidity: 91, attack: 28 }, qga: { solidity: 57, attack: 57 }, kid: { solidity: 34, attack: 86 },
+  "qg-declined": { solidity: 89, attack: 34 }, "slav": { solidity: 84, attack: 44 }, "english": { solidity: 74, attack: 50 }, "reti": { solidity: 76, attack: 48 }, "nimzo": { solidity: 79, attack: 56 }, "grunfeld": { solidity: 42, attack: 89 }, "pirc": { solidity: 46, attack: 78 }, "alekhine": { solidity: 39, attack: 81 }, "philidor": { solidity: 80, attack: 42 }, "four-knights": { solidity: 77, attack: 46 }, "queens-gambit": { solidity: 78, attack: 59 }, "colle": { solidity: 75, attack: 62 }
 };
 const VARIATION_STYLE = {
   "scotch-four-knights": { solidity: 58, attack: 61 }, "scotch-gambit-bc4": { solidity: 31, attack: 82 },
@@ -1852,9 +2706,16 @@ const VARIATION_STYLE = {
   "kid-fianchetto": { solidity: 40, attack: 85 }, "kid-samisch": { solidity: 27, attack: 91 },
   "london-queenside-pressure": { solidity: 69, attack: 62 }, "vienna-bishop-development": { solidity: 64, attack: 49 },
   "caro-classical-bf5": { solidity: 78, attack: 43 }, "french-rubinstein": { solidity: 82, attack: 38 },
-  "scandinavian-qa5": { solidity: 46, attack: 60 }
+  "scandinavian-qa5": { solidity: 46, attack: 60 },
+  "italian-evans-idea": { solidity: 70, attack: 52 }, "italian-greco": { solidity: 32, attack: 86 }, "ruy-closed-chigorin": { solidity: 74, attack: 54 }, "ruy-open": { solidity: 40, attack: 78 }, "ruy-marshall": { solidity: 24, attack: 94 }, "sicilian-najdorf": { solidity: 34, attack: 91 }, "sicilian-taimanov": { solidity: 48, attack: 74 }, "sicilian-kan": { solidity: 56, attack: 68 }, "sicilian-rossolimo": { solidity: 66, attack: 58 }, "caro-exchange": { solidity: 74, attack: 46 }, "caro-panov": { solidity: 49, attack: 73 }, "caro-fantasy": { solidity: 28, attack: 85 }, "french-winawer": { solidity: 36, attack: 88 }, "french-tarrasch": { solidity: 71, attack: 55 }, "french-exchange": { solidity: 92, attack: 22 }, "london-jobava": { solidity: 45, attack: 78 }, "vienna-frankenstein": { solidity: 18, attack: 95 }, "scand-qd6": { solidity: 63, attack: 52 }, "petroff-stafford": { solidity: 16, attack: 94 }
 };
-function getOpeningStyle(courseId, variationId) { return VARIATION_STYLE[variationId] || COURSE_STYLE[courseId] || { solidity: 50, attack: 50 }; }
+function getOpeningStyle(courseId, variationId) {
+  const raw = VARIATION_STYLE[variationId] || COURSE_STYLE[courseId] || { solidity: 50, attack: 50 };
+  const total = raw.solidity + raw.attack;
+  if (!total) return { solidity: 50, attack: 50 };
+  const solidity = Math.round((raw.solidity / total) * 100);
+  return { solidity, attack: 100 - solidity };
+}
 
 function getCurrentLine() { const l = getAllLines(); return l.find(x => x.id === currentLineId) || l[0]; }
 function getCurrentCourse() { const c = getAllCourses(); return c.find(x => x.id === activeCourseId) || c[0]; }
@@ -1916,7 +2777,7 @@ function renderCommunityView() {
     return count < REPORT_LIMIT;
   });
   if (!visible.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">No community courses available.</div>`;
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">${t("comm_empty")}</div>`;
     return;
   }
   visible.forEach(item => {
@@ -1931,7 +2792,7 @@ function renderCommunityView() {
       <div>
         <div class="tile-top">
           <span class="badge ${item.side === "w" ? "badge-white" : "badge-black"}">${item.side === "w" ? t("f_white") : t("f_black")}</span>
-          <span class="badge badge-arena">${item.demo ? "Örnek kurs" : item.isMine ? "Özel Kurs" : item.lines + " varyant"}</span>
+          <span class="badge badge-arena">${item.demo ? t("comm_demo_badge") : item.isMine ? t("comm_custom_badge") : item.lines + " " + t("variations")}</span>
         </div>
         <h3>${escapeHTML(item.name)}</h3>
         <div class="author-chip"><span class="author-flag">${escapeHTML(item.flag)}</span><span>${escapeHTML(item.by)} · <strong>${escapeHTML(item.elo)} Elo</strong></span></div>
@@ -1940,15 +2801,15 @@ function renderCommunityView() {
       <div>
         <div class="card-footer-row">
           <button class="btn btn-primary btn-sm" style="flex:1;" data-cref="${item.courseRef}">${t("btn_train")}</button>
-          <button class="btn btn-sm" data-ctoggle="${item.id}">Yorum (${cList.length})</button>
-          <button class="btn btn-sm" data-like="${item.id}">${liked ? "Beğenildi" : "Beğen"} · ${(item.cov % 97) + (liked ? 1 : 0)}</button>
-          <button class="btn btn-sm ${alreadyReported ? "btn-reported" : "btn-danger"}" data-report="${item.id}" title="Raporla / Geri Al">${alreadyReported ? "Geri Al" : "Rapor"} · ${rCount}</button>
+          <button class="btn btn-sm" data-ctoggle="${item.id}">${t("comm_comment")} (${cList.length})</button>
+          <button class="btn btn-sm" data-like="${item.id}">${liked ? t("comm_liked") : t("comm_like")} · ${(item.cov % 97) + (liked ? 1 : 0)}</button>
+          <button class="btn btn-sm ${alreadyReported ? "btn-reported" : "btn-danger"}" data-report="${item.id}" title="${t("comm_report")} / ${t("comm_undo_report")}">${alreadyReported ? t("comm_undo_report") : t("comm_report")} · ${rCount}</button>
         </div>
         <div class="comment-drawer" id="cd-${item.id}" style="display:none;">
-          <div class="comment-items">${cList.length ? cList.map(cm => `<div class="comment-item"><strong>${escapeHTML(cm.author)}</strong>: ${escapeHTML(cm.text)}</div>`).join("") : `<div class="hint-small" style="margin:0;">Henüz yorum yok. İlk yorumu sen yaz.</div>`}</div>
+          <div class="comment-items">${cList.length ? cList.map(cm => `<div class="comment-item"><strong>${escapeHTML(cm.author)}</strong>: ${escapeHTML(cm.text)}</div>`).join("") : `<div class="hint-small" style="margin:0;">${t("comm_no_comment")}</div>`}</div>
           <div class="comment-form">
-            <input type="text" placeholder="Yorum yaz…" data-cinput="${item.id}">
-            <button class="btn btn-primary btn-sm" data-csend="${item.id}">Gönder</button>
+            <input type="text" placeholder="${t("comm_comment_ph")}" data-cinput="${item.id}">
+            <button class="btn btn-primary btn-sm" data-csend="${item.id}">${t("comm_send")}</button>
           </div>
         </div>
       </div>
@@ -1995,18 +2856,80 @@ function renderCommunityView() {
 }
 
 // ─── Chess.com & Lichess Public API + Opening Deviation Analyzer ───
-function detectOpeningFromMoves(pgnText) {
-  const m = (pgnText || "").replace(/\{[^}]*\}/g, "");
-  if (m.includes("c5") && m.includes("c3")) return { id: "sicilian", name: "Sicilian Alapin", tip: "3...Nd5 / 4...cxd4 hits White's center." };
-  if (m.includes("c5")) return { id: "sicilian", name: "Sicilian Defense", tip: "Control d4 and counterattack early." };
-  if (m.includes("c6") && m.includes("d5")) return { id: "carokann", name: "Caro-Kann Defense", tip: "Develop Bf5 before playing ...e6!" };
-  if (m.includes("e6") && m.includes("d5")) return { id: "french", name: "French Defense", tip: "Strike the base with ...c5." };
-  if (m.includes("d5") && m.includes("Bf4")) return { id: "london", name: "London System", tip: "Complete c3-d4-e3 pyramid safely." };
-  if (m.includes("Bc4") && m.includes("Bc5")) return { id: "italian", name: "Italian Game", tip: "Stick to c3-d3 and castle early." };
-  if (m.includes("Bb5")) return { id: "ruy", name: "Ruy Lopez", tip: "Keep tension on c6 and e5." };
-  if (m.includes("d4") && m.includes("Nf6") && m.includes("g6")) return { id: "kid", name: "King's Indian Defense", tip: "Fianchetto Bg7 and castle." };
-  if (m.includes("e5") && m.includes("Nf6") && m.includes("Nxe5")) return { id: "petroff", name: "Petroff Defense", tip: "Always kick with ...d6 before ...Nxe4!" };
-  return { id: "italian", name: "Open Game (1.e4)", tip: "Review core central opening lines." };
+function extractPgnMovesOnly(pgnText) {
+  if (!pgnText) return [];
+  const cleaned = pgnText
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\{[^}]*\}/g, " ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\$\d+/g, " ")
+    .replace(/\d+\.{1,3}/g, " ")
+    .replace(/(1-0|0-1|1\/2-1\/2|\*)/g, " ")
+    .trim();
+  return cleaned ? cleaned.split(/\s+/).filter(Boolean) : [];
+}
+
+function detectOpeningFromMoves(pgnText, ecoName) {
+  if (ecoName) {
+    const low = ecoName.toLowerCase();
+    if (low.includes("sicilian")) return { id: "sicilian", name: ecoName, tip: "Control d4 and counterattack early." };
+    if (low.includes("caro-kann")) return { id: "carokann", name: ecoName, tip: "Develop Bf5 before playing ...e6." };
+    if (low.includes("french")) return { id: "french", name: ecoName, tip: "Strike the base with ...c5." };
+    if (low.includes("italian")) return { id: "italian", name: ecoName, tip: "Build c3-d3/d4 and castle early." };
+    if (low.includes("ruy lopez") || low.includes("spanish")) return { id: "ruy", name: ecoName, tip: "Keep pressure on e5 and c6." };
+    if (low.includes("london")) return { id: "london", name: ecoName, tip: "Keep the d4-e3-c3 pyramid solid." };
+    if (low.includes("king's indian")) return { id: "kid", name: ecoName, tip: "Fianchetto Bg7 and castle." };
+    if (low.includes("grünfeld") || low.includes("grunfeld")) return { id: "grunfeld", name: ecoName, tip: "Challenge White's center with ...d5 and ...c5." };
+    if (low.includes("nimzo")) return { id: "nimzo", name: ecoName, tip: "Pin c3 with ...Bb4 and fight for e4." };
+    if (low.includes("slav")) return { id: "slav", name: ecoName, tip: "Develop c8-bishop before closing the chain." };
+    if (low.includes("queen's gambit declined")) return { id: "qg-declined", name: ecoName, tip: "Keep d5 solid and prepare ...c5." };
+    if (low.includes("queen's gambit accepted")) return { id: "qga", name: ecoName, tip: "Use ...c5 to counterattack d4." };
+    if (low.includes("queen's gambit")) return { id: "queens-gambit", name: ecoName, tip: "Press d5 and develop smoothly." };
+    if (low.includes("scandinavian")) return { id: "scandinavian", name: ecoName, tip: "Develop quickly after ...Qxd5." };
+    if (low.includes("petroff") || low.includes("petrov")) return { id: "petroff", name: ecoName, tip: "Play ...d6 before ...Nxe4." };
+    if (low.includes("vienna")) return { id: "vienna", name: ecoName, tip: "Prepare f4 with Nc3." };
+    if (low.includes("scotch")) return { id: "scotch", name: ecoName, tip: "Open the center quickly with d4." };
+    if (low.includes("catalan")) return { id: "catalan", name: ecoName, tip: "Use Bg2 pressure along the long diagonal." };
+    if (low.includes("english")) return { id: "english", name: ecoName, tip: "Fight for d5 from the flank." };
+    if (low.includes("réti") || low.includes("reti")) return { id: "reti", name: ecoName, tip: "Keep the center flexible with fianchetto." };
+    if (low.includes("pirc")) return { id: "pirc", name: ecoName, tip: "Castle quickly and strike the center." };
+    if (low.includes("alekhine")) return { id: "alekhine", name: ecoName, tip: "Undermine White's extended center." };
+    if (low.includes("philidor")) return { id: "philidor", name: ecoName, tip: "Keep e5 solid and expand carefully." };
+    if (low.includes("four knights")) return { id: "four-knights", name: ecoName, tip: "Maintain solid central development." };
+    if (low.includes("colle")) return { id: "colle", name: ecoName, tip: "Aim for the central e4 break." };
+    return { id: "italian", name: ecoName, tip: "Review core opening principles in this line." };
+  }
+  const tok = extractPgnMovesOnly(pgnText).slice(0, 10);
+  const m1 = tok[0] || "", m2 = tok[1] || "", m3 = tok[2] || "", m4 = tok[3] || "", m5 = tok[4] || "";
+  if (m1 === "e4" && m2 === "c5") return { id: "sicilian", name: m3 === "c3" ? "Sicilian Alapin" : "Sicilian Defense", tip: "Control d4 and counterattack early." };
+  if (m1 === "e4" && m2 === "c6") return { id: "carokann", name: "Caro-Kann Defense", tip: "Develop Bf5 before playing ...e6!" };
+  if (m1 === "e4" && m2 === "e6") return { id: "french", name: "French Defense", tip: "Strike the base with ...c5." };
+  if (m1 === "e4" && m2 === "d5") return { id: "scandinavian", name: "Scandinavian Defense", tip: "Develop swiftly after Qxd5." };
+  if (m1 === "e4" && m2 === "d6") return { id: "pirc", name: "Pirc Defense", tip: "Fianchetto Bg7 and castle." };
+  if (m1 === "e4" && m2 === "Nf6") return { id: "alekhine", name: "Alekhine's Defense", tip: "Attack White's advanced pawns." };
+  if (m1 === "e4" && m2 === "e5" && m3 === "Nf3" && m4 === "Nf6") return { id: "petroff", name: "Petroff Defense", tip: "Always kick with ...d6 before ...Nxe4!" };
+  if (m1 === "e4" && m2 === "e5" && m3 === "Nf3" && m4 === "d6") return { id: "philidor", name: "Philidor Defense", tip: "Keep e5 supported and develop calmly." };
+  if (m1 === "e4" && m2 === "e5" && m3 === "Nc3") return { id: "vienna", name: "Vienna Game", tip: "Prepare f4 or Bc4 development." };
+  if (m1 === "e4" && m2 === "e5" && m3 === "f4") return { id: "kings-gambit", name: "King's Gambit", tip: "Open the f-file and target f7." };
+  if (m1 === "e4" && m2 === "e5" && m5 === "Bc4") return { id: "italian", name: "Italian Game", tip: "Stick to c3-d3/d4 and castle early." };
+  if (m1 === "e4" && m2 === "e5" && m5 === "Bb5") return { id: "ruy", name: "Ruy Lopez", tip: "Keep tension on c6 and e5." };
+  if (m1 === "e4" && m2 === "e5" && m5 === "d4") return { id: "scotch", name: "Scotch Game", tip: "Open the center early." };
+  if (m1 === "d4" && m2 === "d5" && (m3 === "Bf4" || m5 === "Bf4")) return { id: "london", name: "London System", tip: "Complete the c3-d4-e3 pyramid safely." };
+  if (m1 === "d4" && m2 === "d5" && m3 === "c4" && m4 === "dxc4") return { id: "qga", name: "Queen's Gambit Accepted", tip: "Counterattack d4 with ...c5." };
+  if (m1 === "d4" && m2 === "d5" && m3 === "c4" && m4 === "c6") return { id: "slav", name: "Slav Defense", tip: "Keep the c8-bishop active." };
+  if (m1 === "d4" && m2 === "d5" && m3 === "c4" && m4 === "e6") return { id: "qg-declined", name: "Queen's Gambit Declined", tip: "Hold d5 firmly and castle." };
+  if (m1 === "d4" && m2 === "Nf6" && m3 === "Bg5") return { id: "trompowsky", name: "Trompowsky Attack", tip: "Challenge the f6-knight early." };
+  if (m1 === "d4" && m2 === "Nf6" && m3 === "c4" && m4 === "g6") return { id: "kid", name: "King's Indian Defense", tip: "Fianchetto Bg7 and castle." };
+  if (m1 === "d4" && m2 === "Nf6" && m3 === "c4" && m4 === "e6") return { id: "nimzo", name: "Nimzo-Indian Defense", tip: "Control e4 and coordinate pieces." };
+  if (m1 === "c4") return { id: "english", name: "English Opening", tip: "Control d5 from the flank." };
+  if (m1 === "Nf3") return { id: "reti", name: "Réti Opening", tip: "Flexible hypermodern development." };
+  return { id: "italian", name: m1 ? `Game (${tok.slice(0, 4).join(" ")})` : "Opening", tip: "Review core central opening lines." };
+}
+
+function parseChessComEcoName(ecoUrl) {
+  if (!ecoUrl || typeof ecoUrl !== "string") return "";
+  const slug = ecoUrl.split("/").filter(Boolean).pop() || "";
+  return decodeURIComponent(slug).replace(/-/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function renderAnalyzedGames(games, label) {
@@ -2015,13 +2938,14 @@ function renderAnalyzedGames(games, label) {
   const wins = games.filter(g => g.res === "1-0").length;
   sum.style.display = "grid";
   sum.innerHTML = `
-    <div class="stat-card"><span>Analyzed</span><strong>${games.length}</strong></div>
-    <div class="stat-card"><span>Source</span><strong style="font-size:1.1rem;">${label}</strong></div>
-    <div class="stat-card"><span>1-0 / Other</span><strong>${wins}/${games.length}</strong></div>
+    <div class="stat-card"><span>${t("conn_stat_analyzed")}</span><strong>${games.length}</strong></div>
+    <div class="stat-card"><span>${t("conn_stat_source")}</span><strong style="font-size:1.1rem;">${escapeHTML(label)}</strong></div>
+    <div class="stat-card"><span>${t("conn_stat_wins")}</span><strong>${wins}/${games.length}</strong></div>
   `;
   res.innerHTML = "";
   games.forEach(g => {
-    const det = g.courseId ? { id: g.courseId, name: g.eco, tip: g.note } : detectOpeningFromMoves(g.pgn);
+    const det = detectOpeningFromMoves(g.pgn, g.ecoName);
+    const preview = extractPgnMovesOnly(g.pgn).slice(0, 14).join(" ");
     const card = document.createElement("div");
     card.className = "card";
     card.style.display = "flex";
@@ -2033,13 +2957,16 @@ function renderAnalyzedGames(games, label) {
       <div style="flex:1; min-width:220px;">
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <strong style="font-size:0.9rem;">${escapeHTML(g.white)} vs ${escapeHTML(g.black)}</strong>
-          <span class="badge badge-due">${g.res}</span>
-          <span class="badge badge-ok">${det.name}</span>
+          <span class="badge badge-due">${escapeHTML(g.res)}</span>
+          <span class="badge badge-ok">${escapeHTML(det.name)}</span>
         </div>
-        <div class="hint-small" style="font-family:monospace; margin-top:4px;">${escapeHTML((g.pgn || "").slice(0, 72))}…</div>
+        <div class="hint-small" style="font-family:monospace; margin-top:4px;">${escapeHTML(preview || (g.pgn || "").slice(0, 72))}…</div>
         <div class="note-box" style="margin-top:6px;">${escapeHTML(det.tip)}</div>
       </div>
-      <button class="btn btn-primary btn-sm" data-train="${det.id}">${t("btn_train")}</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" data-train="${det.id}">${t("btn_train")}</button>
+        ${g.url ? `<a class="btn btn-sm" href="${escapeHTML(g.url)}" target="_blank" rel="noopener noreferrer">${t("conn_open_game")}</a>` : ""}
+      </div>
     `;
     card.querySelector(`[data-train]`).addEventListener("click", () => openCourse(det.id, "practice"));
     res.appendChild(card);
@@ -2061,21 +2988,26 @@ async function fetchExternalGames() {
       if (!archives.length) throw new Error("No games");
       let combined = [];
       for (const archiveUrl of archives) {
-        const gRes = await fetch(archiveUrl); if (!gRes.ok) continue;
-        const gJson = await gRes.json(); combined = [...(gJson.games || []), ...combined];
-        if (combined.length >= 6) break;
+        const gRes = await fetch(archiveUrl);
+        if (!gRes.ok) continue;
+        const gJson = await gRes.json();
+        const standard = (gJson.games || []).filter(g => (!g.rules || g.rules === "chess") && g.pgn);
+        combined = [...standard, ...combined];
+        if (combined.length >= 8) break;
       }
-      const lastGames = combined.slice(-6).reverse().map(g => ({
+      const lastGames = combined.slice(-8).reverse().map(g => ({
         white: g.white?.username || "White",
         black: g.black?.username || "Black",
         res: g.white?.result === "win" ? "1-0" : (g.black?.result === "win" ? "0-1" : "½-½"),
-        pgn: (g.pgn || "").split("\n").filter(l => l.startsWith("1.")).join(" ")
+        pgn: g.pgn || "",
+        ecoName: parseChessComEcoName(g.eco),
+        url: g.url || ""
       }));
       if (!lastGames.length) throw new Error("No PGN");
       msg.textContent = `${t("conn_loaded_chesscom")} ${lastGames.length}`;
       renderAnalyzedGames(lastGames, "Chess.com");
     } else {
-      const lRes = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(user)}?max=6&pgnInJson=true`, {
+      const lRes = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(user)}?max=8&pgnInJson=true&opening=true&perfType=bullet,blitz,rapid,classical`, {
         headers: { Accept: "application/x-ndjson" }
       });
       if (!lRes.ok) throw new Error("Player not found");
@@ -2085,7 +3017,9 @@ async function fetchExternalGames() {
         white: g.players?.white?.user?.name || "White",
         black: g.players?.black?.user?.name || "Black",
         res: g.winner === "white" ? "1-0" : (g.winner === "black" ? "0-1" : "½-½"),
-        pgn: (g.pgn || "").split("\n").filter(l => l.startsWith("1.")).join(" ")
+        pgn: g.pgn || g.moves || "",
+        ecoName: g.opening?.name || "",
+        url: g.id ? `https://lichess.org/${g.id}` : ""
       }));
       if (!lastGames.length) throw new Error("No games");
       msg.textContent = `${t("conn_loaded_lichess")} ${lastGames.length}`;
@@ -2117,6 +3051,7 @@ function applyTranslations() {
   if (currentView === "stats") renderStatsView();
   if (currentView === "community") renderCommunityView();
   if (currentView === "leaderboard") renderLeaderboardView();
+  if (currentView === "play") renderPlayView();
 }
 
 // ─── Local and requested showcase leaderboard entries ───
@@ -2124,21 +3059,28 @@ let lbMode = "arena";
 function renderLeaderboardView() {
   const arenaValues = Object.values(appState.arenaRatings || {}).filter(Number.isFinite);
   const myArena = arenaValues.length ? Math.max(...arenaValues) : 950;
-  const localRow = appState.user && appState.user.name.trim().toLocaleLowerCase("tr-TR") !== "abidik" ? { name: appState.user.name, flag: appState.user.flag || "—", country: appState.user.country || "", drill: appState.drillBest || 0, time: appState.timeBest || 0, arena: myArena, isMe: true } : null;
-  const showcase = [
-    { name: "Granmasterelboy", flag: "🇹🇷", country: "Türkiye", drill: 0, time: 0, arena: Infinity, isShowcase: true },
-    { name: "Magnus Carlsen (Elbonun öğrencisi)", flag: "🇪🇺", country: "Avrupa", drill: 0, time: 0, arena: 999999, isShowcase: true }
-  ];
-  const rows = lbMode === "arena" ? [...showcase, ...(localRow ? [localRow] : [])] : (localRow ? [localRow] : []);
-  if (lbMode !== "arena") rows.sort((a, b) => b[lbMode] - a[lbMode]);
+  const localRow = appState.user && appState.user.name.trim() ? {
+    name: appState.user.name,
+    flag: appState.user.flag || "—",
+    country: appState.user.country || "",
+    drill: appState.drillBest || 0,
+    time: appState.timeBest || 0,
+    arena: myArena,
+    isMe: true
+  } : null;
+  const rows = localRow ? [localRow] : [];
   const headMap = { drill: t("lb_score_drill"), time: t("lb_score_time"), arena: t("lb_score_arena") };
   document.getElementById("lbScoreHead").textContent = headMap[lbMode];
-  const tbody = document.getElementById("lbTableBody"); tbody.innerHTML = "";
-  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="4" class="hint-small">${escapeHTML(t("lb_sign_in"))}</td></tr>`; return; }
+  const tbody = document.getElementById("lbTableBody");
+  tbody.innerHTML = "";
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="hint-small">${escapeHTML(t("lb_sign_in"))}</td></tr>`;
+    return;
+  }
   rows.forEach((r, idx) => {
     const tr = document.createElement("tr");
     if (r.isMe) tr.style.background = "var(--gold-soft)";
-    const score = r[lbMode] === Infinity ? "Tanımlanamamış" : Number(r[lbMode] || 0).toLocaleString(appState.lang);
+    const score = Number(r[lbMode] || 0).toLocaleString(appState.lang);
     tr.innerHTML = `
       <td style="font-variant-numeric:tabular-nums; font-weight:700;">${idx + 1}</td>
       <td><strong>${escapeHTML(r.name)}</strong></td>
@@ -2180,6 +3122,7 @@ function switchView(view) {
   if (view === "community") renderCommunityView();
   if (view === "leaderboard") renderLeaderboardView();
   if (view === "trainer") resetLine();
+  if (view === "play") { populatePlayOpenings(); renderPlayView(); }
   updateDuePill();
 }
 function openCourse(id, initMode = "practice") {
@@ -2303,7 +3246,8 @@ function updateDuePill() {
 const OPENING_DIFFICULTY = {
   italian: 55, ruy: 72, london: 54, vienna: 64, sicilian: 84, carokann: 63,
   french: 68, scandinavian: 57, scotch: 66, "kings-gambit": 79, "evans-gambit": 78,
-  trompowsky: 67, catalan: 81, petroff: 62, qga: 69, kid: 86
+  trompowsky: 67, catalan: 81, petroff: 62, qga: 69, kid: 86,
+  "qg-declined": 71, "slav": 74, "english": 73, "reti": 76, "nimzo": 82, "grunfeld": 88, "pirc": 75, "alekhine": 77, "philidor": 58, "four-knights": 53, "queens-gambit": 69, "colle": 52
 };
 function getCourseDifficulty(course) {
   if (OPENING_DIFFICULTY[course.id] !== undefined) return OPENING_DIFFICULTY[course.id];
@@ -2363,7 +3307,7 @@ function renderCoursesView() {
       <div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
         <div class="tile-meta"><span>${c.variations.length} ${t("variations")} · ${mastered} ${t("mastered_word")}</span><span>${pct}%</span></div>
-        <div class="hint-small" style="margin:4px 0 0;">${t("freq_sort_haram")}: ${Math.round(metric(c, "haramPct"))}/100 · ${t("freq_sort_helal")}: ${Math.round(metric(c, "halalPct"))}/100</div>
+        <div class="hint-small" style="margin:4px 0 0;">${t("freq_sort_haram")}: ${Math.round(metric(c, "haramPct"))}% · ${t("freq_sort_helal")}: ${100 - Math.round(metric(c, "haramPct"))}%</div>
         ${metric(c, "frequencyPct") !== null ? `<div class="hint-small" style="margin:2px 0 0;">${t("freq_sort_common")}: ${metric(c, "frequencyPct").toFixed(2)}%</div>` : ""}
         <div style="display:flex; gap:6px; margin-top:10px;">
           <button class="btn btn-primary btn-sm" style="flex:1;" data-op="${c.id}">${t("btn_train")}</button>
@@ -2520,7 +3464,7 @@ function renderVarList() {
     const data = openingFrequencyCache[v.id];
     const style = getOpeningStyle(c.id, v.id);
     const ranked = frequencySort !== "frequency" || !!data;
-    const stat = `<small class="hint-small" style="display:block;margin:3px 0 0;">${ranked ? `#${index + 1} · ` : ""}Haramball ${style.solidity}/100 · Helalball ${style.attack}/100${data ? ` · ${data.frequencyPct.toFixed(2)}% / ${data.games.toLocaleString()} ${t("freq_games")} · ${t("freq_draw")}: ${Math.round(data.draws / Math.max(1, data.games) * 100)}% · ${t("freq_decisive")}: ${Math.round((data.white + data.black) / Math.max(1, data.games) * 100)}%` : ""}</small>`;
+    const stat = `<small class="hint-small" style="display:block;margin:3px 0 0;">${ranked ? `#${index + 1} · ` : ""}${t("freq_sort_haram")} ${style.solidity}% · ${t("freq_sort_helal")} ${style.attack}%${data ? ` · ${data.frequencyPct.toFixed(2)}% / ${data.games.toLocaleString()} ${t("freq_games")} · ${t("freq_draw")}: ${Math.round(data.draws / Math.max(1, data.games) * 100)}% · ${t("freq_decisive")}: ${Math.round((data.white + data.black) / Math.max(1, data.games) * 100)}%` : ""}</small>`;
     btn.innerHTML = `<span>${escapeHTML(v.name)}${stat}</span>${badge}`;
     btn.addEventListener("click", () => selectLine(v.id));
     list.appendChild(btn);
@@ -2730,6 +3674,741 @@ document.querySelectorAll("[data-lb]").forEach(btn => {
 document.getElementById("btnCreateUndo").addEventListener("click", undoCreatorMove);
 document.getElementById("btnCreateReset").addEventListener("click", resetCreatorBoard);
 renderCreatorBoard();
+
+// ─── Play Match Engine (Full Legal Rules + Friend / Adjustable Elo Bot + Custom Openings) ───
+let playOpponent = "bot"; // "bot" | "friend"
+let playBotElo = 1200;
+let playUserColorPref = "w"; // "w" | "b" | "random"
+let playUserSide = "w";
+let playFlipped = false;
+let playAutoFlip = false;
+let playSelectedOpeningId = "standard";
+let playBotTimer = null;
+let playSelectedSq = null;
+let playState = null;
+
+const PST_PAWN = [
+   0,  0,  0,  0,  0,  0,  0,  0,
+  50, 50, 50, 50, 50, 50, 50, 50,
+  10, 10, 20, 30, 30, 20, 10, 10,
+   5,  5, 10, 25, 25, 10,  5,  5,
+   0,  0,  0, 20, 20,  0,  0,  0,
+   5, -5,-10,  0,  0,-10, -5,  5,
+   5, 10, 10,-20,-20, 10, 10,  5,
+   0,  0,  0,  0,  0,  0,  0,  0
+];
+const PST_KNIGHT = [
+  -50,-40,-30,-30,-30,-30,-40,-50,
+  -40,-20,  0,  0,  0,  0,-20,-40,
+  -30,  0, 10, 15, 15, 10,  0,-30,
+  -30,  5, 15, 20, 20, 15,  5,-30,
+  -30,  0, 15, 20, 20, 15,  0,-30,
+  -30,  5, 10, 15, 15, 10,  5,-30,
+  -40,-20,  0,  5,  5,  0,-20,-40,
+  -50,-40,-30,-30,-30,-30,-40,-50
+];
+const PST_BISHOP = [
+  -20,-10,-10,-10,-10,-10,-10,-20,
+  -10,  0,  0,  0,  0,  0,  0,-10,
+  -10,  0,  5, 10, 10,  5,  0,-10,
+  -10,  5,  5, 10, 10,  5,  5,-10,
+  -10,  0, 10, 10, 10, 10,  0,-10,
+  -10, 10, 10, 10, 10, 10, 10,-10,
+  -10,  5,  0,  0,  0,  0,  5,-10,
+  -20,-10,-10,-10,-10,-10,-10,-20
+];
+const PST_ROOK = [
+   0,  0,  0,  0,  0,  0,  0,  0,
+   5, 10, 10, 10, 10, 10, 10,  5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+  -5,  0,  0,  0,  0,  0,  0, -5,
+   0,  0,  0,  5,  5,  0,  0,  0
+];
+const PST_QUEEN = [
+  -20,-10,-10, -5, -5,-10,-10,-20,
+  -10,  0,  0,  0,  0,  0,  0,-10,
+  -10,  0,  5,  5,  5,  5,  0,-10,
+   -5,  0,  5,  5,  5,  5,  0, -5,
+    0,  0,  5,  5,  5,  5,  0, -5,
+  -10,  5,  5,  5,  5,  5,  0,-10,
+  -10,  0,  5,  0,  0,  0,  0,-10,
+  -20,-10,-10, -5, -5,-10,-10,-20
+];
+const PST_KING = [
+  -30,-40,-40,-50,-50,-40,-40,-30,
+  -30,-40,-40,-50,-50,-40,-40,-30,
+  -30,-40,-40,-50,-50,-40,-40,-30,
+  -30,-40,-40,-50,-50,-40,-40,-30,
+  -20,-30,-30,-40,-40,-30,-30,-20,
+  -10,-20,-20,-20,-20,-20,-20,-10,
+   20, 20,  0,  0,  0,  0, 20, 20,
+   20, 30, 10,  0,  0, 10, 30, 20
+];
+const PIECE_VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+const PIECE_PST = { P: PST_PAWN, N: PST_KNIGHT, B: PST_BISHOP, R: PST_ROOK, Q: PST_QUEEN, K: PST_KING };
+
+function makeInitialPlayState() {
+  return {
+    board: cloneBoard(START_BOARD),
+    turn: "w",
+    castling: { wK: true, wQ: true, bK: true, bQ: true },
+    enPassant: null,
+    halfMove: 0,
+    fullMove: 1,
+    history: [],
+    snapshots: [],
+    gameOver: false,
+    resultTextKey: ""
+  };
+}
+
+function clonePlayState(s) {
+  return {
+    board: cloneBoard(s.board),
+    turn: s.turn,
+    castling: { ...s.castling },
+    enPassant: s.enPassant,
+    halfMove: s.halfMove,
+    fullMove: s.fullMove
+  };
+}
+
+function findKing(board, side) {
+  const k = side + "K";
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      if (board[r][c] === k) return [r, c];
+    }
+  }
+  return null;
+}
+
+function isSquareAttacked(board, tr, tc, bySide) {
+  // Pawn attacks
+  const pDir = bySide === "w" ? 1 : -1;
+  const pr = tr + pDir;
+  if (pr >= 0 && pr < 8) {
+    if (tc - 1 >= 0 && board[pr][tc - 1] === bySide + "P") return true;
+    if (tc + 1 < 8 && board[pr][tc + 1] === bySide + "P") return true;
+  }
+  // Knight attacks
+  const kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  for (const [dr, dc] of kn) {
+    const r = tr + dr, c = tc + dc;
+    if (r >= 0 && r < 8 && c >= 0 && c < 8 && board[r][c] === bySide + "N") return true;
+  }
+  // King attacks
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      const r = tr + dr, c = tc + dc;
+      if (r >= 0 && r < 8 && c >= 0 && c < 8 && board[r][c] === bySide + "K") return true;
+    }
+  }
+  // Diagonals (Bishop / Queen)
+  const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  for (const [dr, dc] of diag) {
+    let r = tr + dr, c = tc + dc;
+    while (r >= 0 && r < 8 && c >= 0 && c < 8) {
+      const p = board[r][c];
+      if (p) { if (p === bySide + "B" || p === bySide + "Q") return true; break; }
+      r += dr; c += dc;
+    }
+  }
+  // Straight (Rook / Queen)
+  const orth = [[-1,0],[1,0],[0,-1],[0,1]];
+  for (const [dr, dc] of orth) {
+    let r = tr + dr, c = tc + dc;
+    while (r >= 0 && r < 8 && c >= 0 && c < 8) {
+      const p = board[r][c];
+      if (p) { if (p === bySide + "R" || p === bySide + "Q") return true; break; }
+      r += dr; c += dc;
+    }
+  }
+  return false;
+}
+
+function isSideInCheck(board, side) {
+  const kp = findKing(board, side);
+  if (!kp) return true;
+  return isSquareAttacked(board, kp[0], kp[1], side === "w" ? "b" : "w");
+}
+
+function applyPlayMoveRaw(state, mv) {
+  const b = cloneBoard(state.board);
+  const [fr, fc] = sqToRC(mv.from);
+  const [tr, tc] = sqToRC(mv.to);
+  const piece = b[fr][fc];
+  const captured = b[tr][tc];
+  const side = state.turn;
+  const opp = side === "w" ? "b" : "w";
+  const castling = { ...state.castling };
+  let enPassant = null;
+
+  b[tr][tc] = mv.promotion ? side + mv.promotion.toUpperCase() : piece;
+  b[fr][fc] = null;
+
+  if (mv.enPassantCapture) {
+    b[fr][tc] = null;
+  }
+  if (mv.castle === "wk") { b[7][5] = b[7][7]; b[7][7] = null; }
+  if (mv.castle === "wq") { b[7][3] = b[7][0]; b[7][0] = null; }
+  if (mv.castle === "bk") { b[0][5] = b[0][7]; b[0][7] = null; }
+  if (mv.castle === "bq") { b[0][3] = b[0][0]; b[0][0] = null; }
+
+  // Update castling rights
+  if (piece === "wK") { castling.wK = false; castling.wQ = false; }
+  if (piece === "bK") { castling.bK = false; castling.bQ = false; }
+  if (mv.from === "h1" || mv.to === "h1") castling.wK = false;
+  if (mv.from === "a1" || mv.to === "a1") castling.wQ = false;
+  if (mv.from === "h8" || mv.to === "h8") castling.bK = false;
+  if (mv.from === "a8" || mv.to === "a8") castling.bQ = false;
+
+  if (piece[1] === "P" && Math.abs(tr - fr) === 2) {
+    enPassant = rcToSq((fr + tr) / 2, fc);
+  }
+
+  return {
+    board: b,
+    turn: opp,
+    castling,
+    enPassant,
+    halfMove: (piece[1] === "P" || captured || mv.enPassantCapture) ? 0 : state.halfMove + 1,
+    fullMove: side === "b" ? state.fullMove + 1 : state.fullMove
+  };
+}
+
+function generateLegalMoves(state) {
+  const b = state.board;
+  const side = state.turn;
+  const opp = side === "w" ? "b" : "w";
+  const moves = [];
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = b[r][c];
+      if (!p || p[0] !== side) continue;
+      const from = rcToSq(r, c);
+      const kind = p[1];
+
+      if (kind === "P") {
+        const dir = side === "w" ? -1 : 1;
+        const startR = side === "w" ? 6 : 1;
+        const promoR = side === "w" ? 0 : 7;
+        const nr = r + dir;
+        if (nr >= 0 && nr < 8 && !b[nr][c]) {
+          const to = rcToSq(nr, c);
+          moves.push({ from, to, piece: p, promotion: nr === promoR ? "q" : null });
+          if (r === startR && !b[r + 2 * dir][c]) {
+            moves.push({ from, to: rcToSq(r + 2 * dir, c), piece: p });
+          }
+        }
+        for (const dc of [-1, 1]) {
+          const nc = c + dc;
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+            const to = rcToSq(nr, nc);
+            if (b[nr][nc] && b[nr][nc][0] === opp) {
+              moves.push({ from, to, piece: p, capture: true, promotion: nr === promoR ? "q" : null });
+            } else if (state.enPassant === to) {
+              moves.push({ from, to, piece: p, capture: true, enPassantCapture: true });
+            }
+          }
+        }
+      } else if (kind === "N") {
+        const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+        for (const [dr, dc] of jumps) {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+          if (!b[nr][nc] || b[nr][nc][0] === opp) {
+            moves.push({ from, to: rcToSq(nr, nc), piece: p, capture: !!b[nr][nc] });
+          }
+        }
+      } else if (kind === "K") {
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (dr === 0 && dc === 0) continue;
+            const nr = r + dr, nc = c + dc;
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+            if (!b[nr][nc] || b[nr][nc][0] === opp) {
+              moves.push({ from, to: rcToSq(nr, nc), piece: p, capture: !!b[nr][nc] });
+            }
+          }
+        }
+        if (!isSideInCheck(b, side)) {
+          if (side === "w" && r === 7 && c === 4) {
+            if (state.castling.wK && !b[7][5] && !b[7][6] && !isSquareAttacked(b, 7, 5, "b") && !isSquareAttacked(b, 7, 6, "b")) {
+              moves.push({ from, to: "g1", piece: p, castle: "wk" });
+            }
+            if (state.castling.wQ && !b[7][3] && !b[7][2] && !b[7][1] && !isSquareAttacked(b, 7, 3, "b") && !isSquareAttacked(b, 7, 2, "b")) {
+              moves.push({ from, to: "c1", piece: p, castle: "wq" });
+            }
+          }
+          if (side === "b" && r === 0 && c === 4) {
+            if (state.castling.bK && !b[0][5] && !b[0][6] && !isSquareAttacked(b, 0, 5, "w") && !isSquareAttacked(b, 0, 6, "w")) {
+              moves.push({ from, to: "g8", piece: p, castle: "bk" });
+            }
+            if (state.castling.bQ && !b[0][3] && !b[0][2] && !b[0][1] && !isSquareAttacked(b, 0, 3, "w") && !isSquareAttacked(b, 0, 2, "w")) {
+              moves.push({ from, to: "c8", piece: p, castle: "bq" });
+            }
+          }
+        }
+      } else {
+        const dirs = [];
+        if (kind === "B" || kind === "Q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+        if (kind === "R" || kind === "Q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+        for (const [dr, dc] of dirs) {
+          let nr = r + dr, nc = c + dc;
+          while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+            const target = b[nr][nc];
+            if (!target) {
+              moves.push({ from, to: rcToSq(nr, nc), piece: p });
+            } else {
+              if (target[0] === opp) moves.push({ from, to: rcToSq(nr, nc), piece: p, capture: true });
+              break;
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      }
+    }
+  }
+
+  return moves.filter(mv => !isSideInCheck(applyPlayMoveRaw(state, mv).board, side));
+}
+
+function buildSanForMove(state, mv, legalAfterCheck) {
+  if (mv.castle === "wk" || mv.castle === "bk") return "O-O" + (legalAfterCheck || "");
+  if (mv.castle === "wq" || mv.castle === "bq") return "O-O-O" + (legalAfterCheck || "");
+  const kind = mv.piece[1];
+  const prefix = kind === "P" ? (mv.capture ? mv.from[0] : "") : kind;
+  const cap = mv.capture ? "x" : "";
+  const promo = mv.promotion ? "=" + mv.promotion.toUpperCase() : "";
+  return `${prefix}${cap}${mv.to}${promo}${legalAfterCheck || ""}`;
+}
+
+function isInsufficientMaterial(board) {
+  const pieces = [];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = board[r][c];
+      if (p && p[1] !== "K") pieces.push(p[1]);
+    }
+  }
+  if (pieces.length === 0) return true;
+  if (pieces.length === 1 && (pieces[0] === "B" || pieces[0] === "N")) return true;
+  return false;
+}
+
+function evaluateBoard(board) {
+  let score = 0;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const p = board[r][c];
+      if (!p) continue;
+      const side = p[0], kind = p[1];
+      const idx = side === "w" ? r * 8 + c : (7 - r) * 8 + c;
+      const val = PIECE_VAL[kind] + PIECE_PST[kind][idx];
+      score += side === "w" ? val : -val;
+    }
+  }
+  return score;
+}
+
+function minimaxSearch(state, depth, alpha, beta, maximizing) {
+  const moves = generateLegalMoves(state);
+  if (moves.length === 0) {
+    if (isSideInCheck(state.board, state.turn)) return maximizing ? -50000 - depth : 50000 + depth;
+    return 0;
+  }
+  if (depth === 0) return evaluateBoard(state.board);
+
+  // Order captures first for faster alpha-beta pruning
+  moves.sort((a, b) => (b.capture ? 1 : 0) - (a.capture ? 1 : 0));
+
+  if (maximizing) {
+    let best = -Infinity;
+    for (const mv of moves) {
+      const next = applyPlayMoveRaw(state, mv);
+      const val = minimaxSearch(next, depth - 1, alpha, beta, false);
+      if (val > best) best = val;
+      if (val > alpha) alpha = val;
+      if (beta <= alpha) break;
+    }
+    return best;
+  } else {
+    let best = Infinity;
+    for (const mv of moves) {
+      const next = applyPlayMoveRaw(state, mv);
+      const val = minimaxSearch(next, depth - 1, alpha, beta, true);
+      if (val < best) best = val;
+      if (val < beta) beta = val;
+      if (beta <= alpha) break;
+    }
+    return best;
+  }
+}
+
+function pickBotMove(state, elo) {
+  const moves = generateLegalMoves(state);
+  if (!moves.length) return null;
+  if (elo <= 600 && Math.random() < 0.65) {
+    return moves[Math.floor(Math.random() * moves.length)];
+  }
+  const maximizing = state.turn === "w";
+  const depth = elo >= 1900 ? 3 : elo >= 1100 ? 2 : 1;
+  // Noise decreases smoothly as Elo increases
+  const noise = elo >= 2300 ? 8 : Math.max(12, Math.round((2400 - elo) * 0.24));
+  const scored = moves.map(mv => {
+    const next = applyPlayMoveRaw(state, mv);
+    let score = minimaxSearch(next, depth - 1, -Infinity, Infinity, !maximizing);
+    score += (Math.random() * 2 - 1) * noise;
+    return { mv, score };
+  });
+  scored.sort((a, b) => maximizing ? b.score - a.score : a.score - b.score);
+  return scored[0].mv;
+}
+
+function populatePlayOpenings() {
+  const sel = document.getElementById("playOpeningSelect");
+  if (!sel) return;
+  const prev = sel.value || playSelectedOpeningId;
+  sel.innerHTML = `<option value="standard">${escapeHTML(t("play_opening_standard"))}</option>`;
+  getAllCourses().forEach(c => {
+    const optGroup = document.createElement("optgroup");
+    optGroup.label = getLocalized(c.name);
+    c.variations.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v.id;
+      opt.textContent = `${getLocalized(c.name)} — ${v.name}`;
+      optGroup.appendChild(opt);
+    });
+    sel.appendChild(optGroup);
+  });
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  else sel.value = "standard";
+  playSelectedOpeningId = sel.value;
+  updatePlayOpeningHint();
+}
+
+function updatePlayOpeningHint() {
+  const hint = document.getElementById("playOpeningHint");
+  if (!hint) return;
+  if (playSelectedOpeningId === "standard") { hint.textContent = ""; return; }
+  const line = getAllLines().find(l => l.id === playSelectedOpeningId);
+  hint.textContent = line ? line.moves.map(m => m.san).join(" ") : "";
+}
+
+function getBotStrengthLabel(elo) {
+  if (appState.lang === "en") {
+    if (elo <= 700) return "Beginner";
+    if (elo <= 1100) return "Casual";
+    if (elo <= 1500) return "Club player";
+    if (elo <= 1900) return "Strong club";
+    return "Advanced";
+  }
+  if (appState.lang === "de") {
+    if (elo <= 700) return "Anfänger";
+    if (elo <= 1100) return "Locker";
+    if (elo <= 1500) return "Vereinsspieler";
+    if (elo <= 1900) return "Starker Vereinsspieler";
+    return "Fortgeschritten";
+  }
+  if (elo <= 700) return "Başlangıç";
+  if (elo <= 1100) return "Rahat seviye";
+  if (elo <= 1500) return "Kulüp oyuncusu";
+  if (elo <= 1900) return "Güçlü kulüp";
+  return "İleri seviye";
+}
+
+function startNewPlayMatch() {
+  if (playBotTimer) { clearTimeout(playBotTimer); playBotTimer = null; }
+  playState = makeInitialPlayState();
+  playSelectedSq = null;
+  document.getElementById("playPgnStatus").textContent = "";
+
+  // Determine user side
+  if (playOpponent === "bot") {
+    if (playUserColorPref === "random") playUserSide = Math.random() < 0.5 ? "w" : "b";
+    else playUserSide = playUserColorPref;
+    playFlipped = (playUserSide === "b");
+  } else {
+    playUserSide = "w";
+    playFlipped = false;
+  }
+
+  // Apply custom opening if selected
+  if (playSelectedOpeningId !== "standard") {
+    const line = getAllLines().find(l => l.id === playSelectedOpeningId);
+    if (line) {
+      for (const lm of line.moves) {
+        const legals = generateLegalMoves(playState);
+        const match = legals.find(m => m.from === lm.from && m.to === lm.to);
+        if (!match) break;
+        executePlayMove(match, true);
+      }
+    }
+  }
+  renderPlayView();
+  maybeTriggerPlayBot();
+}
+
+function executePlayMove(mv, silent = false) {
+  playState.snapshots.push(clonePlayState(playState));
+  const next = applyPlayMoveRaw(playState, mv);
+  const inChk = isSideInCheck(next.board, next.turn);
+  const oppLegals = generateLegalMoves(next);
+  let suffix = "";
+  if (inChk) suffix = oppLegals.length === 0 ? "#" : "+";
+  const san = buildSanForMove(playState, mv, suffix);
+
+  playState.board = next.board;
+  playState.turn = next.turn;
+  playState.castling = next.castling;
+  playState.enPassant = next.enPassant;
+  playState.halfMove = next.halfMove;
+  playState.fullMove = next.fullMove;
+  playState.history.push({ from: mv.from, to: mv.to, san });
+
+  if (!silent) playTone("move");
+
+  // Check game over conditions
+  if (oppLegals.length === 0) {
+    playState.gameOver = true;
+    playState.resultTextKey = inChk ? (playState.turn === "b" ? "play_checkmate_w" : "play_checkmate_b") : "play_stalemate";
+    if (!silent) playTone("ok");
+  } else if (playState.halfMove >= 100) {
+    playState.gameOver = true;
+    playState.resultTextKey = "play_draw_50";
+  } else if (isInsufficientMaterial(playState.board)) {
+    playState.gameOver = true;
+    playState.resultTextKey = "play_draw_mat";
+  }
+
+  if (!silent && playOpponent === "friend" && playAutoFlip && !playState.gameOver) {
+    playFlipped = (playState.turn === "b");
+  }
+}
+
+function maybeTriggerPlayBot() {
+  if (!playState || playState.gameOver || playOpponent !== "bot") return;
+  if (playState.turn === playUserSide) return;
+  if (playBotTimer) clearTimeout(playBotTimer);
+  document.getElementById("playStatusText").textContent = t("play_bot_thinking");
+  playBotTimer = setTimeout(() => {
+    playBotTimer = null;
+    if (!playState || playState.gameOver || playState.turn === playUserSide) return;
+    const mv = pickBotMove(playState, playBotElo);
+    if (mv) {
+      executePlayMove(mv, false);
+      renderPlayView();
+    }
+  }, 240);
+}
+
+function onPlaySquareClick(sq) {
+  if (!playState || playState.gameOver) return;
+  if (playOpponent === "bot" && playState.turn !== playUserSide) return;
+  const [r, c] = sqToRC(sq);
+  const piece = playState.board[r][c];
+  const legals = generateLegalMoves(playState);
+
+  if (!playSelectedSq) {
+    if (piece && piece[0] === playState.turn) {
+      playSelectedSq = sq;
+      renderPlayBoard();
+    }
+    return;
+  }
+  if (playSelectedSq === sq) {
+    playSelectedSq = null;
+    renderPlayBoard();
+    return;
+  }
+  const chosen = legals.find(m => m.from === playSelectedSq && m.to === sq);
+  if (chosen) {
+    playSelectedSq = null;
+    executePlayMove(chosen, false);
+    renderPlayView();
+    maybeTriggerPlayBot();
+    return;
+  }
+  if (piece && piece[0] === playState.turn) {
+    playSelectedSq = sq;
+    renderPlayBoard();
+  } else {
+    playSelectedSq = null;
+    renderPlayBoard();
+  }
+}
+
+function renderPlayBoard() {
+  const grid = document.getElementById("playBoardGrid");
+  if (!grid || !playState) return;
+  grid.innerHTML = "";
+  const legals = playSelectedSq ? generateLegalMoves(playState).filter(m => m.from === playSelectedSq) : [];
+  const lastMv = playState.history.length ? playState.history[playState.history.length - 1] : null;
+  const kingInCheck = isSideInCheck(playState.board, playState.turn) ? findKing(playState.board, playState.turn) : null;
+
+  for (let vi = 0; vi < 8; vi++) {
+    for (let vj = 0; vj < 8; vj++) {
+      const r = playFlipped ? 7 - vi : vi;
+      const c = playFlipped ? 7 - vj : vj;
+      const sq = rcToSq(r, c);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+      btn.setAttribute("aria-label", sq);
+
+      if (lastMv && (sq === lastMv.from || sq === lastMv.to)) btn.classList.add("last-move");
+      if (playSelectedSq === sq) btn.classList.add("selected");
+      if (kingInCheck && kingInCheck[0] === r && kingInCheck[1] === c) btn.classList.add("in-check");
+      const mvTarget = legals.find(m => m.to === sq);
+      if (mvTarget) btn.classList.add(mvTarget.capture ? "legal-cap" : "legal-dot");
+
+      if (vj === 0) { const e = document.createElement("span"); e.className = "coord coord-rank"; e.textContent = String(8 - r); btn.appendChild(e); }
+      if (vi === 7) { const e = document.createElement("span"); e.className = "coord coord-file"; e.textContent = FILES[c]; btn.appendChild(e); }
+      const p = playState.board[r][c];
+      if (p) btn.insertAdjacentHTML("beforeend", PIECE_SVGS[p]);
+      btn.addEventListener("click", () => onPlaySquareClick(sq));
+      grid.appendChild(btn);
+    }
+  }
+}
+
+function renderPlayView() {
+  if (!playState) playState = makeInitialPlayState();
+  populatePlayOpenings();
+  document.getElementById("playBotControls").style.display = playOpponent === "bot" ? "block" : "none";
+  document.getElementById("playFriendControls").style.display = playOpponent === "friend" ? "block" : "none";
+  document.getElementById("playBotEloVal").textContent = String(playBotElo);
+  document.getElementById("playBotDesc").textContent = getBotStrengthLabel(playBotElo);
+
+  const line = playSelectedOpeningId !== "standard" ? getAllLines().find(l => l.id === playSelectedOpeningId) : null;
+  document.getElementById("playBoardTitle").textContent = line ? `${line.courseName} — ${line.name}` : t("play_opening_standard");
+  document.getElementById("playBoardMeta").textContent = playOpponent === "bot" ? `Bot · ${playBotElo} Elo` : t("play_opp_friend");
+
+  const tb = document.getElementById("playTurnBadge");
+  tb.textContent = playState.turn === "w" ? t("f_white") : t("f_black");
+  tb.className = "badge " + (playState.turn === "w" ? "badge-white" : "badge-black");
+
+  const banner = document.getElementById("playStatusBanner");
+  const stText = document.getElementById("playStatusText");
+  if (playState.gameOver) {
+    banner.className = "status-banner ok";
+    stText.textContent = t(playState.resultTextKey);
+  } else if (isSideInCheck(playState.board, playState.turn)) {
+    banner.className = "status-banner warn";
+    stText.textContent = `${t("play_check")} ${playState.turn === "w" ? t("play_turn_white") : t("play_turn_black")}`;
+  } else {
+    banner.className = "status-banner info";
+    stText.textContent = (playOpponent === "bot" && playState.turn !== playUserSide)
+      ? t("play_bot_thinking")
+      : (playState.turn === "w" ? t("play_turn_white") : t("play_turn_black"));
+  }
+  document.getElementById("playMoveCounter").textContent = `${playState.fullMove}.`;
+
+  // Render moves list
+  const box = document.getElementById("playMovesBox");
+  box.innerHTML = "";
+  playState.history.forEach((h, i) => {
+    if (i % 2 === 0) {
+      const num = document.createElement("span");
+      num.className = "move-num";
+      num.textContent = (i / 2 + 1) + ".";
+      box.appendChild(num);
+    }
+    const chip = document.createElement("span");
+    chip.className = "move-chip " + (i === playState.history.length - 1 ? "current" : "past");
+    chip.textContent = h.san;
+    box.appendChild(chip);
+  });
+
+  renderPlayBoard();
+}
+
+function buildPlayPgn() {
+  if (!playState) return "";
+  const parts = [];
+  playState.history.forEach((h, i) => {
+    if (i % 2 === 0) parts.push(`${i / 2 + 1}. ${h.san}`);
+    else parts.push(h.san);
+  });
+  return parts.join(" ");
+}
+
+// Event bindings for Play Match view
+document.querySelectorAll("[data-play-opp]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    playOpponent = btn.dataset.playOpp;
+    document.querySelectorAll("[data-play-opp]").forEach(b => b.classList.toggle("active", b === btn));
+    startNewPlayMatch();
+  });
+});
+document.getElementById("playBotElo").addEventListener("input", e => {
+  playBotElo = Number(e.target.value) || 1200;
+  document.getElementById("playBotEloVal").textContent = String(playBotElo);
+  document.getElementById("playBotDesc").textContent = getBotStrengthLabel(playBotElo);
+  document.getElementById("playBoardMeta").textContent = `Bot · ${playBotElo} Elo`;
+});
+document.getElementById("playUserColor").addEventListener("change", e => {
+  playUserColorPref = e.target.value;
+});
+document.getElementById("playAutoFlip").addEventListener("change", e => {
+  playAutoFlip = e.target.checked;
+});
+document.getElementById("playOpeningSelect").addEventListener("change", e => {
+  playSelectedOpeningId = e.target.value;
+  updatePlayOpeningHint();
+});
+document.getElementById("btnPlayStartSetup").addEventListener("click", startNewPlayMatch);
+document.getElementById("btnPlayNew").addEventListener("click", startNewPlayMatch);
+document.getElementById("btnPlayFlip").addEventListener("click", () => { playFlipped = !playFlipped; renderPlayBoard(); });
+document.getElementById("btnPlayUndo").addEventListener("click", () => {
+  if (!playState || !playState.snapshots.length) return;
+  if (playBotTimer) { clearTimeout(playBotTimer); playBotTimer = null; }
+  const steps = (playOpponent === "bot" && playState.snapshots.length >= 2 && playState.turn === playUserSide) ? 2 : 1;
+  for (let i = 0; i < steps; i++) {
+    const snap = playState.snapshots.pop();
+    if (!snap) break;
+    playState.board = snap.board;
+    playState.turn = snap.turn;
+    playState.castling = snap.castling;
+    playState.enPassant = snap.enPassant;
+    playState.halfMove = snap.halfMove;
+    playState.fullMove = snap.fullMove;
+    playState.history.pop();
+  }
+  playState.gameOver = false;
+  playState.resultTextKey = "";
+  playSelectedSq = null;
+  renderPlayView();
+});
+document.getElementById("btnPlayResign").addEventListener("click", () => {
+  if (!playState || playState.gameOver) return;
+  if (playBotTimer) { clearTimeout(playBotTimer); playBotTimer = null; }
+  playState.gameOver = true;
+  playState.resultTextKey = playState.turn === "w" ? "play_resigned_w" : "play_resigned_b";
+  renderPlayView();
+});
+document.getElementById("btnPlayCopyPgn").addEventListener("click", async () => {
+  const pgn = buildPlayPgn();
+  const st = document.getElementById("playPgnStatus");
+  if (!pgn) { st.textContent = ""; return; }
+  try {
+    await navigator.clipboard.writeText(pgn);
+    st.textContent = t("play_pgn_copied");
+  } catch (e) {
+    st.textContent = t("play_pgn_failed");
+  }
+});
+
+// Initialize Play Match state
+playState = makeInitialPlayState();
+populatePlayOpenings();
+
 applyTranslations();
 </script>
 </body>
