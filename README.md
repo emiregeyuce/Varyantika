@@ -1,10 +1,10 @@
-# Varyantika
+# El Schach
 
-Satranç açılışlarını çalışmak için hazırlanmış tek sayfalık web uygulaması.
+Satranç açılışlarını çalışmak için hazırlanmış tek sayfalık web uygulaması. GitHub deposunun adı Varyantika olarak kaldı; oyunun görünen adı El Schach oldu.
 
 ## Site bağlantısı
 
-GitHub Pages etkinleştirildiğinde adres şu olacak: `https://emiregeyuce.github.io/Varyantika/`
+GitHub Pages etkinleştirildiğinde adres şu olacak: `https://emiregeyuce.github.io/El Schach/`
 
 ## Dosyalar ne işe yarıyor?
 
